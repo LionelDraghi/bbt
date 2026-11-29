@@ -48,7 +48,7 @@ begin
       when Obj_Error        => return "error";
       when Obj_Window_Name  => return "`window name`";
       when Obj_Widget_Name  => return "`widget name`";
-      when Obj_Widget_State => return "enabled | disabled";
+      when Obj_Widget_State => return "enabled | disabled | selected";
       when Obj_Widget_Empty => return "empty";
       when Obj_Widget_Count => return "`<n>` items";
       when Unordered        => return "unordered";

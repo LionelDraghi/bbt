@@ -5,16 +5,14 @@
 -- -----------------------------------------------------------------------------
 
 --  The ToDoMVC model of the Adi2 witness: the todos in creation order,
---  their completed state, and the active filter (cf. ../ToDoMVC.md).
---  No widget and no file here: the widget wiring lives in todomvc.adb,
---  the persistence in todomvc_store.
+--  their completed state, and the display state of the Done zone (cf.
+--  ../ToDoMVC.md). No widget and no file here: the widget wiring lives
+--  in todomvc.adb, the persistence in todomvc_store.
 
 with Ada.Containers.Vectors;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
 
 package TodoMVC_Model is
-
-   type Filter_Kind is (All_Filter, Active_Filter, Completed_Filter);
 
    type Todo is record
       Title : Unbounded_String := Null_Unbounded_String;
@@ -30,7 +28,7 @@ package TodoMVC_Model is
    --  Queries ---------------------------------------------------------------
 
    function Length (List : Todo_List) return Natural;
-   --  The number of todos, whatever the filter
+   --  The number of todos, done ones included
 
    function Todo_At (List : Todo_List; Index : Positive) return Todo;
    --  The todo at Index in creation order
@@ -38,43 +36,59 @@ package TodoMVC_Model is
    function Active_Count (List : Todo_List) return Natural;
    --  The todos still to be done
 
-   function All_Done (List : Todo_List) return Boolean;
-   --  True when there is at least one todo and every one of them is done
-   --  (the mark-all control's own state, cf. ToDoMVC.md)
-
    function Counter_Text (List : Todo_List) return String;
-   --  The footer counter, pluralized: "0 items left", "1 item left"...
+   --  The status bar counter, pluralized: "0 items left", "1 item
+   --  left", "2 items left"
 
-   function Visible (List : Todo_List; Index : Positive) return Boolean;
-   --  Whether the todo at Index passes the active filter
-
-   function Filter (List : Todo_List) return Filter_Kind;
+   function Show_Done_List (List : Todo_List) return Boolean;
+   --  Whether the Done zone is displayed
 
    --  Commands --------------------------------------------------------------
 
-   procedure Add (List : in out Todo_List; Title : String);
-   --  Appends a todo, the title trimmed: an empty title adds nothing
+   function Add (List : in out Todo_List; Title : String) return Boolean;
+   --  Appends a todo, the title trimmed. Returns False, and appends
+   --  nothing, on an empty title (nothing to add) and on a title
+   --  another todo already carries (a duplicate is refused)
 
    procedure Set_Done
      (List : in out Todo_List; Index : Positive; Done : Boolean);
    procedure Toggle (List : in out Todo_List; Index : Positive);
-   procedure Set_Title (List : in out Todo_List; Index : Positive; Title : String);
-   --  Replaces the title, trimmed: an empty title destroys the todo
+
+   function Rename
+     (List : in out Todo_List; Index : Positive; Title : String)
+      return Boolean;
+   --  Replaces the title, trimmed. An empty title destroys the todo,
+   --  and another todo's title is refused, the previous one kept:
+   --  both refusals return False, an applied rename returns True
+
    procedure Delete (List : in out Todo_List; Index : Positive);
+
+   function Delete_And_Succeed
+     (List : in out Todo_List; Index : Positive) return Natural;
+   --  Deletes the todo, and returns the model index of the todo that
+   --  followed it in its own list (done with done, to do with to do),
+   --  which is the selection the deletion moves to, or 0 when the
+   --  deleted todo was the last of its list
+
    procedure Clear_Completed (List : in out Todo_List);
-   procedure Mark_All (List : in out Todo_List);
-   --  Completes every todo, or uncompletes them all when they all are
-   procedure Set_Filter (List : in out Todo_List; Kind : Filter_Kind);
+   --  The Forget command: the done todos go for good, storage included
+
+   procedure Set_Show_Done_List (List : in out Todo_List; Value : Boolean);
    procedure Clear (List : in out Todo_List);
+
+   function Duplicate (List : Todo_List; Title : String;
+                       Ignored : Natural := 0) return Boolean;
+   --  Whether another todo than Ignored carries Title, Ignored = 0
+   --  meaning none is set aside
 
 private
 
    type Todo_List is record
-      Todos  : Todo_Vectors.Vector;
-      Active : Filter_Kind := All_Filter;
+      Todos     : Todo_Vectors.Vector;
+      Show_Done : Boolean := True;
    end record;
 
    Empty_List : constant Todo_List :=
-     (Todos => Todo_Vectors.Empty_Vector, Active => All_Filter);
+     (Todos => Todo_Vectors.Empty_Vector, Show_Done => True);
 
 end TodoMVC_Model;

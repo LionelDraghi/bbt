@@ -78,6 +78,8 @@ package BBT.Model.Steps is
                     GUI_Window_Contains,
                     GUI_Widget_Exists,
                     GUI_Widget_State,
+                    -- the named widget is enabled, disabled or selected,
+                    -- the expected state carried by GUI_Widget_State;
                     -- negated: widget in the other state
                     GUI_Widget_Contains,
                     -- negated: the widget subtree does not contain the
@@ -129,7 +131,17 @@ package BBT.Model.Steps is
    --  record - no variant type: the fields stay empty for CLI steps.
    --  GUI_Role and GUI_Access_Name are free strings; freezing the MVP
    --  role set is still an open question of the proposal.
-   type GUI_Widget_States is (GUI_Any, GUI_Enabled, GUI_Disabled);
+   type GUI_Widget_States is
+     (GUI_Any,
+      GUI_Enabled,
+      GUI_Disabled,
+      GUI_Selected,
+      GUI_Checked);
+   --  GUI_Selected is the selected state of G045, the one a choice
+   --  list item carries: the same step form as enabled/disabled, on
+   --  the widgets that have a selection (an `option`, a row).
+   --  GUI_Checked is the checked state of a `checkbox`, grounded on the
+   --  ARIA aria-checked property (AT-SPI: STATE_CHECKED).
 
    --  -------------------------------------------------------------------------
    --  A step may include multiple commands with the syntax

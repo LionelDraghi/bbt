@@ -5,14 +5,14 @@ Milestone: 2 — wider ARIA vocabulary (Web)
 
 ## Need
 
-`has focus` exists since G030 for a single widget. Real dialogs move
-focus (initial focus, Tab order, focus traps, composite widgets
-driven by arrows): scenarios must observe and assert this movement,
-and assert keyboard navigation behaviour.
+A single focus assertion exists since
+[G030](G030_text_fields_focus.md). Real dialogs move focus: initial
+focus, Tab order, focus traps, composite widgets driven by arrows.
+Scenarios must observe and assert that movement, and drive it from
+the keyboard.
 
 ## Vocabulary
 
-- `the focus is on the <name> <role>` (generalized form of G030);
 - `When I press the key <key>`: single-key keyboard input, distinct
   from typing into a field (G035) and from a semantic press (G020);
 - `the focus stays within the <name> dialog`: containment assertion.
@@ -27,10 +27,22 @@ platform provides them, polls otherwise.
 
 ## Design notes
 
+- The position of the focus is G030's assertion; its movement is this
+  proposal's. No second form reads the position here: a scenario
+  asserts where the focus is with G030's step, and asserts here only
+  where it goes.
 - First keyboard input: this is where the action-tier model
-  (semantic vs system input) becomes observable, and where CI
-  profiles start to differ (see `docs/dev/ci-strategy.md`).
+  ([S001](../specifications.md#s001--action-provenance)) becomes
+  observable, keyboard input being a system-input tier action, as the
+  `Return` synthesis of G035 already is, and where the CI profiles
+  start to differ.
+- Grammar constraint: `press` already carries the semantic activation
+  (`I press the <name> <role>`, G020), so the keyboard step needs a
+  surface form the parser cannot confuse with it. The `key` token in
+  the object position is the candidate; the exact wording is fixed
+  with the grammar change, not before it.
 
 ## Open questions
 
 - Q008, Q014.
+- The keyboard step wording, under the `press` ambiguity above.

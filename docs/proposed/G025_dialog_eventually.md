@@ -5,7 +5,7 @@ Milestone: 1 — minimal loop (Web)
 
 ## Need
 
-GUI behaviour is asynchronous: a dialog appears after an action, not
+GUI behavior is asynchronous: a dialog appears after an action, not
 instantaneously. The scenario language needs an explicit, bounded
 wait: a scenario asserts that a dialog eventually appears, waiting
 semantics explicit and bounded.

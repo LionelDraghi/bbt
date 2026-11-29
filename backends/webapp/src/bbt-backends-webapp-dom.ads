@@ -32,6 +32,11 @@ package BBT.Backends.Webapp.Dom is
    --  The user-visible enabled state: not disabled, and not
    --  aria-disabled
 
+   function Selected_Script (Role : String; Name : String) return String;
+   function Checked_Script (Role : String; Name : String) return String;
+   --  The user-visible selected state: the aria-selected of the
+   --  element, true only when it is `true` (G045)
+
    function Text_Script (Role : String; Name : String) return String;
    --  The rendered text of the element subtree, "" when absent
 

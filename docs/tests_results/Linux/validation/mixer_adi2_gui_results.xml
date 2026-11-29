@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="mixer_adi2_gui_results" tests="5" failures="1" errors="0" skipped="4" time="12.517741000">
+  <testsuite name="../Mixer.md" tests="5" failures="1" errors="0" skipped="4" time="12.517741000">
+    <testcase name="the mixer starts with its controls" classname="../Mixer.md" time="12.517547000">
+      <failure message="Test failed">
+        Failed steps:  2      </failure>
+    </testcase>
+    <testcase name="applying asks for a confirmation" classname="../Mixer.md" time="0.000002000"/>
+    <testcase name="Preset levels" classname="../Mixer.md" time="0.000002000"/>
+    <testcase name="setting one volume with the slider" classname="../Mixer.md" time="0.000001000"/>
+    <testcase name="the level updates with the spinbutton" classname="../Mixer.md" time="0.000001000"/>
+  </testsuite>
+</testsuites>

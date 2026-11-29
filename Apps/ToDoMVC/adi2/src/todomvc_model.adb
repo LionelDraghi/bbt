@@ -38,9 +38,6 @@ package body TodoMVC_Model is
       return Count;
    end Active_Count;
 
-   function All_Done (List : Todo_List) return Boolean is
-     (Length (List) > 0 and then Active_Count (List) = 0);
-
    function Counter_Text (List : Todo_List) return String is
       Active : constant Natural := Active_Count (List);
    begin
@@ -50,32 +47,34 @@ package body TodoMVC_Model is
       return Image (Active) & " items left";
    end Counter_Text;
 
-   function Visible (List : Todo_List; Index : Positive) return Boolean is
-   begin
-      if Index > Length (List) then
-         return False;
-      end if;
-      case List.Active is
-         when All_Filter =>
-            return True;
-         when Active_Filter =>
-            return not List.Todos.Element (Index).Done;
-         when Completed_Filter =>
-            return List.Todos.Element (Index).Done;
-      end case;
-   end Visible;
+   function Show_Done_List (List : Todo_List) return Boolean is
+     (List.Show_Done);
 
-   function Filter (List : Todo_List) return Filter_Kind is
-     (List.Active);
-
-   procedure Add (List : in out Todo_List; Title : String) is
+   function Duplicate
+     (List : Todo_List; Title : String; Ignored : Natural := 0) return Boolean
+   is
       Text : constant String := Trimmed (Title);
    begin
-      if Text'Length = 0 then
-         return;
+      for I in 1 .. Length (List) loop
+         if I /= Ignored
+           and then Ada.Strings.Unbounded.To_String (List.Todos.Element (I).Title)
+                    = Text
+         then
+            return True;
+         end if;
+      end loop;
+      return False;
+   end Duplicate;
+
+   function Add (List : in out Todo_List; Title : String) return Boolean is
+      Text : constant String := Trimmed (Title);
+   begin
+      if Text'Length = 0 or else Duplicate (List, Text) then
+         return False;
       end if;
       List.Todos.Append
         (Todo'(Title => To_Unbounded_String (Text), Done => False));
+      return True;
    end Add;
 
    procedure Delete (List : in out Todo_List; Index : Positive) is
@@ -84,6 +83,26 @@ package body TodoMVC_Model is
          List.Todos.Delete (Index);
       end if;
    end Delete;
+
+   function Delete_And_Succeed
+     (List : in out Todo_List; Index : Positive) return Natural
+   is
+      Done : constant Boolean :=
+        Index <= Length (List) and then List.Todos.Element (Index).Done;
+   begin
+      if Index > Length (List) then
+         return 0;
+      end if;
+      Delete (List, Index);
+      --  The freed slot holds what followed the deleted todo, and the
+      --  selection only moves to a todo of the same list: it clears
+      --  when nothing of that list follows
+      if Index <= Length (List) and then List.Todos.Element (Index).Done = Done
+      then
+         return Index;
+      end if;
+      return 0;
+   end Delete_And_Succeed;
 
    procedure Set_Done
      (List : in out Todo_List; Index : Positive; Done : Boolean) is
@@ -105,16 +124,22 @@ package body TodoMVC_Model is
       end if;
    end Toggle;
 
-   procedure Set_Title
-     (List : in out Todo_List; Index : Positive; Title : String) is
+   function Rename
+     (List : in out Todo_List; Index : Positive; Title : String)
+      return Boolean
+   is
       Text : constant String := Trimmed (Title);
    begin
       if Index > Length (List) then
-         return;
+         return False;
       end if;
       if Text'Length = 0 then
+         --  Committed empty: the todo goes
          Delete (List, Index);
-         return;
+         return True;
+      end if;
+      if Duplicate (List, Text, Ignored => Index) then
+         return False;
       end if;
       declare
          Item : Todo := List.Todos.Element (Index);
@@ -122,7 +147,8 @@ package body TodoMVC_Model is
          Item.Title := To_Unbounded_String (Text);
          List.Todos.Replace_Element (Index, Item);
       end;
-   end Set_Title;
+      return True;
+   end Rename;
 
    procedure Clear_Completed (List : in out Todo_List) is
    begin
@@ -133,23 +159,15 @@ package body TodoMVC_Model is
       end loop;
    end Clear_Completed;
 
-   procedure Mark_All (List : in out Todo_List) is
-      Target : constant Boolean := not All_Done (List);
+   procedure Set_Show_Done_List (List : in out Todo_List; Value : Boolean) is
    begin
-      for I in 1 .. Length (List) loop
-         Set_Done (List, I, Target);
-      end loop;
-   end Mark_All;
-
-   procedure Set_Filter (List : in out Todo_List; Kind : Filter_Kind) is
-   begin
-      List.Active := Kind;
-   end Set_Filter;
+      List.Show_Done := Value;
+   end Set_Show_Done_List;
 
    procedure Clear (List : in out Todo_List) is
    begin
       List.Todos.Clear;
-      List.Active := All_Filter;
+      List.Show_Done := True;
    end Clear;
 
 end TodoMVC_Model;

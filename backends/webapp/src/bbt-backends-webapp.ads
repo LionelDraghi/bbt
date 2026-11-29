@@ -74,6 +74,18 @@ package BBT.Backends.Webapp is
    --  The user-visible enabled state of the named element: not
    --  disabled, and not aria-disabled
 
+   overriding function Widget_Selected
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The user-visible selected state of the named element: its
+   --  aria-selected is true (G045)
+
+   overriding function Widget_Checked
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The user-visible checked state of the named element: its
+   --  aria-checked is true (G045)
+
    overriding function Press_Widget
      (The_Backend : Webapp_Backend; Role : String; Name : String)
       return Boolean;

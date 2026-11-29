@@ -44,25 +44,25 @@
       <metric name="unit_fan-in_coupling" display_name="unit fan-in coupling"/>
    </config>
    <file name="/home/lionel/prj/bbt/src/bbt-backends.adb">
-      <metric name="all_lines">150</metric>
-      <metric name="code_lines">123</metric>
+      <metric name="all_lines">172</metric>
+      <metric name="code_lines">143</metric>
       <metric name="comment_lines">10</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">7.51</metric>
-      <metric name="blank_lines">17</metric>
-      <metric name="average_lines_in_bodies">8.64</metric>
+      <metric name="comment_percentage">6.53</metric>
+      <metric name="blank_lines">19</metric>
+      <metric name="average_lines_in_bodies">8.81</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.Backends" kind="package body" line="13" col="1">
-         <metric name="all_lines">138</metric>
-         <metric name="code_lines">123</metric>
+         <metric name="all_lines">160</metric>
+         <metric name="code_lines">143</metric>
          <metric name="comment_lines">0</metric>
          <metric name="eol_comments">0</metric>
          <metric name="comment_percentage">0.00</metric>
-         <metric name="blank_lines">15</metric>
-         <metric name="all_subprograms">14</metric>
-         <metric name="all_stmts">43</metric>
-         <metric name="all_dcls">36</metric>
-         <metric name="lsloc">79</metric>
+         <metric name="blank_lines">17</metric>
+         <metric name="all_subprograms">16</metric>
+         <metric name="all_stmts">49</metric>
+         <metric name="all_dcls">42</metric>
+         <metric name="lsloc">91</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">3</metric>
          <unit name="Launch" kind="procedure body" line="15" col="4">
@@ -213,7 +213,51 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Press_Widget" kind="function body" line="79" col="4">
+         <unit name="Widget_Selected" kind="function body" line="79" col="4">
+            <metric name="all_lines">10</metric>
+            <metric name="code_lines">10</metric>
+            <metric name="comment_lines">0</metric>
+            <metric name="eol_comments">0</metric>
+            <metric name="comment_percentage">0.00</metric>
+            <metric name="blank_lines">0</metric>
+            <metric name="all_stmts">3</metric>
+            <metric name="all_dcls">3</metric>
+            <metric name="lsloc">6</metric>
+            <metric name="construct_nesting">2</metric>
+            <metric name="all_parameters">2</metric>
+               <metric name="in_parameters">2</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+            <metric name="statement_complexity">2</metric>
+            <metric name="expression_complexity">0</metric>
+            <metric name="cyclomatic_complexity">2</metric>
+            <metric name="essential_complexity">2</metric>
+            <metric name="max_loop_nesting">0</metric>
+            <metric name="extra_exit_points">1</metric>
+         </unit>
+         <unit name="Widget_Checked" kind="function body" line="90" col="4">
+            <metric name="all_lines">10</metric>
+            <metric name="code_lines">10</metric>
+            <metric name="comment_lines">0</metric>
+            <metric name="eol_comments">0</metric>
+            <metric name="comment_percentage">0.00</metric>
+            <metric name="blank_lines">0</metric>
+            <metric name="all_stmts">3</metric>
+            <metric name="all_dcls">3</metric>
+            <metric name="lsloc">6</metric>
+            <metric name="construct_nesting">2</metric>
+            <metric name="all_parameters">2</metric>
+               <metric name="in_parameters">2</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+            <metric name="statement_complexity">2</metric>
+            <metric name="expression_complexity">0</metric>
+            <metric name="cyclomatic_complexity">2</metric>
+            <metric name="essential_complexity">2</metric>
+            <metric name="max_loop_nesting">0</metric>
+            <metric name="extra_exit_points">1</metric>
+         </unit>
+         <unit name="Press_Widget" kind="function body" line="101" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -235,7 +279,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Widget_Contains" kind="function body" line="88" col="4">
+         <unit name="Widget_Contains" kind="function body" line="110" col="4">
             <metric name="all_lines">10</metric>
             <metric name="code_lines">10</metric>
             <metric name="comment_lines">0</metric>
@@ -257,7 +301,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Widget_Is_Empty" kind="function body" line="99" col="4">
+         <unit name="Widget_Is_Empty" kind="function body" line="121" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -279,7 +323,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Widget_Item_Count" kind="function body" line="108" col="4">
+         <unit name="Widget_Item_Count" kind="function body" line="130" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -301,7 +345,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Type_Into" kind="function body" line="117" col="4">
+         <unit name="Type_Into" kind="function body" line="139" col="4">
             <metric name="all_lines">11</metric>
             <metric name="code_lines">11</metric>
             <metric name="comment_lines">0</metric>
@@ -323,7 +367,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Enter_Into" kind="function body" line="129" col="4">
+         <unit name="Enter_Into" kind="function body" line="151" col="4">
             <metric name="all_lines">11</metric>
             <metric name="code_lines">11</metric>
             <metric name="comment_lines">0</metric>
@@ -345,7 +389,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Close_Window" kind="function body" line="141" col="4">
+         <unit name="Close_Window" kind="function body" line="163" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -371,164 +415,184 @@
       <metric name="statement_complexity">2.00</metric>
       <metric name="expression_complexity">0.00</metric>
       <metric name="cyclomatic_complexity">2.00</metric>
-      <metric name="essential_complexity">1.92</metric>
+      <metric name="essential_complexity">1.93</metric>
       <metric name="max_loop_nesting">0.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-backends.ads">
-      <metric name="all_lines">179</metric>
-      <metric name="code_lines">76</metric>
-      <metric name="comment_lines">69</metric>
+      <metric name="all_lines">204</metric>
+      <metric name="code_lines">88</metric>
+      <metric name="comment_lines">78</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">47.58</metric>
-      <metric name="blank_lines">34</metric>
+      <metric name="comment_percentage">46.98</metric>
+      <metric name="blank_lines">38</metric>
       <metric name="average_lines_in_bodies">0.00</metric>
       <metric name="spark_lines">0</metric>
-      <unit name="BBT.Backends" kind="package" line="17" col="1">
+      <unit name="BBT.Backends" kind="package" line="18" col="1">
          <metric name="contract">0</metric>
          <metric name="post">0</metric>
          <metric name="contract_complete">nyi</metric>
-         <metric name="all_lines">163</metric>
-         <metric name="code_lines">76</metric>
-         <metric name="comment_lines">55</metric>
+         <metric name="all_lines">187</metric>
+         <metric name="code_lines">88</metric>
+         <metric name="comment_lines">63</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">41.98</metric>
-         <metric name="blank_lines">32</metric>
+         <metric name="comment_percentage">41.72</metric>
+         <metric name="blank_lines">36</metric>
          <metric name="public_types">1</metric>
          <metric name="all_types">1</metric>
-         <metric name="public_subprograms">28</metric>
+         <metric name="public_subprograms">32</metric>
          <metric name="all_stmts">0</metric>
-         <metric name="all_dcls">88</metric>
-         <metric name="lsloc">88</metric>
+         <metric name="all_dcls">102</metric>
+         <metric name="lsloc">102</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">1</metric>
-         <unit name="Launch" kind="procedure" line="27" col="4">
+         <unit name="Launch" kind="procedure" line="28" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Shutdown" kind="procedure" line="32" col="4">
+         <unit name="Shutdown" kind="procedure" line="33" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Window_Appears" kind="function" line="35" col="4">
+         <unit name="Window_Appears" kind="function" line="36" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Observed_Title" kind="function" line="42" col="4">
+         <unit name="Observed_Title" kind="function" line="43" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Window_Contains" kind="function" line="47" col="4">
+         <unit name="Window_Contains" kind="function" line="48" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Widget_Named" kind="function" line="54" col="4">
+         <unit name="Widget_Named" kind="function" line="55" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Widget_Enabled" kind="function" line="61" col="4">
+         <unit name="Widget_Enabled" kind="function" line="62" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Press_Widget" kind="function" line="68" col="4">
+         <unit name="Widget_Selected" kind="function" line="69" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Widget_Contains" kind="function" line="75" col="4">
+         <unit name="Widget_Checked" kind="function" line="77" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Widget_Is_Empty" kind="function" line="82" col="4">
+         <unit name="Press_Widget" kind="function" line="85" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Widget_Item_Count" kind="function" line="88" col="4">
+         <unit name="Widget_Contains" kind="function" line="92" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Type_Into" kind="procedure" line="95" col="4">
+         <unit name="Widget_Is_Empty" kind="function" line="99" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Enter_Into" kind="procedure" line="107" col="4">
+         <unit name="Widget_Item_Count" kind="function" line="105" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Close_Window" kind="function" line="117" col="4">
+         <unit name="Type_Into" kind="procedure" line="112" col="4">
             <metric name="contract_complexity">1</metric>
          </unit>
-         <unit name="Launch" kind="procedure" line="132" col="4">
+         <unit name="Enter_Into" kind="procedure" line="124" col="4">
+            <metric name="contract_complexity">1</metric>
+         </unit>
+         <unit name="Close_Window" kind="function" line="134" col="4">
+            <metric name="contract_complexity">1</metric>
+         </unit>
+         <unit name="Launch" kind="procedure" line="149" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Shutdown" kind="procedure" line="135" col="4">
+         <unit name="Shutdown" kind="procedure" line="152" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Window_Appears" kind="function" line="138" col="4">
+         <unit name="Window_Appears" kind="function" line="155" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Observed_Title" kind="function" line="141" col="4">
+         <unit name="Observed_Title" kind="function" line="158" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Window_Contains" kind="function" line="144" col="4">
+         <unit name="Window_Contains" kind="function" line="161" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Widget_Named" kind="function" line="147" col="4">
+         <unit name="Widget_Named" kind="function" line="164" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Widget_Enabled" kind="function" line="150" col="4">
+         <unit name="Widget_Enabled" kind="function" line="167" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Press_Widget" kind="function" line="154" col="4">
+         <unit name="Widget_Selected" kind="function" line="171" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Widget_Contains" kind="function" line="157" col="4">
+         <unit name="Widget_Checked" kind="function" line="175" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">2</metric>
+               <metric name="in_parameters">2</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+         </unit>
+         <unit name="Press_Widget" kind="function" line="179" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">2</metric>
+               <metric name="in_parameters">2</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+         </unit>
+         <unit name="Widget_Contains" kind="function" line="182" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">3</metric>
                <metric name="in_parameters">3</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Widget_Is_Empty" kind="function" line="161" col="4">
+         <unit name="Widget_Is_Empty" kind="function" line="186" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Widget_Item_Count" kind="function" line="164" col="4">
+         <unit name="Widget_Item_Count" kind="function" line="189" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Type_Into" kind="function" line="168" col="4">
+         <unit name="Type_Into" kind="function" line="193" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">3</metric>
                <metric name="in_parameters">3</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Enter_Into" kind="function" line="172" col="4">
+         <unit name="Enter_Into" kind="function" line="197" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">3</metric>
                <metric name="in_parameters">3</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Close_Window" kind="function" line="176" col="4">
+         <unit name="Close_Window" kind="function" line="201" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
@@ -2118,51 +2182,29 @@
       </unit>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-gui.adb">
-      <metric name="all_lines">1646</metric>
-      <metric name="code_lines">1061</metric>
-      <metric name="comment_lines">402</metric>
+      <metric name="all_lines">1495</metric>
+      <metric name="code_lines">921</metric>
+      <metric name="comment_lines">405</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">27.47</metric>
-      <metric name="blank_lines">183</metric>
-      <metric name="average_lines_in_bodies">24.06</metric>
+      <metric name="comment_percentage">30.54</metric>
+      <metric name="blank_lines">169</metric>
+      <metric name="average_lines_in_bodies">21.83</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.GUI" kind="package body" line="45" col="1">
-         <metric name="all_lines">1602</metric>
-         <metric name="code_lines">1029</metric>
-         <metric name="comment_lines">397</metric>
+         <metric name="all_lines">1451</metric>
+         <metric name="code_lines">889</metric>
+         <metric name="comment_lines">400</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">27.84</metric>
-         <metric name="blank_lines">176</metric>
+         <metric name="comment_percentage">31.03</metric>
+         <metric name="blank_lines">162</metric>
          <metric name="all_types">3</metric>
-         <metric name="all_subprograms">45</metric>
-         <metric name="all_stmts">396</metric>
-         <metric name="all_dcls">239</metric>
-         <metric name="lsloc">635</metric>
+         <metric name="all_subprograms">40</metric>
+         <metric name="all_stmts">340</metric>
+         <metric name="all_dcls">212</metric>
+         <metric name="lsloc">552</metric>
          <metric name="unit_nesting">2</metric>
          <metric name="construct_nesting">10</metric>
-         <unit name="Slug" kind="function body" line="56" col="4">
-            <metric name="all_lines">16</metric>
-            <metric name="code_lines">13</metric>
-            <metric name="comment_lines">3</metric>
-            <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">18.75</metric>
-            <metric name="blank_lines">0</metric>
-            <metric name="all_stmts">5</metric>
-            <metric name="all_dcls">4</metric>
-            <metric name="lsloc">9</metric>
-            <metric name="construct_nesting">3</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-            <metric name="statement_complexity">4</metric>
-            <metric name="expression_complexity">0</metric>
-            <metric name="cyclomatic_complexity">4</metric>
-            <metric name="essential_complexity">1</metric>
-            <metric name="max_loop_nesting">1</metric>
-            <metric name="extra_exit_points">0</metric>
-         </unit>
-         <unit name="Trimmed_Image" kind="expression function" line="73" col="4">
+         <unit name="Trimmed_Image" kind="expression function" line="47" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
             <metric name="comment_lines">0</metric>
@@ -2183,29 +2225,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Heading_Line" kind="function body" line="76" col="4">
-            <metric name="all_lines">8</metric>
-            <metric name="code_lines">8</metric>
-            <metric name="comment_lines">0</metric>
-            <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">0.00</metric>
-            <metric name="blank_lines">0</metric>
-            <metric name="all_stmts">3</metric>
-            <metric name="all_dcls">2</metric>
-            <metric name="lsloc">5</metric>
-            <metric name="construct_nesting">2</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-            <metric name="statement_complexity">2</metric>
-            <metric name="expression_complexity">0</metric>
-            <metric name="cyclomatic_complexity">2</metric>
-            <metric name="essential_complexity">2</metric>
-            <metric name="max_loop_nesting">0</metric>
-            <metric name="extra_exit_points">1</metric>
-         </unit>
-         <unit name="UI_State" kind="protected object" line="90" col="4">
+         <unit name="UI_State" kind="protected object" line="55" col="4">
             <metric name="all_lines">9</metric>
             <metric name="code_lines">9</metric>
             <metric name="comment_lines">0</metric>
@@ -2217,20 +2237,20 @@
             <metric name="lsloc">8</metric>
             <metric name="unit_nesting">1</metric>
             <metric name="construct_nesting">1</metric>
-            <unit name="Set_Wired" kind="procedure" line="91" col="7">
+            <unit name="Set_Wired" kind="procedure" line="56" col="7">
                <metric name="all_parameters">1</metric>
                   <metric name="in_parameters">1</metric>
                   <metric name="out_parameters">0</metric>
                   <metric name="in_out_parameters">0</metric>
             </unit>
-            <unit name="Set_Done" kind="procedure" line="92" col="7">
+            <unit name="Set_Done" kind="procedure" line="57" col="7">
                <metric name="all_parameters">0</metric>
             </unit>
-            <unit name="Wired" kind="function" line="93" col="7">
+            <unit name="Wired" kind="function" line="58" col="7">
                <metric name="all_parameters">0</metric>
             </unit>
          </unit>
-         <unit name="UI_State" kind="protected body" line="100" col="4">
+         <unit name="UI_State" kind="protected body" line="65" col="4">
             <metric name="all_lines">18</metric>
             <metric name="code_lines">15</metric>
             <metric name="comment_lines">0</metric>
@@ -2242,7 +2262,7 @@
             <metric name="lsloc">9</metric>
             <metric name="unit_nesting">1</metric>
             <metric name="construct_nesting">2</metric>
-            <unit name="Set_Wired" kind="procedure body" line="101" col="7">
+            <unit name="Set_Wired" kind="procedure body" line="66" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -2264,7 +2284,7 @@
                <metric name="max_loop_nesting">0</metric>
                <metric name="extra_exit_points">0</metric>
             </unit>
-            <unit name="Set_Done" kind="procedure body" line="106" col="7">
+            <unit name="Set_Done" kind="procedure body" line="71" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -2282,7 +2302,7 @@
                <metric name="max_loop_nesting">0</metric>
                <metric name="extra_exit_points">0</metric>
             </unit>
-            <unit name="Wired" kind="expression function" line="111" col="7">
+            <unit name="Wired" kind="expression function" line="76" col="7">
                <metric name="all_lines">1</metric>
                <metric name="code_lines">1</metric>
                <metric name="comment_lines">0</metric>
@@ -2300,7 +2320,7 @@
                <metric name="essential_complexity">1</metric>
                <metric name="max_loop_nesting">0</metric>
             </unit>
-            <unit name="Wait_Done" kind="entry body" line="113" col="7">
+            <unit name="Wait_Done" kind="entry body" line="78" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -2319,25 +2339,25 @@
                <metric name="extra_exit_points">0</metric>
             </unit>
          </unit>
-         <unit name="New_Node_Id" kind="function" line="204" col="4">
+         <unit name="New_Node_Id" kind="function" line="169" col="4">
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Show_Tree_Node" kind="procedure" line="207" col="4">
+         <unit name="Show_Tree_Node" kind="procedure" line="172" col="4">
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Select_Tree_Node" kind="procedure" line="208" col="4">
+         <unit name="Select_Tree_Node" kind="procedure" line="173" col="4">
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Build_Tree" kind="procedure" line="209" col="4">
+         <unit name="Build_Tree" kind="procedure" line="174" col="4">
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Escape" kind="function body" line="228" col="4">
+         <unit name="Escape" kind="function body" line="193" col="4">
             <metric name="all_lines">14</metric>
             <metric name="code_lines">13</metric>
             <metric name="comment_lines">1</metric>
@@ -2359,7 +2379,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Update_Locbar" kind="procedure body" line="249" col="4">
+         <unit name="Update_Locbar" kind="procedure body" line="214" col="4">
             <metric name="all_lines">28</metric>
             <metric name="code_lines">26</metric>
             <metric name="comment_lines">0</metric>
@@ -2378,7 +2398,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
-            <unit name="Add" kind="procedure body" line="253" col="7">
+            <unit name="Add" kind="procedure body" line="218" col="7">
                <metric name="all_lines">11</metric>
                <metric name="code_lines">11</metric>
                <metric name="comment_lines">0</metric>
@@ -2401,116 +2421,52 @@
                <metric name="extra_exit_points">0</metric>
             </unit>
          </unit>
-         <unit name="Beautify" kind="function body" line="287" col="4">
-            <metric name="all_lines">109</metric>
-            <metric name="code_lines">97</metric>
-            <metric name="comment_lines">7</metric>
+         <unit name="Show_File" kind="procedure body" line="245" col="4">
+            <metric name="all_lines">25</metric>
+            <metric name="code_lines">15</metric>
+            <metric name="comment_lines">8</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">6.73</metric>
-            <metric name="blank_lines">5</metric>
-            <metric name="all_stmts">39</metric>
-            <metric name="all_dcls">16</metric>
-            <metric name="lsloc">55</metric>
+            <metric name="comment_percentage">34.78</metric>
+            <metric name="blank_lines">2</metric>
+            <metric name="all_stmts">5</metric>
+            <metric name="all_dcls">8</metric>
+            <metric name="lsloc">13</metric>
             <metric name="unit_nesting">1</metric>
-            <metric name="construct_nesting">5</metric>
+            <metric name="construct_nesting">2</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
-            <metric name="statement_complexity">6</metric>
-            <metric name="expression_complexity">7</metric>
-            <metric name="cyclomatic_complexity">13</metric>
+            <metric name="statement_complexity">2</metric>
+            <metric name="expression_complexity">0</metric>
+            <metric name="cyclomatic_complexity">2</metric>
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
-            <unit name="Wrap_All" kind="procedure body" line="290" col="7">
-               <metric name="all_lines">14</metric>
-               <metric name="code_lines">14</metric>
-               <metric name="comment_lines">0</metric>
+            <unit name="Append_Line" kind="procedure body" line="253" col="7">
+               <metric name="all_lines">9</metric>
+               <metric name="code_lines">5</metric>
+               <metric name="comment_lines">4</metric>
                <metric name="eol_comments">0</metric>
-               <metric name="comment_percentage">0.00</metric>
+               <metric name="comment_percentage">44.44</metric>
                <metric name="blank_lines">0</metric>
-               <metric name="all_stmts">8</metric>
-               <metric name="all_dcls">4</metric>
-               <metric name="lsloc">12</metric>
-               <metric name="construct_nesting">2</metric>
-               <metric name="all_parameters">3</metric>
-                  <metric name="in_parameters">3</metric>
-                  <metric name="out_parameters">0</metric>
-                  <metric name="in_out_parameters">0</metric>
-               <metric name="statement_complexity">3</metric>
-               <metric name="expression_complexity">0</metric>
-               <metric name="cyclomatic_complexity">3</metric>
-               <metric name="essential_complexity">2</metric>
-               <metric name="max_loop_nesting">1</metric>
-               <metric name="extra_exit_points">0</metric>
-            </unit>
-            <unit name="Make_Links" kind="procedure body" line="305" col="7">
-               <metric name="all_lines">45</metric>
-               <metric name="code_lines">42</metric>
-               <metric name="comment_lines">3</metric>
-               <metric name="eol_comments">0</metric>
-               <metric name="comment_percentage">6.66</metric>
-               <metric name="blank_lines">0</metric>
-               <metric name="all_stmts">15</metric>
-               <metric name="all_dcls">7</metric>
-               <metric name="lsloc">22</metric>
-               <metric name="construct_nesting">4</metric>
-               <metric name="all_parameters">0</metric>
-               <metric name="statement_complexity">7</metric>
-               <metric name="expression_complexity">2</metric>
-               <metric name="cyclomatic_complexity">9</metric>
-               <metric name="essential_complexity">2</metric>
-               <metric name="max_loop_nesting">1</metric>
-               <metric name="extra_exit_points">0</metric>
-            </unit>
-         </unit>
-         <unit name="Show_File" kind="procedure body" line="398" col="4">
-            <metric name="all_lines">66</metric>
-            <metric name="code_lines">50</metric>
-            <metric name="comment_lines">9</metric>
-            <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">15.25</metric>
-            <metric name="blank_lines">7</metric>
-            <metric name="all_stmts">18</metric>
-            <metric name="all_dcls">12</metric>
-            <metric name="lsloc">30</metric>
-            <metric name="unit_nesting">1</metric>
-            <metric name="construct_nesting">5</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-            <metric name="statement_complexity">3</metric>
-            <metric name="expression_complexity">1</metric>
-            <metric name="cyclomatic_complexity">4</metric>
-            <metric name="essential_complexity">1</metric>
-            <metric name="max_loop_nesting">1</metric>
-            <metric name="extra_exit_points">0</metric>
-            <unit name="Append_Line" kind="procedure body" line="413" col="7">
-               <metric name="all_lines">34</metric>
-               <metric name="code_lines">29</metric>
-               <metric name="comment_lines">2</metric>
-               <metric name="eol_comments">0</metric>
-               <metric name="comment_percentage">6.45</metric>
-               <metric name="blank_lines">3</metric>
-               <metric name="all_stmts">10</metric>
+               <metric name="all_stmts">1</metric>
                <metric name="all_dcls">3</metric>
-               <metric name="lsloc">13</metric>
-               <metric name="construct_nesting">4</metric>
+               <metric name="lsloc">4</metric>
+               <metric name="construct_nesting">1</metric>
                <metric name="all_parameters">2</metric>
                   <metric name="in_parameters">2</metric>
                   <metric name="out_parameters">0</metric>
                   <metric name="in_out_parameters">0</metric>
-               <metric name="statement_complexity">6</metric>
-               <metric name="expression_complexity">3</metric>
-               <metric name="cyclomatic_complexity">9</metric>
+               <metric name="statement_complexity">1</metric>
+               <metric name="expression_complexity">0</metric>
+               <metric name="cyclomatic_complexity">1</metric>
                <metric name="essential_complexity">1</metric>
                <metric name="max_loop_nesting">0</metric>
                <metric name="extra_exit_points">0</metric>
             </unit>
          </unit>
-         <unit name="Highlight_Line" kind="procedure body" line="473" col="4">
+         <unit name="Highlight_Line" kind="procedure body" line="281" col="4">
             <metric name="all_lines">14</metric>
             <metric name="code_lines">14</metric>
             <metric name="comment_lines">0</metric>
@@ -2532,7 +2488,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Location_Line" kind="expression function" line="493" col="4">
+         <unit name="Location_Line" kind="expression function" line="301" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
             <metric name="comment_lines">0</metric>
@@ -2553,7 +2509,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Model_Steps_Total" kind="function body" line="507" col="4">
+         <unit name="Model_Steps_Total" kind="function body" line="315" col="4">
             <metric name="all_lines">25</metric>
             <metric name="code_lines">23</metric>
             <metric name="comment_lines">2</metric>
@@ -2572,7 +2528,7 @@
             <metric name="max_loop_nesting">3</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Steps_Total" kind="function body" line="533" col="4">
+         <unit name="Steps_Total" kind="function body" line="341" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -2591,7 +2547,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Update_Progress" kind="procedure body" line="547" col="4">
+         <unit name="Update_Progress" kind="procedure body" line="355" col="4">
             <metric name="all_lines">14</metric>
             <metric name="code_lines">14</metric>
             <metric name="comment_lines">0</metric>
@@ -2610,7 +2566,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Line_Image" kind="function body" line="568" col="4">
+         <unit name="Line_Image" kind="function body" line="376" col="4">
             <metric name="all_lines">7</metric>
             <metric name="code_lines">7</metric>
             <metric name="comment_lines">0</metric>
@@ -2632,7 +2588,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="New_Node_Id" kind="function body" line="576" col="4">
+         <unit name="New_Node_Id" kind="function body" line="384" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">5</metric>
             <metric name="comment_lines">3</metric>
@@ -2651,7 +2607,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="JS_Literal" kind="function body" line="595" col="4">
+         <unit name="JS_Literal" kind="function body" line="403" col="4">
             <metric name="all_lines">12</metric>
             <metric name="code_lines">12</metric>
             <metric name="comment_lines">0</metric>
@@ -2673,7 +2629,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Norm" kind="function body" line="610" col="4">
+         <unit name="Norm" kind="function body" line="418" col="4">
             <metric name="all_lines">23</metric>
             <metric name="code_lines">19</metric>
             <metric name="comment_lines">4</metric>
@@ -2695,7 +2651,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Terminal_Sink" kind="procedure body" line="634" col="4">
+         <unit name="Terminal_Sink" kind="procedure body" line="442" col="4">
             <metric name="all_lines">19</metric>
             <metric name="code_lines">14</metric>
             <metric name="comment_lines">5</metric>
@@ -2717,7 +2673,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Show_Tree_Node" kind="procedure body" line="654" col="4">
+         <unit name="Show_Tree_Node" kind="procedure body" line="462" col="4">
             <metric name="all_lines">35</metric>
             <metric name="code_lines">26</metric>
             <metric name="comment_lines">7</metric>
@@ -2739,29 +2695,29 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Select_Tree_Node" kind="procedure body" line="690" col="4">
-            <metric name="all_lines">80</metric>
-            <metric name="code_lines">54</metric>
-            <metric name="comment_lines">22</metric>
+         <unit name="Select_Tree_Node" kind="procedure body" line="498" col="4">
+            <metric name="all_lines">113</metric>
+            <metric name="code_lines">66</metric>
+            <metric name="comment_lines">42</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">28.94</metric>
-            <metric name="blank_lines">4</metric>
+            <metric name="comment_percentage">38.88</metric>
+            <metric name="blank_lines">5</metric>
             <metric name="all_stmts">2</metric>
-            <metric name="all_dcls">9</metric>
-            <metric name="lsloc">11</metric>
+            <metric name="all_dcls">10</metric>
+            <metric name="lsloc">12</metric>
             <metric name="construct_nesting">2</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">2</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
             <metric name="statement_complexity">2</metric>
-            <metric name="expression_complexity">6</metric>
-            <metric name="cyclomatic_complexity">8</metric>
+            <metric name="expression_complexity">7</metric>
+            <metric name="cyclomatic_complexity">9</metric>
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Build_Tree" kind="procedure body" line="773" col="4">
+         <unit name="Build_Tree" kind="procedure body" line="614" col="4">
             <metric name="all_lines">109</metric>
             <metric name="code_lines">81</metric>
             <metric name="comment_lines">17</metric>
@@ -2779,7 +2735,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
-            <unit name="Register" kind="procedure body" line="787" col="7">
+            <unit name="Register" kind="procedure body" line="628" col="7">
                <metric name="all_lines">11</metric>
                <metric name="code_lines">11</metric>
                <metric name="comment_lines">0</metric>
@@ -2801,7 +2757,7 @@
                <metric name="max_loop_nesting">0</metric>
                <metric name="extra_exit_points">0</metric>
             </unit>
-            <unit name="Add_Document_Tree" kind="procedure body" line="801" col="7">
+            <unit name="Add_Document_Tree" kind="procedure body" line="642" col="7">
                <metric name="all_lines">71</metric>
                <metric name="code_lines">58</metric>
                <metric name="comment_lines">8</metric>
@@ -2824,7 +2780,7 @@
                <metric name="extra_exit_points">0</metric>
             </unit>
          </unit>
-         <unit name="On_Tree_Select" kind="procedure body" line="883" col="4">
+         <unit name="On_Tree_Select" kind="procedure body" line="724" col="4">
             <metric name="all_lines">10</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">2</metric>
@@ -2846,7 +2802,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Set_Running" kind="procedure body" line="904" col="4">
+         <unit name="Set_Running" kind="procedure body" line="745" col="4">
             <metric name="all_lines">7</metric>
             <metric name="code_lines">7</metric>
             <metric name="comment_lines">0</metric>
@@ -2868,7 +2824,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Show_Location" kind="procedure body" line="921" col="4">
+         <unit name="Show_Location" kind="procedure body" line="762" col="4">
             <metric name="all_lines">16</metric>
             <metric name="code_lines">12</metric>
             <metric name="comment_lines">3</metric>
@@ -2890,7 +2846,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Handle" kind="procedure body" line="940" col="4">
+         <unit name="Handle" kind="procedure body" line="781" col="4">
             <metric name="all_lines">121</metric>
             <metric name="code_lines">84</metric>
             <metric name="comment_lines">29</metric>
@@ -2912,7 +2868,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="On_Step" kind="procedure body" line="1077" col="4">
+         <unit name="On_Step" kind="procedure body" line="918" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -2934,7 +2890,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Continue_Scenario" kind="procedure body" line="1084" col="4">
+         <unit name="On_Continue_Scenario" kind="procedure body" line="925" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -2956,7 +2912,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Continue_Feature" kind="procedure body" line="1091" col="4">
+         <unit name="On_Continue_Feature" kind="procedure body" line="932" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -2978,7 +2934,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Continue_File" kind="procedure body" line="1098" col="4">
+         <unit name="On_Continue_File" kind="procedure body" line="939" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -3000,7 +2956,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Finish" kind="procedure body" line="1105" col="4">
+         <unit name="On_Finish" kind="procedure body" line="946" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -3022,7 +2978,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Toggle_Stop_On_Error" kind="procedure body" line="1112" col="4">
+         <unit name="On_Toggle_Stop_On_Error" kind="procedure body" line="953" col="4">
             <metric name="all_lines">17</metric>
             <metric name="code_lines">17</metric>
             <metric name="comment_lines">0</metric>
@@ -3044,29 +3000,29 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="On_Toggle_Auto_Expand" kind="procedure body" line="1130" col="4">
-            <metric name="all_lines">23</metric>
-            <metric name="code_lines">21</metric>
-            <metric name="comment_lines">2</metric>
+         <unit name="On_Toggle_Auto_Expand" kind="procedure body" line="971" col="4">
+            <metric name="all_lines">28</metric>
+            <metric name="code_lines">24</metric>
+            <metric name="comment_lines">4</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">8.69</metric>
+            <metric name="comment_percentage">14.28</metric>
             <metric name="blank_lines">0</metric>
-            <metric name="all_stmts">10</metric>
+            <metric name="all_stmts">12</metric>
             <metric name="all_dcls">2</metric>
-            <metric name="lsloc">12</metric>
+            <metric name="lsloc">14</metric>
             <metric name="construct_nesting">3</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">0</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
-            <metric name="statement_complexity">3</metric>
+            <metric name="statement_complexity">4</metric>
             <metric name="expression_complexity">0</metric>
-            <metric name="cyclomatic_complexity">3</metric>
+            <metric name="cyclomatic_complexity">4</metric>
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Same_Asset" kind="function body" line="1154" col="4">
+         <unit name="Same_Asset" kind="function body" line="1000" col="4">
             <metric name="all_lines">24</metric>
             <metric name="code_lines">18</metric>
             <metric name="comment_lines">6</metric>
@@ -3088,7 +3044,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Refresh_File" kind="procedure body" line="1181" col="4">
+         <unit name="Refresh_File" kind="procedure body" line="1027" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">2</metric>
@@ -3110,7 +3066,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Copy_Tree" kind="procedure body" line="1192" col="4">
+         <unit name="Copy_Tree" kind="procedure body" line="1038" col="4">
             <metric name="all_lines">34</metric>
             <metric name="code_lines">30</metric>
             <metric name="comment_lines">3</metric>
@@ -3132,16 +3088,16 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Deploy_Assets" kind="procedure body" line="1236" col="4">
-            <metric name="all_lines">74</metric>
-            <metric name="code_lines">60</metric>
+         <unit name="Deploy_Assets" kind="procedure body" line="1082" col="4">
+            <metric name="all_lines">77</metric>
+            <metric name="code_lines">63</metric>
             <metric name="comment_lines">9</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">13.04</metric>
+            <metric name="comment_percentage">12.50</metric>
             <metric name="blank_lines">5</metric>
-            <metric name="all_stmts">24</metric>
+            <metric name="all_stmts">26</metric>
             <metric name="all_dcls">8</metric>
-            <metric name="lsloc">32</metric>
+            <metric name="lsloc">34</metric>
             <metric name="unit_nesting">1</metric>
             <metric name="construct_nesting">5</metric>
             <metric name="all_parameters">0</metric>
@@ -3151,12 +3107,12 @@
             <metric name="essential_complexity">2</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
-            <unit name="Source_Dir" kind="function body" line="1239" col="7">
-               <metric name="all_lines">21</metric>
-               <metric name="code_lines">16</metric>
+            <unit name="Source_Dir" kind="function body" line="1085" col="7">
+               <metric name="all_lines">20</metric>
+               <metric name="code_lines">15</metric>
                <metric name="comment_lines">5</metric>
                <metric name="eol_comments">0</metric>
-               <metric name="comment_percentage">23.80</metric>
+               <metric name="comment_percentage">25.00</metric>
                <metric name="blank_lines">0</metric>
                <metric name="all_stmts">6</metric>
                <metric name="all_dcls">4</metric>
@@ -3171,7 +3127,7 @@
                <metric name="extra_exit_points">1</metric>
             </unit>
          </unit>
-         <unit name="On_Connect" kind="procedure body" line="1321" col="4">
+         <unit name="On_Connect" kind="procedure body" line="1170" col="4">
             <metric name="all_lines">193</metric>
             <metric name="code_lines">109</metric>
             <metric name="comment_lines">62</metric>
@@ -3193,7 +3149,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run_Task" kind="task type" line="1519" col="4">
+         <unit name="Run_Task" kind="task type" line="1368" col="4">
             <metric name="all_lines">1</metric>
             <metric name="code_lines">1</metric>
             <metric name="comment_lines">0</metric>
@@ -3205,7 +3161,7 @@
             <metric name="lsloc">1</metric>
             <metric name="construct_nesting">1</metric>
          </unit>
-         <unit name="Run_Task" kind="task body" line="1521" col="4">
+         <unit name="Run_Task" kind="task body" line="1370" col="4">
             <metric name="all_lines">12</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">4</metric>
@@ -3223,7 +3179,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Server_Task" kind="task type" line="1541" col="4">
+         <unit name="Server_Task" kind="task type" line="1390" col="4">
             <metric name="all_lines">1</metric>
             <metric name="code_lines">1</metric>
             <metric name="comment_lines">0</metric>
@@ -3235,7 +3191,7 @@
             <metric name="lsloc">1</metric>
             <metric name="construct_nesting">1</metric>
          </unit>
-         <unit name="Server_Task" kind="task body" line="1544" col="4">
+         <unit name="Server_Task" kind="task body" line="1393" col="4">
             <metric name="all_lines">4</metric>
             <metric name="code_lines">4</metric>
             <metric name="comment_lines">0</metric>
@@ -3253,7 +3209,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run" kind="procedure body" line="1559" col="4">
+         <unit name="Run" kind="procedure body" line="1408" col="4">
             <metric name="all_lines">86</metric>
             <metric name="code_lines">46</metric>
             <metric name="comment_lines">28</metric>
@@ -3272,7 +3228,7 @@
             <metric name="essential_complexity">2</metric>
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
-            <unit name="Port_In_Use" kind="function body" line="1571" col="7">
+            <unit name="Port_In_Use" kind="function body" line="1420" col="7">
                <metric name="all_lines">18</metric>
                <metric name="code_lines">18</metric>
                <metric name="comment_lines">0</metric>
@@ -3296,22 +3252,22 @@
             </unit>
          </unit>
       </unit>
-      <metric name="statement_complexity">2.90</metric>
-      <metric name="expression_complexity">0.70</metric>
-      <metric name="cyclomatic_complexity">3.60</metric>
-      <metric name="essential_complexity">1.21</metric>
+      <metric name="statement_complexity">2.63</metric>
+      <metric name="expression_complexity">0.52</metric>
+      <metric name="cyclomatic_complexity">3.15</metric>
+      <metric name="essential_complexity">1.17</metric>
       <metric name="max_loop_nesting">3.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-gui.ads">
-      <metric name="all_lines">42</metric>
+      <metric name="all_lines">44</metric>
       <metric name="code_lines">4</metric>
-      <metric name="comment_lines">33</metric>
+      <metric name="comment_lines">35</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">89.18</metric>
+      <metric name="comment_percentage">89.74</metric>
       <metric name="blank_lines">5</metric>
       <metric name="average_lines_in_bodies">0.00</metric>
       <metric name="spark_lines">0</metric>
-      <unit name="BBT.GUI" kind="package" line="28" col="9">
+      <unit name="BBT.GUI" kind="package" line="30" col="9">
          <metric name="all_lines">15</metric>
          <metric name="code_lines">4</metric>
          <metric name="comment_lines">8</metric>
@@ -3323,13 +3279,13 @@
          <metric name="lsloc">4</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">1</metric>
-         <unit name="Terminal_Sink" kind="procedure" line="30" col="4">
+         <unit name="Terminal_Sink" kind="procedure" line="32" col="4">
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Run" kind="procedure" line="36" col="4">
+         <unit name="Run" kind="procedure" line="38" col="4">
             <metric name="all_parameters">0</metric>
          </unit>
       </unit>
@@ -4736,27 +4692,27 @@
       </unit>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-model-documents.adb">
-      <metric name="all_lines">288</metric>
-      <metric name="code_lines">212</metric>
-      <metric name="comment_lines">33</metric>
+      <metric name="all_lines">309</metric>
+      <metric name="code_lines">231</metric>
+      <metric name="comment_lines">34</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">13.46</metric>
-      <metric name="blank_lines">43</metric>
-      <metric name="average_lines_in_bodies">14.00</metric>
+      <metric name="comment_percentage">12.83</metric>
+      <metric name="blank_lines">44</metric>
+      <metric name="average_lines_in_bodies">14.35</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.Model.Documents" kind="package body" line="15" col="1">
-         <metric name="all_lines">274</metric>
-         <metric name="code_lines">206</metric>
-         <metric name="comment_lines">28</metric>
+         <metric name="all_lines">295</metric>
+         <metric name="code_lines">225</metric>
+         <metric name="comment_lines">29</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">11.96</metric>
-         <metric name="blank_lines">40</metric>
-         <metric name="all_subprograms">13</metric>
-         <metric name="all_stmts">54</metric>
-         <metric name="all_dcls">67</metric>
-         <metric name="lsloc">121</metric>
+         <metric name="comment_percentage">11.41</metric>
+         <metric name="blank_lines">41</metric>
+         <metric name="all_subprograms">14</metric>
+         <metric name="all_stmts">63</metric>
+         <metric name="all_dcls">73</metric>
+         <metric name="lsloc">136</metric>
          <metric name="unit_nesting">2</metric>
-         <metric name="construct_nesting">5</metric>
+         <metric name="construct_nesting">6</metric>
          <unit name="Doc_List" kind="expression function" line="21" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
@@ -5047,7 +5003,26 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Sum_Results" kind="procedure body" line="154" col="4">
+         <unit name="Failed_Scenarios" kind="function body" line="154" col="4">
+            <metric name="all_lines">19</metric>
+            <metric name="code_lines">19</metric>
+            <metric name="comment_lines">0</metric>
+            <metric name="eol_comments">0</metric>
+            <metric name="comment_percentage">0.00</metric>
+            <metric name="blank_lines">0</metric>
+            <metric name="all_stmts">9</metric>
+            <metric name="all_dcls">6</metric>
+            <metric name="lsloc">15</metric>
+            <metric name="construct_nesting">5</metric>
+            <metric name="all_parameters">0</metric>
+            <metric name="statement_complexity">7</metric>
+            <metric name="expression_complexity">0</metric>
+            <metric name="cyclomatic_complexity">7</metric>
+            <metric name="essential_complexity">1</metric>
+            <metric name="max_loop_nesting">3</metric>
+            <metric name="extra_exit_points">0</metric>
+         </unit>
+         <unit name="Sum_Results" kind="procedure body" line="175" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -5069,7 +5044,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Get_Results" kind="function body" line="162" col="4">
+         <unit name="Get_Results" kind="function body" line="183" col="4">
             <metric name="all_lines">32</metric>
             <metric name="code_lines">25</metric>
             <metric name="comment_lines">2</metric>
@@ -5091,7 +5066,7 @@
             <metric name="max_loop_nesting">2</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Get_Results" kind="function body" line="196" col="4">
+         <unit name="Get_Results" kind="function body" line="217" col="4">
             <metric name="all_lines">16</metric>
             <metric name="code_lines">15</metric>
             <metric name="comment_lines">1</metric>
@@ -5113,7 +5088,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Count_String_Image" kind="function body" line="214" col="4">
+         <unit name="Count_String_Image" kind="function body" line="235" col="4">
             <metric name="all_lines">7</metric>
             <metric name="code_lines">7</metric>
             <metric name="comment_lines">0</metric>
@@ -5135,7 +5110,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Background" kind="expression function" line="223" col="4">
+         <unit name="Background" kind="expression function" line="244" col="4">
             <metric name="all_lines">3</metric>
             <metric name="code_lines">3</metric>
             <metric name="comment_lines">0</metric>
@@ -5156,7 +5131,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Last_Doc" kind="expression function" line="228" col="4">
+         <unit name="Last_Doc" kind="expression function" line="249" col="4">
             <metric name="all_lines">4</metric>
             <metric name="code_lines">4</metric>
             <metric name="comment_lines">0</metric>
@@ -5177,7 +5152,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Apply_Filters" kind="procedure body" line="234" col="4">
+         <unit name="Apply_Filters" kind="procedure body" line="255" col="4">
             <metric name="all_lines">6</metric>
             <metric name="code_lines">6</metric>
             <metric name="comment_lines">0</metric>
@@ -5196,7 +5171,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Output_File_Name" kind="function body" line="242" col="4">
+         <unit name="Output_File_Name" kind="function body" line="263" col="4">
             <metric name="all_lines">12</metric>
             <metric name="code_lines">12</metric>
             <metric name="comment_lines">0</metric>
@@ -5218,7 +5193,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Generate_Badge" kind="procedure body" line="256" col="4">
+         <unit name="Generate_Badge" kind="procedure body" line="277" col="4">
             <metric name="all_lines">31</metric>
             <metric name="code_lines">30</metric>
             <metric name="comment_lines">0</metric>
@@ -5237,7 +5212,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
-            <unit name="Generate_URL" kind="function body" line="258" col="7">
+            <unit name="Generate_URL" kind="function body" line="279" col="7">
                <metric name="all_lines">23</metric>
                <metric name="code_lines">23</metric>
                <metric name="comment_lines">0</metric>
@@ -5258,18 +5233,18 @@
             </unit>
          </unit>
       </unit>
-      <metric name="statement_complexity">1.75</metric>
-      <metric name="expression_complexity">0.16</metric>
-      <metric name="cyclomatic_complexity">1.91</metric>
+      <metric name="statement_complexity">1.96</metric>
+      <metric name="expression_complexity">0.15</metric>
+      <metric name="cyclomatic_complexity">2.11</metric>
       <metric name="essential_complexity">1.08</metric>
-      <metric name="max_loop_nesting">2.00</metric>
+      <metric name="max_loop_nesting">3.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-model-documents.ads">
-      <metric name="all_lines">89</metric>
-      <metric name="code_lines">56</metric>
-      <metric name="comment_lines">18</metric>
+      <metric name="all_lines">95</metric>
+      <metric name="code_lines">57</metric>
+      <metric name="comment_lines">23</metric>
       <metric name="eol_comments">4</metric>
-      <metric name="comment_percentage">29.72</metric>
+      <metric name="comment_percentage">33.75</metric>
       <metric name="blank_lines">15</metric>
       <metric name="average_lines_in_bodies">0.00</metric>
       <metric name="spark_lines">0</metric>
@@ -5277,18 +5252,18 @@
          <metric name="contract">0</metric>
          <metric name="post">0</metric>
          <metric name="contract_complete">nyi</metric>
-         <metric name="all_lines">76</metric>
-         <metric name="code_lines">51</metric>
-         <metric name="comment_lines">13</metric>
+         <metric name="all_lines">82</metric>
+         <metric name="code_lines">52</metric>
+         <metric name="comment_lines">18</metric>
          <metric name="eol_comments">4</metric>
-         <metric name="comment_percentage">26.56</metric>
+         <metric name="comment_percentage">31.42</metric>
          <metric name="blank_lines">12</metric>
          <metric name="public_types">3</metric>
          <metric name="all_types">2</metric>
-         <metric name="public_subprograms">22</metric>
+         <metric name="public_subprograms">23</metric>
          <metric name="all_stmts">0</metric>
-         <metric name="all_dcls">52</metric>
-         <metric name="lsloc">52</metric>
+         <metric name="all_dcls">53</metric>
+         <metric name="lsloc">53</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">1</metric>
          <unit name="Current_Doc" kind="function" line="20" col="4">
@@ -5401,32 +5376,36 @@
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Sum_Results" kind="procedure" line="77" col="4">
-            <metric name="contract_complexity">1</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-         </unit>
-         <unit name="Get_Results" kind="function" line="78" col="4">
-            <metric name="contract_complexity">1</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-         </unit>
-         <unit name="Count_String_Image" kind="function" line="82" col="4">
-            <metric name="contract_complexity">1</metric>
-            <metric name="all_parameters">1</metric>
-               <metric name="in_parameters">1</metric>
-               <metric name="out_parameters">0</metric>
-               <metric name="in_out_parameters">0</metric>
-         </unit>
-         <unit name="Apply_Filters" kind="procedure" line="85" col="4">
+         <unit name="Failed_Scenarios" kind="function" line="77" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">0</metric>
          </unit>
-         <unit name="Generate_Badge" kind="procedure" line="87" col="4">
+         <unit name="Sum_Results" kind="procedure" line="83" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">1</metric>
+               <metric name="in_parameters">1</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+         </unit>
+         <unit name="Get_Results" kind="function" line="84" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">1</metric>
+               <metric name="in_parameters">1</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+         </unit>
+         <unit name="Count_String_Image" kind="function" line="88" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">1</metric>
+               <metric name="in_parameters">1</metric>
+               <metric name="out_parameters">0</metric>
+               <metric name="in_out_parameters">0</metric>
+         </unit>
+         <unit name="Apply_Filters" kind="procedure" line="91" col="4">
+            <metric name="contract_complexity">1</metric>
+            <metric name="all_parameters">0</metric>
+         </unit>
+         <unit name="Generate_Badge" kind="procedure" line="93" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">0</metric>
          </unit>
@@ -6309,20 +6288,20 @@
       <metric name="max_loop_nesting">0.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-model-steps.adb">
-      <metric name="all_lines">503</metric>
-      <metric name="code_lines">396</metric>
-      <metric name="comment_lines">39</metric>
+      <metric name="all_lines">513</metric>
+      <metric name="code_lines">402</metric>
+      <metric name="comment_lines">43</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">8.96</metric>
+      <metric name="comment_percentage">9.66</metric>
       <metric name="blank_lines">68</metric>
-      <metric name="average_lines_in_bodies">41.00</metric>
+      <metric name="average_lines_in_bodies">41.59</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.Model.Steps" kind="package body" line="15" col="1">
-         <metric name="all_lines">489</metric>
-         <metric name="code_lines">390</metric>
-         <metric name="comment_lines">34</metric>
+         <metric name="all_lines">499</metric>
+         <metric name="code_lines">396</metric>
+         <metric name="comment_lines">38</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">8.01</metric>
+         <metric name="comment_percentage">8.75</metric>
          <metric name="blank_lines">65</metric>
          <metric name="all_subprograms">10</metric>
          <metric name="all_stmts">108</metric>
@@ -6375,11 +6354,11 @@
             <metric name="extra_exit_points">0</metric>
          </unit>
          <unit name="Explain" kind="function body" line="64" col="4">
-            <metric name="all_lines">320</metric>
-            <metric name="code_lines">264</metric>
-            <metric name="comment_lines">10</metric>
+            <metric name="all_lines">330</metric>
+            <metric name="code_lines">270</metric>
+            <metric name="comment_lines">14</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">3.64</metric>
+            <metric name="comment_percentage">4.92</metric>
             <metric name="blank_lines">46</metric>
             <metric name="all_stmts">52</metric>
             <metric name="all_dcls">28</metric>
@@ -6391,8 +6370,8 @@
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
             <metric name="statement_complexity">36</metric>
-            <metric name="expression_complexity">27</metric>
-            <metric name="cyclomatic_complexity">63</metric>
+            <metric name="expression_complexity">30</metric>
+            <metric name="cyclomatic_complexity">66</metric>
             <metric name="essential_complexity">2</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">35</metric>
@@ -6610,7 +6589,7 @@
                </unit>
             </unit>
          </unit>
-         <unit name="Set_Parent" kind="procedure body" line="386" col="4">
+         <unit name="Set_Parent" kind="procedure body" line="396" col="4">
             <metric name="all_lines">5</metric>
             <metric name="code_lines">5</metric>
             <metric name="comment_lines">0</metric>
@@ -6632,7 +6611,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Get_Expected" kind="function body" line="393" col="4">
+         <unit name="Get_Expected" kind="function body" line="403" col="4">
             <metric name="all_lines">40</metric>
             <metric name="code_lines">27</metric>
             <metric name="comment_lines">10</metric>
@@ -6653,7 +6632,7 @@
             <metric name="essential_complexity">2</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">3</metric>
-            <unit name="File_Exists" kind="expression function" line="395" col="7">
+            <unit name="File_Exists" kind="expression function" line="405" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -6675,7 +6654,7 @@
                <metric name="max_loop_nesting">0</metric>
             </unit>
          </unit>
-         <unit name="Create_Step" kind="expression function" line="435" col="4">
+         <unit name="Create_Step" kind="expression function" line="445" col="4">
             <metric name="all_lines">12</metric>
             <metric name="code_lines">12</metric>
             <metric name="comment_lines">0</metric>
@@ -6696,7 +6675,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Set_Filter" kind="procedure body" line="449" col="4">
+         <unit name="Set_Filter" kind="procedure body" line="459" col="4">
             <metric name="all_lines">7</metric>
             <metric name="code_lines">7</metric>
             <metric name="comment_lines">0</metric>
@@ -6718,7 +6697,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Set_Has_Syntax_Error" kind="procedure body" line="458" col="4">
+         <unit name="Set_Has_Syntax_Error" kind="procedure body" line="468" col="4">
             <metric name="all_lines">7</metric>
             <metric name="code_lines">7</metric>
             <metric name="comment_lines">0</metric>
@@ -6740,7 +6719,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Has_Syntax_Error" kind="expression function" line="467" col="4">
+         <unit name="Has_Syntax_Error" kind="expression function" line="477" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
             <metric name="comment_lines">0</metric>
@@ -6761,7 +6740,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Apply_Filters_To" kind="procedure body" line="471" col="4">
+         <unit name="Apply_Filters_To" kind="procedure body" line="481" col="4">
             <metric name="all_lines">21</metric>
             <metric name="code_lines">16</metric>
             <metric name="comment_lines">2</metric>
@@ -6783,7 +6762,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Parent" kind="expression function" line="494" col="4">
+         <unit name="Parent" kind="expression function" line="504" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
             <metric name="comment_lines">0</metric>
@@ -6804,7 +6783,7 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Last_Step" kind="expression function" line="498" col="4">
+         <unit name="Last_Step" kind="expression function" line="508" col="4">
             <metric name="all_lines">4</metric>
             <metric name="code_lines">4</metric>
             <metric name="comment_lines">0</metric>
@@ -6827,17 +6806,17 @@
          </unit>
       </unit>
       <metric name="statement_complexity">2.87</metric>
-      <metric name="expression_complexity">2.00</metric>
-      <metric name="cyclomatic_complexity">4.87</metric>
+      <metric name="expression_complexity">2.12</metric>
+      <metric name="cyclomatic_complexity">5.00</metric>
       <metric name="essential_complexity">1.12</metric>
       <metric name="max_loop_nesting">1.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-model-steps.ads">
-      <metric name="all_lines">255</metric>
-      <metric name="code_lines">117</metric>
-      <metric name="comment_lines">111</metric>
+      <metric name="all_lines">267</metric>
+      <metric name="code_lines">122</metric>
+      <metric name="comment_lines">118</metric>
       <metric name="eol_comments">3</metric>
-      <metric name="comment_percentage">50.00</metric>
+      <metric name="comment_percentage">50.41</metric>
       <metric name="blank_lines">27</metric>
       <metric name="average_lines_in_bodies">0.00</metric>
       <metric name="spark_lines">0</metric>
@@ -6845,21 +6824,21 @@
          <metric name="contract">2</metric>
          <metric name="post">1</metric>
          <metric name="contract_complete">nyi</metric>
-         <metric name="all_lines">243</metric>
-         <metric name="code_lines">113</metric>
-         <metric name="comment_lines">106</metric>
+         <metric name="all_lines">255</metric>
+         <metric name="code_lines">118</metric>
+         <metric name="comment_lines">113</metric>
          <metric name="eol_comments">3</metric>
-         <metric name="comment_percentage">49.77</metric>
+         <metric name="comment_percentage">50.21</metric>
          <metric name="blank_lines">24</metric>
          <metric name="public_types">7</metric>
          <metric name="all_types">6</metric>
          <metric name="public_subprograms">12</metric>
          <metric name="all_stmts">0</metric>
-         <metric name="all_dcls">114</metric>
-         <metric name="lsloc">114</metric>
+         <metric name="all_dcls">116</metric>
+         <metric name="lsloc">116</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">1</metric>
-         <unit name="Filtered_By_Default" kind="expression function" line="142" col="4">
+         <unit name="Filtered_By_Default" kind="expression function" line="154" col="4">
             <metric name="contract">0</metric>
             <metric name="post">0</metric>
             <metric name="contract_complete">nyi</metric>
@@ -6880,84 +6859,84 @@
             <metric name="essential_complexity">1</metric>
             <metric name="max_loop_nesting">0</metric>
          </unit>
-         <unit name="Set_Parent" kind="procedure" line="202" col="4">
+         <unit name="Set_Parent" kind="procedure" line="214" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Create_Step" kind="function" line="205" col="4">
+         <unit name="Create_Step" kind="function" line="217" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">3</metric>
                <metric name="in_parameters">3</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Put_Image" kind="procedure" line="210" col="4">
+         <unit name="Put_Image" kind="procedure" line="222" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Put_Image" kind="procedure" line="213" col="4">
+         <unit name="Put_Image" kind="procedure" line="225" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Explain" kind="function" line="218" col="4">
+         <unit name="Explain" kind="function" line="230" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Get_Expected" kind="function" line="222" col="4">
+         <unit name="Get_Expected" kind="function" line="234" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Apply_Filters_To" kind="procedure" line="227" col="4">
+         <unit name="Apply_Filters_To" kind="procedure" line="239" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">0</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Parent" kind="function" line="230" col="3">
+         <unit name="Parent" kind="function" line="242" col="3">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Set_Filter" kind="procedure" line="237" col="4">
+         <unit name="Set_Filter" kind="procedure" line="249" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Set_Has_Syntax_Error" kind="procedure" line="241" col="4">
+         <unit name="Set_Has_Syntax_Error" kind="procedure" line="253" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">2</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Has_Syntax_Error" kind="function" line="243" col="4">
+         <unit name="Has_Syntax_Error" kind="function" line="255" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">0</metric>
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">1</metric>
          </unit>
-         <unit name="Last_Step" kind="function" line="252" col="4">
+         <unit name="Last_Step" kind="function" line="264" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">0</metric>
@@ -8711,25 +8690,25 @@
       <metric name="max_loop_nesting">0.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-scenarios-steps-initialize_gui_grammar.adb">
-      <metric name="all_lines">77</metric>
-      <metric name="code_lines">52</metric>
+      <metric name="all_lines">83</metric>
+      <metric name="code_lines">58</metric>
       <metric name="comment_lines">15</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">22.38</metric>
+      <metric name="comment_percentage">20.54</metric>
       <metric name="blank_lines">10</metric>
-      <metric name="average_lines_in_bodies">35.50</metric>
+      <metric name="average_lines_in_bodies">41.00</metric>
       <metric name="spark_lines">0</metric>
       <unit name="Initialize_GUI_Grammar" kind="procedure body" line="14" col="1">
-         <metric name="all_lines">64</metric>
-         <metric name="code_lines">51</metric>
+         <metric name="all_lines">70</metric>
+         <metric name="code_lines">57</metric>
          <metric name="comment_lines">5</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">8.92</metric>
+         <metric name="comment_percentage">8.06</metric>
          <metric name="blank_lines">8</metric>
          <metric name="all_subprograms">2</metric>
-         <metric name="all_stmts">31</metric>
+         <metric name="all_stmts">36</metric>
          <metric name="all_dcls">2</metric>
-         <metric name="lsloc">33</metric>
+         <metric name="lsloc">38</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">2</metric>
          <metric name="all_parameters">0</metric>
@@ -8740,15 +8719,15 @@
          <metric name="max_loop_nesting">0</metric>
          <metric name="extra_exit_points">0</metric>
          <unit name="Register_Keywords" kind="procedure body" line="19" col="4">
-            <metric name="all_lines">20</metric>
-            <metric name="code_lines">20</metric>
+            <metric name="all_lines">25</metric>
+            <metric name="code_lines">25</metric>
             <metric name="comment_lines">0</metric>
             <metric name="eol_comments">0</metric>
             <metric name="comment_percentage">0.00</metric>
             <metric name="blank_lines">0</metric>
-            <metric name="all_stmts">17</metric>
+            <metric name="all_stmts">22</metric>
             <metric name="all_dcls">1</metric>
-            <metric name="lsloc">18</metric>
+            <metric name="lsloc">23</metric>
             <metric name="construct_nesting">1</metric>
             <metric name="all_parameters">0</metric>
             <metric name="statement_complexity">1</metric>
@@ -9049,20 +9028,20 @@
       <metric name="max_loop_nesting">0.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-scenarios-steps-process_keyword.adb">
-      <metric name="all_lines">270</metric>
-      <metric name="code_lines">172</metric>
-      <metric name="comment_lines">52</metric>
+      <metric name="all_lines">281</metric>
+      <metric name="code_lines">178</metric>
+      <metric name="comment_lines">57</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">23.21</metric>
+      <metric name="comment_percentage">24.25</metric>
       <metric name="blank_lines">46</metric>
-      <metric name="average_lines_in_bodies">171.00</metric>
+      <metric name="average_lines_in_bodies">177.00</metric>
       <metric name="spark_lines">0</metric>
       <unit name="Process_Keyword" kind="procedure body" line="10" col="1">
-         <metric name="all_lines">261</metric>
-         <metric name="code_lines">171</metric>
-         <metric name="comment_lines">47</metric>
+         <metric name="all_lines">272</metric>
+         <metric name="code_lines">177</metric>
+         <metric name="comment_lines">52</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">21.55</metric>
+         <metric name="comment_percentage">22.70</metric>
          <metric name="blank_lines">43</metric>
          <metric name="all_subprograms">1</metric>
          <metric name="all_stmts">75</metric>
@@ -9074,15 +9053,15 @@
             <metric name="out_parameters">0</metric>
             <metric name="in_out_parameters">1</metric>
          <metric name="statement_complexity">52</metric>
-         <metric name="expression_complexity">7</metric>
-         <metric name="cyclomatic_complexity">59</metric>
+         <metric name="expression_complexity">9</metric>
+         <metric name="cyclomatic_complexity">61</metric>
          <metric name="essential_complexity">1</metric>
          <metric name="max_loop_nesting">0</metric>
          <metric name="extra_exit_points">0</metric>
       </unit>
       <metric name="statement_complexity">52.00</metric>
-      <metric name="expression_complexity">7.00</metric>
-      <metric name="cyclomatic_complexity">59.00</metric>
+      <metric name="expression_complexity">9.00</metric>
+      <metric name="cyclomatic_complexity">61.00</metric>
       <metric name="essential_complexity">1.00</metric>
       <metric name="max_loop_nesting">0.00</metric>
    </file>
@@ -14130,25 +14109,25 @@
       </unit>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-tests-runner.adb">
-      <metric name="all_lines">1131</metric>
-      <metric name="code_lines">882</metric>
-      <metric name="comment_lines">139</metric>
+      <metric name="all_lines">1149</metric>
+      <metric name="code_lines">898</metric>
+      <metric name="comment_lines">141</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">13.61</metric>
+      <metric name="comment_percentage">13.57</metric>
       <metric name="blank_lines">110</metric>
-      <metric name="average_lines_in_bodies">91.77</metric>
+      <metric name="average_lines_in_bodies">93.55</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.Tests.Runner" kind="package body" line="48" col="1">
-         <metric name="all_lines">1084</metric>
-         <metric name="code_lines">845</metric>
-         <metric name="comment_lines">134</metric>
+         <metric name="all_lines">1102</metric>
+         <metric name="code_lines">861</metric>
+         <metric name="comment_lines">136</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">13.68</metric>
+         <metric name="comment_percentage">13.64</metric>
          <metric name="blank_lines">105</metric>
          <metric name="all_subprograms">9</metric>
          <metric name="all_stmts">261</metric>
-         <metric name="all_dcls">75</metric>
-         <metric name="lsloc">336</metric>
+         <metric name="all_dcls">78</metric>
+         <metric name="lsloc">339</metric>
          <metric name="unit_nesting">1</metric>
          <metric name="construct_nesting">5</metric>
          <unit name="Subject_Or_Object_String" kind="expression function" line="59" col="4">
@@ -14209,23 +14188,23 @@
                <metric name="in_out_parameters">1</metric>
          </unit>
          <unit name="Run_Step" kind="procedure body" line="78" col="4">
-            <metric name="all_lines">674</metric>
-            <metric name="code_lines">562</metric>
-            <metric name="comment_lines">60</metric>
+            <metric name="all_lines">692</metric>
+            <metric name="code_lines">578</metric>
+            <metric name="comment_lines">62</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">9.64</metric>
+            <metric name="comment_percentage">9.68</metric>
             <metric name="blank_lines">52</metric>
             <metric name="all_stmts">153</metric>
-            <metric name="all_dcls">23</metric>
-            <metric name="lsloc">176</metric>
+            <metric name="all_dcls">26</metric>
+            <metric name="lsloc">179</metric>
             <metric name="construct_nesting">4</metric>
             <metric name="all_parameters">3</metric>
                <metric name="in_parameters">1</metric>
                <metric name="out_parameters">1</metric>
                <metric name="in_out_parameters">1</metric>
             <metric name="statement_complexity">66</metric>
-            <metric name="expression_complexity">9</metric>
-            <metric name="cyclomatic_complexity">75</metric>
+            <metric name="expression_complexity">16</metric>
+            <metric name="cyclomatic_complexity">82</metric>
             <metric name="essential_complexity">12</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">7</metric>
@@ -14284,7 +14263,7 @@
                <metric name="max_loop_nesting">0</metric>
             </unit>
          </unit>
-         <unit name="Run_Scenario" kind="procedure body" line="754" col="4">
+         <unit name="Run_Scenario" kind="procedure body" line="772" col="4">
             <metric name="all_lines">79</metric>
             <metric name="code_lines">58</metric>
             <metric name="comment_lines">11</metric>
@@ -14306,7 +14285,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Run_Feature" kind="procedure body" line="835" col="4">
+         <unit name="Run_Feature" kind="procedure body" line="853" col="4">
             <metric name="all_lines">25</metric>
             <metric name="code_lines">21</metric>
             <metric name="comment_lines">2</metric>
@@ -14328,7 +14307,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run_Background" kind="procedure body" line="862" col="4">
+         <unit name="Run_Background" kind="procedure body" line="880" col="4">
             <metric name="all_lines">11</metric>
             <metric name="code_lines">10</metric>
             <metric name="comment_lines">1</metric>
@@ -14350,7 +14329,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">1</metric>
          </unit>
-         <unit name="Run_Doc_Background" kind="procedure body" line="875" col="4">
+         <unit name="Run_Doc_Background" kind="procedure body" line="893" col="4">
             <metric name="all_lines">19</metric>
             <metric name="code_lines">18</metric>
             <metric name="comment_lines">1</metric>
@@ -14372,7 +14351,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run_Feature_Background" kind="procedure body" line="896" col="4">
+         <unit name="Run_Feature_Background" kind="procedure body" line="914" col="4">
             <metric name="all_lines">23</metric>
             <metric name="code_lines">22</metric>
             <metric name="comment_lines">1</metric>
@@ -14394,7 +14373,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run_Scenario_List" kind="procedure body" line="921" col="4">
+         <unit name="Run_Scenario_List" kind="procedure body" line="939" col="4">
             <metric name="all_lines">47</metric>
             <metric name="code_lines">31</metric>
             <metric name="comment_lines">16</metric>
@@ -14416,7 +14395,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Run_Doc" kind="procedure body" line="970" col="4">
+         <unit name="Run_Doc" kind="procedure body" line="988" col="4">
             <metric name="all_lines">97</metric>
             <metric name="code_lines">65</metric>
             <metric name="comment_lines">16</metric>
@@ -14438,7 +14417,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">3</metric>
          </unit>
-         <unit name="Run_All" kind="procedure body" line="1069" col="4">
+         <unit name="Run_All" kind="procedure body" line="1087" col="4">
             <metric name="all_lines">61</metric>
             <metric name="code_lines">39</metric>
             <metric name="comment_lines">11</metric>
@@ -14459,8 +14438,8 @@
          </unit>
       </unit>
       <metric name="statement_complexity">8.30</metric>
-      <metric name="expression_complexity">1.92</metric>
-      <metric name="cyclomatic_complexity">10.23</metric>
+      <metric name="expression_complexity">2.46</metric>
+      <metric name="cyclomatic_complexity">10.76</metric>
       <metric name="essential_complexity">2.61</metric>
       <metric name="max_loop_nesting">2.00</metric>
    </file>
@@ -16052,27 +16031,27 @@
       <metric name="max_loop_nesting">0.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/bbt-writers.adb">
-      <metric name="all_lines">216</metric>
-      <metric name="code_lines">162</metric>
-      <metric name="comment_lines">27</metric>
+      <metric name="all_lines">226</metric>
+      <metric name="code_lines">167</metric>
+      <metric name="comment_lines">32</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">14.28</metric>
+      <metric name="comment_percentage">16.08</metric>
       <metric name="blank_lines">27</metric>
-      <metric name="average_lines_in_bodies">10.21</metric>
+      <metric name="average_lines_in_bodies">10.57</metric>
       <metric name="spark_lines">0</metric>
       <unit name="BBT.Writers" kind="package body" line="7" col="1">
-         <metric name="all_lines">210</metric>
-         <metric name="code_lines">162</metric>
-         <metric name="comment_lines">22</metric>
+         <metric name="all_lines">220</metric>
+         <metric name="code_lines">167</metric>
+         <metric name="comment_lines">27</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">11.95</metric>
+         <metric name="comment_percentage">13.91</metric>
          <metric name="blank_lines">26</metric>
          <metric name="all_subprograms">14</metric>
-         <metric name="all_stmts">51</metric>
-         <metric name="all_dcls">72</metric>
-         <metric name="lsloc">123</metric>
+         <metric name="all_stmts">54</metric>
+         <metric name="all_dcls">73</metric>
+         <metric name="lsloc">127</metric>
          <metric name="unit_nesting">1</metric>
-         <metric name="construct_nesting">4</metric>
+         <metric name="construct_nesting">5</metric>
          <unit name="Is_Enabled" kind="expression function" line="22" col="4">
             <metric name="all_lines">1</metric>
             <metric name="code_lines">1</metric>
@@ -16331,25 +16310,25 @@
             <metric name="extra_exit_points">0</metric>
          </unit>
          <unit name="Put_Overall_Results" kind="procedure body" line="139" col="4">
-            <metric name="all_lines">7</metric>
-            <metric name="code_lines">7</metric>
-            <metric name="comment_lines">0</metric>
+            <metric name="all_lines">17</metric>
+            <metric name="code_lines">12</metric>
+            <metric name="comment_lines">5</metric>
             <metric name="eol_comments">0</metric>
-            <metric name="comment_percentage">0.00</metric>
+            <metric name="comment_percentage">29.41</metric>
             <metric name="blank_lines">0</metric>
-            <metric name="all_stmts">3</metric>
-            <metric name="all_dcls">2</metric>
-            <metric name="lsloc">5</metric>
-            <metric name="construct_nesting">2</metric>
+            <metric name="all_stmts">6</metric>
+            <metric name="all_dcls">3</metric>
+            <metric name="lsloc">9</metric>
+            <metric name="construct_nesting">4</metric>
             <metric name="all_parameters">0</metric>
-            <metric name="statement_complexity">2</metric>
+            <metric name="statement_complexity">4</metric>
             <metric name="expression_complexity">0</metric>
-            <metric name="cyclomatic_complexity">2</metric>
+            <metric name="cyclomatic_complexity">4</metric>
             <metric name="essential_complexity">1</metric>
-            <metric name="max_loop_nesting">1</metric>
+            <metric name="max_loop_nesting">2</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Explain" kind="procedure body" line="148" col="4">
+         <unit name="Explain" kind="procedure body" line="158" col="4">
             <metric name="all_lines">10</metric>
             <metric name="code_lines">10</metric>
             <metric name="comment_lines">0</metric>
@@ -16371,7 +16350,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Explain" kind="procedure body" line="160" col="4">
+         <unit name="Explain" kind="procedure body" line="170" col="4">
             <metric name="all_lines">16</metric>
             <metric name="code_lines">13</metric>
             <metric name="comment_lines">0</metric>
@@ -16393,7 +16372,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Explain" kind="procedure body" line="178" col="4">
+         <unit name="Explain" kind="procedure body" line="188" col="4">
             <metric name="all_lines">17</metric>
             <metric name="code_lines">15</metric>
             <metric name="comment_lines">0</metric>
@@ -16415,7 +16394,7 @@
             <metric name="max_loop_nesting">1</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Explain" kind="procedure body" line="197" col="4">
+         <unit name="Explain" kind="procedure body" line="207" col="4">
             <metric name="all_lines">8</metric>
             <metric name="code_lines">8</metric>
             <metric name="comment_lines">0</metric>
@@ -16437,7 +16416,7 @@
             <metric name="max_loop_nesting">2</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Register" kind="procedure body" line="207" col="4">
+         <unit name="Register" kind="procedure body" line="217" col="4">
             <metric name="all_lines">5</metric>
             <metric name="code_lines">5</metric>
             <metric name="comment_lines">0</metric>
@@ -16459,7 +16438,7 @@
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">0</metric>
          </unit>
-         <unit name="Get_Writer" kind="expression function" line="213" col="4">
+         <unit name="Get_Writer" kind="expression function" line="223" col="4">
             <metric name="all_lines">2</metric>
             <metric name="code_lines">2</metric>
             <metric name="comment_lines">0</metric>
@@ -16481,9 +16460,9 @@
             <metric name="max_loop_nesting">0</metric>
          </unit>
       </unit>
-      <metric name="statement_complexity">1.89</metric>
+      <metric name="statement_complexity">2.00</metric>
       <metric name="expression_complexity">0.31</metric>
-      <metric name="cyclomatic_complexity">2.21</metric>
+      <metric name="cyclomatic_complexity">2.31</metric>
       <metric name="essential_complexity">1.10</metric>
       <metric name="max_loop_nesting">2.00</metric>
    </file>
@@ -16628,37 +16607,37 @@
       </unit>
    </file>
    <file name="/home/lionel/prj/bbt/src/file_utilities.adb">
-      <metric name="all_lines">183</metric>
-      <metric name="code_lines">104</metric>
-      <metric name="comment_lines">52</metric>
+      <metric name="all_lines">212</metric>
+      <metric name="code_lines">117</metric>
+      <metric name="comment_lines">65</metric>
       <metric name="eol_comments">2</metric>
-      <metric name="comment_percentage">34.61</metric>
-      <metric name="blank_lines">27</metric>
-      <metric name="average_lines_in_bodies">33.33</metric>
+      <metric name="comment_percentage">36.81</metric>
+      <metric name="blank_lines">30</metric>
+      <metric name="average_lines_in_bodies">37.33</metric>
       <metric name="spark_lines">0</metric>
-      <unit name="File_Utilities" kind="package body" line="18" col="1">
-         <metric name="all_lines">166</metric>
-         <metric name="code_lines">97</metric>
-         <metric name="comment_lines">46</metric>
+      <unit name="File_Utilities" kind="package body" line="19" col="1">
+         <metric name="all_lines">194</metric>
+         <metric name="code_lines">109</metric>
+         <metric name="comment_lines">59</metric>
          <metric name="eol_comments">2</metric>
-         <metric name="comment_percentage">33.56</metric>
-         <metric name="blank_lines">23</metric>
+         <metric name="comment_percentage">36.30</metric>
+         <metric name="blank_lines">26</metric>
          <metric name="all_subprograms">3</metric>
          <metric name="all_stmts">21</metric>
-         <metric name="all_dcls">28</metric>
-         <metric name="lsloc">49</metric>
+         <metric name="all_dcls">33</metric>
+         <metric name="lsloc">54</metric>
          <metric name="unit_nesting">2</metric>
          <metric name="construct_nesting">4</metric>
-         <unit name="Short_Path" kind="function body" line="26" col="4">
-            <metric name="all_lines">127</metric>
-            <metric name="code_lines">66</metric>
-            <metric name="comment_lines">43</metric>
+         <unit name="Short_Path" kind="function body" line="27" col="4">
+            <metric name="all_lines">155</metric>
+            <metric name="code_lines">78</metric>
+            <metric name="comment_lines">56</metric>
             <metric name="eol_comments">2</metric>
-            <metric name="comment_percentage">41.28</metric>
-            <metric name="blank_lines">18</metric>
+            <metric name="comment_percentage">43.28</metric>
+            <metric name="blank_lines">21</metric>
             <metric name="all_stmts">15</metric>
-            <metric name="all_dcls">18</metric>
-            <metric name="lsloc">33</metric>
+            <metric name="all_dcls">23</metric>
+            <metric name="lsloc">38</metric>
             <metric name="unit_nesting">1</metric>
             <metric name="construct_nesting">3</metric>
             <metric name="all_parameters">3</metric>
@@ -16666,12 +16645,12 @@
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
             <metric name="statement_complexity">6</metric>
-            <metric name="expression_complexity">6</metric>
-            <metric name="cyclomatic_complexity">12</metric>
+            <metric name="expression_complexity">7</metric>
+            <metric name="cyclomatic_complexity">13</metric>
             <metric name="essential_complexity">6</metric>
             <metric name="max_loop_nesting">0</metric>
             <metric name="extra_exit_points">5</metric>
-            <unit name="Remove_Final_Separator" kind="expression function" line="31" col="7">
+            <unit name="Remove_Final_Separator" kind="expression function" line="32" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -16692,7 +16671,7 @@
                <metric name="essential_complexity">1</metric>
                <metric name="max_loop_nesting">0</metric>
             </unit>
-            <unit name="Remove_Heading_Separator" kind="expression function" line="39" col="7">
+            <unit name="Remove_Heading_Separator" kind="expression function" line="40" col="7">
                <metric name="all_lines">4</metric>
                <metric name="code_lines">4</metric>
                <metric name="comment_lines">0</metric>
@@ -16713,7 +16692,49 @@
                <metric name="essential_complexity">1</metric>
                <metric name="max_loop_nesting">0</metric>
             </unit>
-            <unit name="&quot;=&quot;" kind="function body" line="64" col="7">
+            <unit name="Is_Resolvable" kind="expression function" line="60" col="7">
+               <metric name="all_lines">9</metric>
+               <metric name="code_lines">6</metric>
+               <metric name="comment_lines">3</metric>
+               <metric name="eol_comments">0</metric>
+               <metric name="comment_percentage">33.33</metric>
+               <metric name="blank_lines">0</metric>
+               <metric name="all_stmts">0</metric>
+               <metric name="all_dcls">2</metric>
+               <metric name="lsloc">2</metric>
+               <metric name="construct_nesting">1</metric>
+               <metric name="all_parameters">1</metric>
+                  <metric name="in_parameters">1</metric>
+                  <metric name="out_parameters">0</metric>
+                  <metric name="in_out_parameters">0</metric>
+               <metric name="statement_complexity">1</metric>
+               <metric name="expression_complexity">3</metric>
+               <metric name="cyclomatic_complexity">4</metric>
+               <metric name="essential_complexity">1</metric>
+               <metric name="max_loop_nesting">0</metric>
+            </unit>
+            <unit name="Resolved" kind="expression function" line="77" col="7">
+               <metric name="all_lines">2</metric>
+               <metric name="code_lines">2</metric>
+               <metric name="comment_lines">0</metric>
+               <metric name="eol_comments">0</metric>
+               <metric name="comment_percentage">0.00</metric>
+               <metric name="blank_lines">0</metric>
+               <metric name="all_stmts">0</metric>
+               <metric name="all_dcls">2</metric>
+               <metric name="lsloc">2</metric>
+               <metric name="construct_nesting">1</metric>
+               <metric name="all_parameters">1</metric>
+                  <metric name="in_parameters">1</metric>
+                  <metric name="out_parameters">0</metric>
+                  <metric name="in_out_parameters">0</metric>
+               <metric name="statement_complexity">1</metric>
+               <metric name="expression_complexity">1</metric>
+               <metric name="cyclomatic_complexity">2</metric>
+               <metric name="essential_complexity">1</metric>
+               <metric name="max_loop_nesting">0</metric>
+            </unit>
+            <unit name="&quot;=&quot;" kind="function body" line="93" col="7">
                <metric name="all_lines">8</metric>
                <metric name="code_lines">8</metric>
                <metric name="comment_lines">0</metric>
@@ -16736,7 +16757,7 @@
                <metric name="extra_exit_points">1</metric>
             </unit>
          </unit>
-         <unit name="Escape" kind="function body" line="155" col="4">
+         <unit name="Escape" kind="function body" line="184" col="4">
             <metric name="all_lines">27</metric>
             <metric name="code_lines">26</metric>
             <metric name="comment_lines">0</metric>
@@ -16759,18 +16780,18 @@
             <metric name="extra_exit_points">0</metric>
          </unit>
       </unit>
-      <metric name="statement_complexity">2.40</metric>
-      <metric name="expression_complexity">1.60</metric>
-      <metric name="cyclomatic_complexity">4.00</metric>
-      <metric name="essential_complexity">2.20</metric>
+      <metric name="statement_complexity">2.00</metric>
+      <metric name="expression_complexity">1.85</metric>
+      <metric name="cyclomatic_complexity">3.85</metric>
+      <metric name="essential_complexity">1.85</metric>
       <metric name="max_loop_nesting">1.00</metric>
    </file>
    <file name="/home/lionel/prj/bbt/src/file_utilities.ads">
-      <metric name="all_lines">124</metric>
+      <metric name="all_lines">135</metric>
       <metric name="code_lines">9</metric>
-      <metric name="comment_lines">107</metric>
+      <metric name="comment_lines">118</metric>
       <metric name="eol_comments">0</metric>
-      <metric name="comment_percentage">92.24</metric>
+      <metric name="comment_percentage">92.91</metric>
       <metric name="blank_lines">8</metric>
       <metric name="average_lines_in_bodies">0.00</metric>
       <metric name="spark_lines">0</metric>
@@ -16778,11 +16799,11 @@
          <metric name="contract">1</metric>
          <metric name="post">1</metric>
          <metric name="contract_complete">nyi</metric>
-         <metric name="all_lines">116</metric>
+         <metric name="all_lines">127</metric>
          <metric name="code_lines">8</metric>
-         <metric name="comment_lines">102</metric>
+         <metric name="comment_lines">113</metric>
          <metric name="eol_comments">0</metric>
-         <metric name="comment_percentage">92.72</metric>
+         <metric name="comment_percentage">93.38</metric>
          <metric name="blank_lines">6</metric>
          <metric name="public_subprograms">2</metric>
          <metric name="all_stmts">0</metric>
@@ -16818,7 +16839,7 @@
                <metric name="out_parameters">0</metric>
                <metric name="in_out_parameters">0</metric>
          </unit>
-         <unit name="Escape" kind="function" line="110" col="4">
+         <unit name="Escape" kind="function" line="121" col="4">
             <metric name="contract_complexity">1</metric>
             <metric name="all_parameters">1</metric>
                <metric name="in_parameters">1</metric>
@@ -18709,22 +18730,22 @@
       <metric name="essential_complexity">1.00</metric>
       <metric name="max_loop_nesting">0.00</metric>
    </file>
-   <metric name="all_lines">18573</metric>
-   <metric name="code_lines">12031</metric>
-   <metric name="comment_lines">4213</metric>
+   <metric name="all_lines">18605</metric>
+   <metric name="code_lines">12000</metric>
+   <metric name="comment_lines">4280</metric>
    <metric name="eol_comments">61</metric>
-   <metric name="comment_percentage">26.31</metric>
-   <metric name="blank_lines">2329</metric>
-   <metric name="average_lines_in_bodies">20.31</metric>
+   <metric name="comment_percentage">26.66</metric>
+   <metric name="blank_lines">2325</metric>
+   <metric name="average_lines_in_bodies">20.30</metric>
    <metric name="spark_lines">0</metric>
    <metric name="public_types">31</metric>
    <metric name="all_types">84</metric>
-   <metric name="public_subprograms">220</metric>
-   <metric name="all_subprograms">446</metric>
-   <metric name="all_stmts">3405</metric>
-   <metric name="all_dcls">4193</metric>
-   <metric name="lsloc">7598</metric>
-   <metric name="average_complexity">3.32</metric>
+   <metric name="public_subprograms">225</metric>
+   <metric name="all_subprograms">444</metric>
+   <metric name="all_stmts">3372</metric>
+   <metric name="all_dcls">4204</metric>
+   <metric name="lsloc">7576</metric>
+   <metric name="average_complexity">3.31</metric>
    <coupling>
       <file name="/home/lionel/prj/bbt/src/bbt.ads">
          <unit name="BBT" line="28" col="1">
@@ -18733,7 +18754,7 @@
          </unit>
       </file>
       <file name="/home/lionel/prj/bbt/src/bbt-backends.ads">
-         <unit name="BBT.Backends" line="17" col="1">
+         <unit name="BBT.Backends" line="18" col="1">
             <metric name="tagged_fan-out_coupling">0</metric>
             <metric name="hierarchy_fan-out_coupling">0</metric>
             <metric name="tagged_fan-in_coupling">0</metric>
@@ -18781,7 +18802,7 @@
          </unit>
       </file>
       <file name="/home/lionel/prj/bbt/src/bbt-gui.ads">
-         <unit name="BBT.GUI" line="28" col="9">
+         <unit name="BBT.GUI" line="30" col="9">
             <metric name="control_fan-out_coupling">11</metric>
             <metric name="control_fan-in_coupling">0</metric>
             <metric name="unit_fan-out_coupling">15</metric>

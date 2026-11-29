@@ -76,6 +76,28 @@ package body BBT.Backends is
       end if;
    end Widget_Enabled;
 
+   function Widget_Selected
+     (Role : String; Name : String) return Boolean
+   is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Widget_Selected (Role, Name);
+      end if;
+   end Widget_Selected;
+
+   function Widget_Checked
+     (Role : String; Name : String) return Boolean
+   is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Widget_Checked (Role, Name);
+      end if;
+   end Widget_Checked;
+
    function Press_Widget (Role : String; Name : String) return Boolean is
    begin
       if Selected = null then

@@ -395,6 +395,7 @@ package body BBT.Backends.Adi2.Bridge is
                   Visible     => Member_Boolean (Own, "visible") = 2,
                   Disabled    => Index (States, "disabled") /= 0,
                   Selected    => Index (States, "selected") /= 0,
+                  Checked     => Index (States, "checked") /= 0,
                   Child_Count => Member_Number (Own, "child_count")));
          end;
          Start := Open + 1;

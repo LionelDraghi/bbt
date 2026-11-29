@@ -55,13 +55,13 @@ help:
 	echo "  release      : full release chain: complete clean (distclean),"
 	echo "                 release builds (bbt and tools), then a full"
 	echo "                 test replay on the release executable, with the"
-	echo "                 results under $(RESULTS_ROOT)/release;"
-	echo "                 only a green replay unlocks the release"
+	echo "                 results under $(RESULTS_ROOT)/release"
 	echo "  tools        : build the sut and rpl tools, and create the"
 	echo "                 sut, bbt and gcc links in tests/"
-	echo "  check [cli (default) | gtk4 | webserver | all ]"
-	echo "               : run the tests (cli runs only the cli tests suites; gtk4 runs only the"
-	echo "                 shared GUI suite of backends/scenarios)"
+	echo "  check [cli (default) | gtk4 | webapp | adi2 | webserver | all ]"
+	echo "               : run the tests (cli runs only the cli tests suites; gtk4,"
+	echo "                 webapp and adi2 run only the shared GUI suite of"
+	echo "                 backends/scenarios)"
 	echo "  features     : run the functional tests only (docs/cli_features)"
 	echo "  examples     : run the sanity checks only (docs/examples)"
 	echo "  sanity       : alias of examples"
@@ -236,11 +236,11 @@ doc: ./bbt$(EXE_SUFFIX)
 
 	echo Checking links in md files
 ifeq ($(OS), Windows_NT)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path docs/tests_results/Linux --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
+	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Linux --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
 else ifeq ($(PLATFORM), Darwin)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Linux | grep '\[Err' && echo OK 
+	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Linux | grep '\[Err' && echo OK 
 else ifeq ($(PLATFORM), Linux)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
+	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
 else
 	echo "Unknown platform $(PLATFORM)"
 	exit 1

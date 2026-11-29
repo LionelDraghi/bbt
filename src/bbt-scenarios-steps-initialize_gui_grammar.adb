@@ -22,6 +22,7 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("appears");
       Lexer.Register_Keyword ("button");
       Lexer.Register_Keyword ("textbox");
+      Lexer.Register_Keyword ("checkbox");
       Lexer.Register_Keyword ("dialog");
       Lexer.Register_Keyword ("press");
       Lexer.Register_Keyword ("close");
@@ -31,6 +32,10 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("into");
       Lexer.Register_Keyword ("list");
       Lexer.Register_Keyword ("listitem");
+      Lexer.Register_Keyword ("listbox");
+      Lexer.Register_Keyword ("option");
+      Lexer.Register_Keyword ("selected");
+      Lexer.Register_Keyword ("checked");
       Lexer.Register_Keyword ("empty");
       Lexer.Register_Keyword ("has");
       Lexer.Register_Keyword ("items");
@@ -49,7 +54,8 @@ begin
         GUI_Widget_Exists, "there is a `role` named `name`");
 
    Set ([Then_P], No_SA, No_Subject, Is_V, Obj_Widget_State,
-        GUI_Widget_State, "the `name` `role` is enabled / disabled");
+        GUI_Widget_State,
+        "the `name` `role` is enabled / disabled / selected / checked");
 
    Set ([Then_P], No_SA, No_Subject, Contains, Obj_Text,
         GUI_Widget_Contains, "the `name` `role` contains `text`");
@@ -66,7 +72,7 @@ begin
 
    Set ([When_P], No_SA, No_Subject, Press, Obj_Text,
         GUI_Press_Widget, "I press the `name` `role`");
-   Set ([When_P], No_SA, No_Subject, Close, Obj_Window_Name,
+   Set ([When_P, Then_P], No_SA, No_Subject, Close, Obj_Window_Name,
         GUI_Close_Window,
         "I close the window / the `title` window");
    Set ([When_P], No_SA, No_Subject, Type_Text, Obj_Widget_Name,

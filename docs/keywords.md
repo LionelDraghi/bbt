@@ -38,6 +38,7 @@
 - appears
 - button
 - textbox
+- checkbox
 - dialog
 - press
 - close
@@ -47,6 +48,10 @@
 - into
 - list
 - listitem
+- listbox
+- option
+- selected
+- checked
 - empty
 - has
 - items

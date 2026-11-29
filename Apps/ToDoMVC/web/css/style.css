@@ -4,19 +4,31 @@
  SPDX-FileCopyrightText: 2026 Lionel Draghi
 
  Styling of the web implementation of the ToDoMVC witness app. Per
- the spec (Apps/ToDoMVC/ToDoMVC.md), the colors and the zone borders
- are visual only: a scenario never relies on them.
+ the spec (Apps/ToDoMVC/ToDoMVC.md), the colors, the borders and the
+ layout are visual only: a scenario never relies on them, and the
+ widget naming contract (role + accessible name) is the interface.
 */
+
+html,
+body {
+  height: 100%;
+}
 
 body {
   font-family: system-ui, sans-serif;
   margin: 0;
-  padding: 1rem;
-  color: #212121;
+  color: #21252b;
+  background: #fafafa;
 }
 
+/* The window itself: the boot page's single root, filled with the
+   rendered page (cf. html/boot.html). */
 #app {
-  max-width: 42rem;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* The [hidden] rule: the zones below set their own display, which
@@ -25,95 +37,204 @@ body {
   display: none !important;
 }
 
-#creation {
+/* The window: three horizontal bands — header, body, status bar. The
+   body takes the height the other two leave, so the status bar stays
+   the last row of the window whatever the number of todos. */
+.page {
   display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+/* Header: the creation line, then the Show Done List control */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.creation {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
 }
 
 #new-todo {
-  flex: 1;
+  min-width: 18rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
 }
 
-#filters {
-  display: flex;
-  gap: 0.5rem;
-  margin: 0.5rem 0;
-}
-
-#filters button[aria-pressed="true"] {
-  background: #cfd8dc;
-  font-weight: bold;
-}
-
-.zone {
-  border: 1px solid;
-  border-radius: 6px;
-  min-height: 90px;
-  padding: 0.25rem 0.5rem;
-  margin: 0.25rem 0;
-}
-
-.zone-name {
-  display: block;
-  font-weight: bold;
-}
-
-#todo-zone {
-  border-color: #1565c0;
-}
-
-#done-zone {
-  border-color: #2e7d32;
-}
-
-#todo-zone .zone-name {
-  color: #1565c0;
-}
-
-#done-zone .zone-name {
-  color: #2e7d32;
-}
-
-ul.list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-ul.list li {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-}
-
-li .title {
-  color: #1565c0;
-  text-align: left;
+#create,
+#complete,
+#edit,
+#delete,
+#forget {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: #eef0f3;
+  color: #21252b;
   cursor: pointer;
 }
 
+/* A control with no meaning in the current state stays in place and
+   is disabled, with a visibly different aspect (spec, Appearance) */
+#create:disabled,
+#complete:disabled,
+#edit:disabled,
+#delete:disabled,
+#forget:disabled {
+  color: #adb5bd;
+  background: #f1f3f5;
+  border-color: #e9ecef;
+  cursor: default;
+}
+
+/* The Show Done List control: a checkbox drawn as a box then its name */
+.show-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.show-done .mark {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #adb5bd;
+  border-radius: 3px;
+  background: #fff;
+}
+
+.show-done[aria-checked="true"] .mark {
+  border-color: #195ac8;
+  background: #195ac8;
+}
+
+.show-done[aria-checked="true"] .mark::after {
+  content: "\2713";
+  display: block;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-align: center;
+}
+
+/* The body: the two zones side by side. Unchecking Show Done List
+   takes the Done zone away as a whole, and the To do zone then takes
+   the whole width. */
+.zones {
+  display: flex;
+  gap: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1 1 0;
+  padding: 0.5rem;
+  border: 1px solid;
+  border-radius: 8px;
+  background: #eef0f3;
+  min-height: 8rem;
+}
+
+#todo-zone {
+  border-color: #195ac8;
+}
+
+#done-zone {
+  border-color: #207a3c;
+}
+
+.zone-name {
+  font-weight: bold;
+  flex: 0 0 auto;
+}
+
+#todo-zone .zone-name {
+  color: #195ac8;
+}
+
+#done-zone .zone-name {
+  color: #207a3c;
+}
+
+/* A list is a display zone of its own: it grows, and keeps a minimal
+   height, so that two empty zones still read as display zones on a
+   fresh application */
+ul.list {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  flex: 1 1 auto;
+  min-height: 5rem;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+}
+
+ul.list li {
+  padding: 0.15rem 0.25rem;
+  cursor: pointer;
+}
+
+li .title {
+  display: block;
+  text-align: left;
+  color: #195ac8;
+}
+
 li .title.done {
-  color: #2e7d32;
+  color: #207a3c;
   text-decoration: line-through;
 }
 
+/* The selection: the selected todo is highlighted, so that the
+   controls that apply to it are obvious */
 li .title.selected {
   font-weight: bold;
+  background: #dbe6fb;
 }
 
-#selection {
+li .title.done.selected {
+  background: #dcefe2;
+}
+
+/* The controls under each list apply to its todos */
+.actions {
   display: flex;
   gap: 0.5rem;
-  margin: 0.5rem 0;
+  flex: 0 0 auto;
 }
 
-#footer {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.5rem;
+/* The status bar: the last row of the window, spanning its width, and
+   drawn sunken — a darker panel under a darker top edge and a lit
+   bottom one — so that it reads as the bottom band of the window even
+   when its counter has nothing to announce */
+.status {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid;
+  border-color: #b0b7bf #fff #fff #b0b7bf;
+  border-radius: 4px;
+  background: #e4e7eb;
+  color: #5c6670;
 }
 
-#counter {
-  flex: 1;
+.counter {
+  display: block;
 }

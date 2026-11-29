@@ -39,6 +39,7 @@ missing, each with the command that fixes it
 | `todomvc_gtk4`  | `Apps/ToDoMVC/gtk4`  | `todomvc` witness (Linux, CI-only)| local, unpublished |
 | `todomvc_web`   | `Apps/ToDoMVC/web`   | `todomvc` witness (gnoga)        | local, unpublished |
 | `todomvc_adi2`  | `Apps/ToDoMVC/adi2`  | `todomvc` witness (Adi2)         | local, unpublished |
+| `mixer_gtk4`    | `Apps/Mixer/gtk4`    | `mixer` witness (Linux)          | local, unpublished |
 
 The `bbt_backends` library holds what every backend needs and no GUI
 stack provides: the harness deadline and the bounded polling
@@ -59,7 +60,7 @@ conventions the bridge allows).
 
 ## What each backend supports
 
-The shared suite (`Apps/ToDoMVC/docs/features/`) runs the same steps
+The shared suite (the Features chapter of `Apps/ToDoMVC/ToDoMVC.md`) runs the same steps
 against each backend and its witness; which of them each backend
 implements, on which platform and through which toolkit, is the
 [GUI capability matrix](gui_matrix.md) — one row per vocabulary entry,

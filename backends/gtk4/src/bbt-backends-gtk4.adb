@@ -61,6 +61,12 @@ package body BBT.Backends.Gtk4 is
    pragma Import (C, Atspi_Accessible_Get_Child_At_Index,
                      "atspi_accessible_get_child_at_index");
 
+   function Atspi_Accessible_Get_Parent
+     (Obj : System.Address; Error : System.Address) return System.Address;
+   pragma Import (C, Atspi_Accessible_Get_Parent,
+                     "atspi_accessible_get_parent");
+   --  Returns a new reference, like Get_Child_At_Index
+
    function Atspi_Accessible_Get_Name
      (Obj : System.Address; Error : System.Address) return System.Address;
    pragma Import (C, Atspi_Accessible_Get_Name,
@@ -90,8 +96,25 @@ package body BBT.Backends.Gtk4 is
    Role_Text        : constant int := 61;
    Role_List        : constant int := 31;
    Role_List_Item   : constant int := 32;
+   Role_List_Box    : constant int := 98;
+   Role_Check_Box   : constant int := 7;
+   --  LIST_BOX exists in the AtspiRoleType enumeration, but no GTK 4
+   --  widget emits it: GtkListBox carries the LIST role, its rows the
+   --  LIST_ITEM one. The `listbox` and `list` words therefore resolve
+   --  to the same pair (cf. Same_Role), and `option` to the row role:
+   --  what tells a choice list from a plain one is the selection the
+   --  items carry, not a distinct role.
    State_Sensitive  : constant int := 24;
+   State_Selected   : constant int := 23;
+   State_Checked    : constant int := 4;
    State_Focused    : constant int := 12;
+   --  SHOWING = 25: the values follow the AtspiStateType enumeration
+   --  of atspi-constants.h, where SENSITIVE is 24 and SHOWING the next
+   --  one. A window that was destroyed but whose accessible node still
+   --  lingers is unmapped but not removed at once, and only this state
+   --  tells a live window from a dying one (the Mixer witness's
+   --  confirmation, destroyed as the story dismisses it).
+   State_Showing    : constant int := 25;
 
    function Atspi_State_Set_Contains
      (Set : System.Address; State : int) return int;
@@ -259,6 +282,15 @@ package body BBT.Backends.Gtk4 is
       return System.Null_Address;
    end Window_Of;
 
+   function Same_Role (Observed, Wanted : int) return Boolean is
+     (Observed = Wanted
+      or else (Observed = Role_List_Box and then Wanted = Role_List)
+      or else (Observed = Role_List and then Wanted = Role_List_Box));
+   --  The vocabulary role is matched on the role the toolkit reports,
+   --  never on a role only the specification knows: a LIST_BOX node
+   --  answers a `list` lookup and conversely, since GTK 4 reports
+   --  both GtkListBox kinds under the LIST role.
+
    --  Depth-first search for a node of role Role. When Name_Text is
    --  empty, any node of the role matches: the caller owns the
    --  returned reference, every visited node is unref'd.
@@ -282,8 +314,9 @@ package body BBT.Backends.Gtk4 is
       for C in 1 .. Atspi_Accessible_Get_Child_Count (Obj) loop
          Child := Atspi_Accessible_Get_Child_At_Index (Obj, int (C - 1));
          if Child /= System.Null_Address then
-            if Atspi_Accessible_Get_Role (Child, System.Null_Address)
-                 = Role
+            if Same_Role (Atspi_Accessible_Get_Role (Child,
+                                                     System.Null_Address),
+                          Role)
               and then (Name_Text = ""
                         or else C_String_Of
                                   (Atspi_Accessible_Get_Name
@@ -401,6 +434,15 @@ package body BBT.Backends.Gtk4 is
       end loop;
       return System.Null_Address;
    end App_Node;
+
+   --  The root of the widget searches. It is the whole application,
+   --  not its first window: a widget living in a dialog window — a
+   --  second toplevel of the same process, like the confirmation of
+   --  the Mixer witness (cf. G025) — is a child of the application,
+   --  not of the main window, so a first-frame root never reached it.
+   --  The caller owns the returned reference, as with Window_Of.
+   function Widget_Root return System.Address is
+     (App_Node);
 
    --  The steps below poll the accessibility tree within the harness
    --  deadline: the application window appears, then its subtree
@@ -664,6 +706,89 @@ package body BBT.Backends.Gtk4 is
       return -1;
    end Atspi_Action_Named;
 
+   --  The index of the field's own submit action, -1 when none is
+   --  exposed. A field that can commit may expose that commit as an
+   --  action of its own — the same one its Return handling runs — in
+   --  an action group of the widget: the GTK 4 bridge then names it
+   -- "<group>.submit" (cf. the witness app's "entry.submit"), so the
+   -- match carries the group prefix or not.
+   function Atspi_Submit_Action (Obj : System.Address) return int is
+      Suffix : constant String := ".submit";
+   begin
+      for A in 0 .. Atspi_Action_Get_N_Actions
+                      (Obj, System.Null_Address) - 1
+      loop
+         declare
+            Name : constant String :=
+              C_String_Of (Atspi_Action_Get_Action_Name
+                             (Obj, A, System.Null_Address));
+         begin
+            if Name = "submit"
+              or else
+                (Name'Length >= Suffix'Length
+                 and then Name
+                   (Name'Last - Suffix'Length + 1 .. Name'Last) = Suffix)
+            then
+               return A;
+            end if;
+         end;
+      end loop;
+      return -1;
+   end Atspi_Submit_Action;
+
+   --  The application's windows the user can see: the children of the
+   --  application node in the SHOWING state (cf. State_Showing). The
+   --  caller owns the returned reference, as with Window_Of.
+   function Is_Showing (Node : System.Address) return Boolean is
+     (Node /= System.Null_Address
+        and then Atspi_State_Set_Contains
+                   (Atspi_Accessible_Get_State_Set (Node),
+                    State_Showing) /= 0);
+
+   function Showing_Window_Count (App : System.Address) return int is
+      Count : int := 0;
+   begin
+      if App = System.Null_Address then
+         return 0;
+      end if;
+      for W in 1 .. Atspi_Accessible_Get_Child_Count (App) loop
+         declare
+            Frame : constant System.Address :=
+              Atspi_Accessible_Get_Child_At_Index (App, int (W - 1));
+         begin
+            if Frame /= System.Null_Address then
+               if Is_Showing (Frame) then
+                  Count := Count + 1;
+               end if;
+               G_Object_Unref (Frame);
+            end if;
+         end;
+      end loop;
+      return Count;
+   end Showing_Window_Count;
+
+   function Showing_Window (App : System.Address) return System.Address is
+   begin
+      if App = System.Null_Address then
+         return System.Null_Address;
+      end if;
+      for W in 1 .. Atspi_Accessible_Get_Child_Count (App) loop
+         declare
+            Frame : constant System.Address :=
+              Atspi_Accessible_Get_Child_At_Index (App, int (W - 1));
+         begin
+            if Frame = System.Null_Address then
+               null;
+            elsif Is_Showing (Frame) then
+               return Frame;
+            else
+               G_Object_Unref (Frame);
+            end if;
+         end;
+      end loop;
+      return System.Null_Address;
+   end Showing_Window;
+
    --  The G095 window close: the window.close action of the frame
    --  accessible — graceful, the application's own close path, its
    --  persistence hooks included — then the bounded wait for the
@@ -682,31 +807,57 @@ package body BBT.Backends.Gtk4 is
       Windows : int;
 
       function Gone return Boolean is
-         Left : constant System.Address := Window_Of (Title);
       begin
-         if Left /= System.Null_Address then
-            G_Object_Unref (Left);
-            return False;
+         --  The unnamed form watches the windows the user can see: a
+         --  window being destroyed leaves no showing window behind,
+         --  even while its node lingers in the tree.
+         if Title = "" then
+            declare
+               Left_App : constant System.Address := App_Node;
+            begin
+               if Left_App = System.Null_Address then
+                  return True;
+               end if;
+               declare
+                  Left : constant int := Showing_Window_Count (Left_App);
+               begin
+                  G_Object_Unref (Left_App);
+                  return Left = 0;
+               end;
+            end;
          end if;
-         return True;
+         declare
+            Left : constant System.Address := Window_Of (Title);
+         begin
+            if Left /= System.Null_Address then
+               G_Object_Unref (Left);
+               return False;
+            end if;
+            return True;
+         end;
       end Gone;
       function Poll is new Eventually (Gone);
 
    begin
       if Title = "" then
-         --  The unnamed form requires a single target window
+         --  The unnamed form requires a single target window, one the
+         --  user can see: a window being destroyed is not one, so a
+         --  story that dismisses a dialog can still close the app's
+         --  window by the plain form.
          App := App_Node;
          if App = System.Null_Address then
             return False;
          end if;
-         Windows := Atspi_Accessible_Get_Child_Count (App);
-         G_Object_Unref (App);
+         Windows := Showing_Window_Count (App);
          if Windows > 1 then
+            G_Object_Unref (App);
             return False;
          end if;
+         Frame := Showing_Window (App);
+         G_Object_Unref (App);
+      else
+         Frame := Window_Of (Title);
       end if;
-
-      Frame := Window_Of (Title);
       if Frame = System.Null_Address then
          return False;
       end if;
@@ -758,7 +909,10 @@ package body BBT.Backends.Gtk4 is
       elsif T = "textbox" then return Role_Text;
       elsif T = "dialog"  then return Role_Dialog;
       elsif T = "list"    then return Role_List;
+      elsif T = "listbox" then return Role_List;
       elsif T = "listitem" then return Role_List_Item;
+      elsif T = "option"   then return Role_List_Item;
+      elsif T = "checkbox" then return Role_Check_Box;
       else return -1;
       end if;
    end Atspi_Role_Of;
@@ -768,7 +922,7 @@ package body BBT.Backends.Gtk4 is
 
    function Atspi_Widget_Named (Role : String; Name : String) return Boolean is
       function Try return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame = System.Null_Address then
@@ -793,7 +947,7 @@ package body BBT.Backends.Gtk4 is
       Widget : System.Address := System.Null_Address;
 
       function Present return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
@@ -821,6 +975,83 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Widget_Enabled;
 
+   --  The selected state of the named widget: the STATE_SELECTED of a
+   --  list row, i.e. the item of a choice list the user has chosen
+   --  (G045). Read like the enabled state: the widget presence is
+   --  waited for, the state is read once at that moment, the running
+   --  action having already settled in the application.
+
+   function Atspi_Widget_Selected
+     (Role : String; Name : String) return Boolean
+   is
+      Widget : System.Address := System.Null_Address;
+
+      function Present return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame /= System.Null_Address then
+            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            G_Object_Unref (Frame);
+            Widget := Found;
+         end if;
+         return Widget /= System.Null_Address;
+      end Present;
+
+      function Selected return Boolean is
+         In_State : constant Boolean :=
+           Atspi_State_Set_Contains
+             (Atspi_Accessible_Get_State_Set (Widget),
+              State_Selected) /= 0;
+      begin
+         G_Object_Unref (Widget);
+         Widget := System.Null_Address;
+         return In_State;
+      end Selected;
+
+      function Poll is new Eventually_Get (Present   => Present,
+                                           Observed  => Selected);
+   begin
+      return Poll;
+   end Atspi_Widget_Selected;
+
+   --  The checked state of the named widget: the STATE_CHECKED of a
+   --  toggle control, i.e. the aria-checked of a checkbox (G045).
+
+   function Atspi_Widget_Checked
+     (Role : String; Name : String) return Boolean
+   is
+      Widget : System.Address := System.Null_Address;
+
+      function Present return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame /= System.Null_Address then
+            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            G_Object_Unref (Frame);
+            Widget := Found;
+         end if;
+         return Widget /= System.Null_Address;
+      end Present;
+
+      function Checked return Boolean is
+         In_State : constant Boolean :=
+           Atspi_State_Set_Contains
+             (Atspi_Accessible_Get_State_Set (Widget),
+              State_Checked) /= 0;
+      begin
+         G_Object_Unref (Widget);
+         Widget := System.Null_Address;
+         return In_State;
+      end Checked;
+
+      function Poll is new Eventually_Get (Present   => Present,
+                                           Observed  => Checked);
+   begin
+      return Poll;
+   end Atspi_Widget_Checked;
+
 
    --  Semantic activation of the named widget: the first AT-SPI
    --  action of the first widget of role Role named Name.
@@ -829,7 +1060,7 @@ package body BBT.Backends.Gtk4 is
       Widget : System.Address := System.Null_Address;
 
       function Present return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
@@ -909,19 +1140,16 @@ package body BBT.Backends.Gtk4 is
    --  the value set of I type, then the submission of the value, as
    --  when a user presses Return in the field. The value set alone
    --  is not a submission, and no accessibility API activates a
-   --  GTK 4 entry (no exposed action, GrabFocus refused, a newline
-   --  inserted through the editable text interface is filtered out):
-   --  the only external path to the entry's Return handling is the
-   --  keyboard synthesis of the accessibility stack itself
-   --  (atspi_generate_keyboard_event, the virtual keyboards API —
-   --  the same call onboard makes). The synthesis is delegated to
-   --  the accessibility daemon, so no windowing call is made here;
-   --  the daemon injects by its own environment: verified on
-   --  at-spi2-core 2.62, the registryd takes the XTest route when
-   --  WAYLAND_DISPLAY is unset, and the Wayland route otherwise
-   --  (which reaches the compositor's focused window, needs
-   --  compositor support, and cannot target the application of the
-   --  step: synthesizing from a Wayland session is unreliable).
+   --  GTK 4 entry (no exposed action — the toolkit's own `activate`
+   --  action is a silent no-op on an entry —, GrabFocus refused, a
+   --  newline inserted through the editable text interface is
+   --  filtered out). The carrier is therefore the application's:
+   --  a field that exposes the commit as an action of its own —
+   --  `submit`, the same one its Return handling runs, cf. the
+   --  witness app — is committed through it, a semantic activation
+   --  delivered whatever the windowing stack; a field that exposes
+   --  none gets the keyboard synthesis of the accessibility stack
+   --  itself, whose delivery depends on the desktop (below).
 
    function Atspi_Enter_Into
      (Role : String; Name : String; Text : String) return Boolean
@@ -954,18 +1182,84 @@ package body BBT.Backends.Gtk4 is
               Text  => C_Text,
               Error => System.Null_Address) /= 0;
          Key_Done : Boolean;
+
+         --  The node that carries the field's commit action, and the
+         --  action's index. The field itself first, then the first
+         --  ancestor exposing one: the GTK 4 bridge exposes a widget
+         --  action group's actions on the group's widget only when its
+         --  a11y node merges them (boxes do, entries and buttons do
+         --  not), so the witness puts the submit action on the box
+         --  grouping the field. Node comes back Null_Address when no
+         --  ancestor up to the window exposes one. The caller unrefs
+         --  Node when it is not Widget.
+         procedure Find_Submit (Node : out System.Address; Idx : out int) is
+            Current : System.Address := Widget;
+            Parent  : System.Address;
+            Depth   : Natural := 0;
+         begin
+            Node := System.Null_Address;
+            Idx  := -1;
+            loop
+               Idx := Atspi_Submit_Action (Current);
+               exit when Idx >= 0;
+               exit when Depth = 4;
+               Depth := Depth + 1;
+               Parent := Atspi_Accessible_Get_Parent
+                           (Current, System.Null_Address);
+               if Current /= Widget then
+                  G_Object_Unref (Current);
+               end if;
+               exit when Parent = System.Null_Address;
+               Current := Parent;
+            end loop;
+            if Idx >= 0 then
+               Node := Current;
+            elsif Current /= Widget then
+               G_Object_Unref (Current);
+            end if;
+         end Find_Submit;
+
+         Submit_Node : System.Address;
+         Submit_Idx  : int;
       begin
-         --  Let the value set settle in the field before synthesizing
-         --  the Return key: the key must be processed by the entry
-         --  after its text changed, not concurrently. The keystring
-         --  argument is not read by the PRESSRELEASE form (NULL).
+         --  Let the value set settle in the field before committing:
+         --  the commit must be processed by the entry after its text
+         --  changed, not concurrently. The keystring argument is not
+         --  read by the PRESSRELEASE form (NULL).
          delay 0.2;
-         Key_Done :=
-           Atspi_Generate_Keyboard_Event
-             (Keycode   => Return_Keycode,
-              Keystring => Interfaces.C.Strings.Null_Ptr,
-              Synth     => Atspi_Key_Pressrelease,
-              Error     => System.Null_Address) /= 0;
+         Find_Submit (Submit_Node, Submit_Idx);
+         if Submit_Node /= System.Null_Address then
+            --  The field (or its grouping box) exposes the commit as
+            --  an action of its own — the same one its Return handling
+            --  runs, cf. the witness app: a semantic activation,
+            --  delivered to this application whatever the windowing
+            --  stack and whatever surface holds the focus.
+            Key_Done := Atspi_Action_Do_Action
+                          (Submit_Node, Submit_Idx, System.Null_Address) /= 0;
+            if Submit_Node /= Widget then
+               G_Object_Unref (Submit_Node);
+            end if;
+         else
+            --  A field that exposes no submit action: the only external
+            --  path to its Return handling is the keyboard synthesis of
+            --  the accessibility stack itself (atspi_generate_keyboard_
+            --  event, the virtual keyboards API — the same call onboard
+            --  makes). The synthesis is delegated to the accessibility
+            --  daemon, so no windowing call is made here; the daemon
+            --  injects by its own environment: verified on
+            --  at-spi2-core 2.62, the registryd takes the XTest route
+            --  when WAYLAND_DISPLAY is unset, and the Wayland route
+            --  otherwise (which reaches the compositor's focused
+            --  window, needs compositor support, and cannot target the
+            --  application of the step: synthesizing from a Wayland
+            --  session is unreliable).
+            Key_Done :=
+              Atspi_Generate_Keyboard_Event
+                (Keycode   => Return_Keycode,
+                 Keystring => Interfaces.C.Strings.Null_Ptr,
+                 Synth     => Atspi_Key_Pressrelease,
+                 Error     => System.Null_Address) /= 0;
+         end if;
          Interfaces.C.Strings.Free (C_Text);
          G_Object_Unref (Editable);
          G_Object_Unref (Widget);
@@ -987,7 +1281,7 @@ package body BBT.Backends.Gtk4 is
      (Role, Name, Expected : String) return Boolean
    is
       function Try return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame = System.Null_Address then
@@ -1011,6 +1305,33 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Widget_Contains;
 
+   --  A container's child count reads from a tree the toolkit updates
+   --  asynchronously: a row inserted or removed a moment earlier may
+   --  not be reflected yet, and the count then reads the old value —
+   --  zero on a list that has just been filled. The count is therefore
+   --  read over a settle window: the last two reads must agree, and
+   --  the window has a floor, since two early reads agree on the stale
+   --  value as well.
+   Settle_Floor    : constant Duration := 0.4;
+   Settle_Deadline : constant Duration := 2.5;
+   Settle_Interval : constant Duration := 0.05;
+
+   function Settled_Child_Count (Obj : System.Address) return Natural is
+      Start    : constant Time := Clock;
+      Deadline : constant Time := Start + Settle_Deadline;
+      Seen     : int := Atspi_Accessible_Get_Child_Count (Obj);
+      Read     : int;
+   begin
+      loop
+         exit when Clock > Deadline;
+         delay Settle_Interval;
+         Read := Atspi_Accessible_Get_Child_Count (Obj);
+         exit when Read = Seen and then Clock - Start >= Settle_Floor;
+         Seen := Read;
+      end loop;
+      return Natural (Seen);
+   end Settled_Child_Count;
+
    --  The named container widget holds no child (empty list checks,
    --  G080). The existence of the widget is polled first: a list
    --  only known to the builder is not an empty list.
@@ -1019,7 +1340,7 @@ package body BBT.Backends.Gtk4 is
       Widget : System.Address := System.Null_Address;
 
       function Present return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
@@ -1031,8 +1352,7 @@ package body BBT.Backends.Gtk4 is
       end Present;
 
       function Empty return Boolean is
-         Kids : constant int :=
-           Atspi_Accessible_Get_Child_Count (Widget);
+         Kids : constant Natural := Settled_Child_Count (Widget);
       begin
          G_Object_Unref (Widget);
          Widget := System.Null_Address;
@@ -1051,7 +1371,7 @@ package body BBT.Backends.Gtk4 is
       Widget : System.Address := System.Null_Address;
 
       function Present return Boolean is
-         Frame : constant System.Address := Window_Of ("");
+         Frame : constant System.Address := Widget_Root;
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
@@ -1063,12 +1383,11 @@ package body BBT.Backends.Gtk4 is
       end Present;
 
       function Item_Count return int is
-         Kids : constant int :=
-                  Atspi_Accessible_Get_Child_Count (Widget);
+         Kids : constant Natural := Settled_Child_Count (Widget);
       begin
          G_Object_Unref (Widget);
          Widget := System.Null_Address;
-         return Kids;
+         return int (Kids);
       end Item_Count;
 
       function Poll is new Eventually (Attempt => Present);
@@ -1144,6 +1463,24 @@ package body BBT.Backends.Gtk4 is
       return Atspi_Widget_Enabled (Role, Name);
    end Widget_Enabled;
 
+   function Widget_Selected
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Widget_Selected (Role, Name);
+   end Widget_Selected;
+
+   function Widget_Checked
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Widget_Checked (Role, Name);
+   end Widget_Checked;
+
    function Press_Widget
      (The_Backend : Gtk4_Backend; Role : String; Name : String)
       return Boolean
@@ -1206,9 +1543,9 @@ package body BBT.Backends.Gtk4 is
       if not Atspi_Enter_Into (Role, Name, Text) then
          raise No_Backend_Available
            with "cannot enter into " & Name
-              & " (no editable text field of that name, or the"
-              & " accessibility daemon did not accept the Return"
-              & " key synthesis, cf. G035)";
+              & " (no editable text field of that name, or neither a"
+              & " submit action nor an accepted Return key synthesis,"
+              & " cf. G035)";
       end if;
    end Enter_Into;
 

@@ -60,6 +60,18 @@ package BBT.Backends.Gtk4 is
    --  The user-visible enabled state of the named widget (STATE_
    --  SENSITIVE on GTK 4, which never emits STATE_ENABLED)
 
+   overriding function Widget_Selected
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The user-visible selected state of the named widget (STATE_
+   --  SELECTED of a list row, G045)
+
+   overriding function Widget_Checked
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The user-visible checked state of the named widget (STATE_CHECKED
+   --  of a toggle control, G045)
+
    overriding function Press_Widget
      (The_Backend : Gtk4_Backend; Role : String; Name : String)
       return Boolean;

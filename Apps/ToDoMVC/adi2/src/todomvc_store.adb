@@ -14,12 +14,6 @@ package body TodoMVC_Store is
    use Ada.Text_IO;
    use TodoMVC_Model;
 
-   function Filter_Label (Kind : Filter_Kind) return String is
-     (case Kind is
-        when All_Filter       => "All",
-        when Active_Filter    => "Active",
-        when Completed_Filter => "Completed");
-
    procedure Load (List : in out Todo_List) is
       File : File_Type;
       Line : String (1 .. 1024);
@@ -33,15 +27,16 @@ package body TodoMVC_Store is
       while not End_Of_File (File) loop
          Get_Line (File, Line, Len);
          if Len > 2 then
-            if Line (1 .. 2) = "F " then
-               Set_Filter
-                 (List,
-                  (if    Line (3 .. Len) = "Active"    then Active_Filter
-                   elsif Line (3 .. Len) = "Completed" then Completed_Filter
-                   else All_Filter));
+            if Line (1 .. 2) = "S " then
+               Set_Show_Done_List (List, Line (3 .. Len) = "on");
             elsif Line (1 .. 2) = "U " or else Line (1 .. 2) = "D " then
-               Add (List, Line (3 .. Len));
-               Set_Done (List, Length (List), Line (1) = 'D');
+               declare
+                  Added : constant Boolean := Add (List, Line (3 .. Len));
+               begin
+                  if Added then
+                     Set_Done (List, Length (List), Line (1) = 'D');
+                  end if;
+               end;
             end if;
          end if;
       end loop;
@@ -57,15 +52,11 @@ package body TodoMVC_Store is
    procedure Save (List : Todo_List) is
       File : File_Type;
    begin
-      if Length (List) = 0 then
-         if Ada.Directories.Exists (State_File_Name) then
-            Ada.Directories.Delete_File (State_File_Name);
-         end if;
-         return;
-      end if;
-
+      --  The display state of the Done zone is persisted like the
+      --  todos: an application restarted with the zone collapsed
+      --  starts collapsed, so the file exists even with no todo.
       Create (File, Out_File, State_File_Name);
-      Put_Line (File, "F " & Filter_Label (Filter (List)));
+      Put_Line (File, "S " & (if Show_Done_List (List) then "on" else "off"));
       for I in 1 .. Length (List) loop
          declare
             Item : constant Todo := Todo_At (List, I);

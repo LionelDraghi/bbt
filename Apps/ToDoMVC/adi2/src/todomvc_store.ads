@@ -6,10 +6,10 @@
 
 --  The witness persistence, in the format the other ToDoMVC
 --  implementations use (cf. ../web/README.md, ../ToDoMVC.md): one
---  'U <title>' (undone) or 'D <title>' (done) line per todo, plus a
---  'F <filter>' line. Written on every model change, so that closing
---  the window never loses an acknowledged change; an edition in
---  progress is not persisted.
+--  'S on' / 'S off' line for the Done zone display, then one
+--  'U <title>' (undone) or 'D <title>' (done) line per todo. Written
+--  on every model change, so that closing the window never loses an
+--  acknowledged change; an edition in progress is not persisted.
 
 with TodoMVC_Model;
 
@@ -22,7 +22,8 @@ package TodoMVC_Store is
    --  leaves the fresh app as it is
 
    procedure Save (List : TodoMVC_Model.Todo_List);
-   --  Writes State_File_Name, or removes it when the list is empty:
-   --  a fresh app then starts with no list and no footer
+   --  Writes State_File_Name, even with no todo: the Done zone
+   --  display is persisted on its own, so a list emptied by Forget
+   --  still remembers a collapsed zone
 
 end TodoMVC_Store;

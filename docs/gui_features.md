@@ -5,7 +5,7 @@ pending vocabulary stays in [proposed](proposed/), tracked by
 [specifications.md](specifications.md). Each entry links to the user
 story scenarios that exercise it: the stories live in the shared
 witness suite
-([Apps/ToDoMVC/docs/features](../Apps/ToDoMVC/docs/features)) —
+([Apps/ToDoMVC/ToDoMVC.md](../Apps/ToDoMVC/ToDoMVC.md#features)) —
 one scenario launches the app once and checks everything the
 implemented vocabulary allows, the exercised steps tagged `[Gnnn]`.
 The per-step backend status is tracked in the
@@ -43,7 +43,7 @@ backend (Q005).
 Verified by: every witness story opens with a launch; the suite as
 a whole exercises the relaunch semantics, and the two named forms are
 exercised by the first scenario of
-[edit_or_delete_a_task.md](../Apps/ToDoMVC/docs/features/edit_or_delete_a_task.md).
+[editing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-editing-a-task).
 Open questions: Q001, Q002.
 
 #### G010 — Text content of a window
@@ -65,7 +65,7 @@ leaks into the scenario. A control is found by name (G015); a text
 assertion reads content.
 
 Verified by:
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md): the task
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task): the task
 the scenario creates is asserted in the window text, and a task it
 never created is asserted absent, the negated form. The footer counter
 ("3 items left") stays out of the executable subset so far: no story
@@ -81,21 +81,43 @@ Need: the first widget lookup — find a control by role and
 accessible name, and assert its enabled state.
 
 - `there is a button named <name>`;
-- `the <name> button is enabled` / `is disabled`.
+- `the <name> <role> is enabled` / `is disabled`;
+- `the <name> <role> is selected` / `is not selected`: the selected
+  state, the same step form as the enabled state, the state word
+  picking the predicate — the state a choice list item carries, its
+  `aria-selected` (G045), and the reason a list of choices is the
+  `listbox`/`option` pair of G080 rather than a plain list;
+- `the <name> checkbox is checked` / `is not checked`: the same step
+  form again, grounded on the ARIA
+  [aria-checked](https://www.w3.org/TR/wai-aria-1.2/#aria-checked)
+  property of a two-state control (AT-SPI: `STATE_CHECKED`).
 
 Grounding: role
 [button](https://www.w3.org/TR/wai-aria-1.2/#button); the name is
 computed per accname (the scenario never sees the attribute used);
 enabled is the absence of
-[aria-disabled](https://www.w3.org/TR/wai-aria-1.2/#aria-disabled) —
+[aria-disabled](https://www.w3.org/TR/wai-aria-1.2/#aria-disabled),
+selected is the
+[aria-selected](https://www.w3.org/TR/wai-aria-1.2/#aria-selected) of
+the item — the backends read the toolkit's own state (AT-SPI
+`STATE_SELECTED`, the Adi2 serialized `selected` flag), never the
+attribute —
 the vocabulary exposes the user-visible state, not the attribute.
 This fixes the lookup key: role + accessible name (concerns Q010 to
-Q012).
+Q012), and its scope: the whole application, every window of it, not
+the first window alone. A widget living in a dialog — a second
+toplevel of the same process, which a confirmation opens — is found
+like any other, which is what makes a dialog's own controls
+addressable (cf. G025 and the Mixer witness).
 
 Verified by:
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md),
-[complete_a_task.md](../Apps/ToDoMVC/docs/features/complete_a_task.md),
-[edit_or_delete_a_task.md](../Apps/ToDoMVC/docs/features/edit_or_delete_a_task.md).
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task),
+[completing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-completing-a-task),
+[editing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-editing-a-task),
+the dialog controls of
+[apply_and_confirm.md](../Apps/Mixer/docs/features/apply_and_confirm.md),
+and the selected item of the filter choice list in
+[showing the done list](../Apps/ToDoMVC/ToDoMVC.md#feature-showing-the-done-list).
 Open questions: Q010, Q011, Q012.
 
 #### G020 — Press action on a control
@@ -154,9 +176,9 @@ Two things are worth knowing before inventing more verbs:
   action of the widget, whatever the pattern behind it.
 
 Verified by:
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md),
-[complete_a_task.md](../Apps/ToDoMVC/docs/features/complete_a_task.md),
-[edit_or_delete_a_task.md](../Apps/ToDoMVC/docs/features/edit_or_delete_a_task.md)
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task),
+[completing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-completing-a-task),
+[editing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-editing-a-task)
 (the item selected in every scenario, plus the one `press` of the
 synonym). Open questions: Q008 (automatic fallback between action
 levels).
@@ -177,14 +199,22 @@ values, and commit them the way a user commits them.
 
 The commit **cannot** be the AT-SPI `activate` action, a silent
 no-op on GTK 4 (dispatched to `gtk_widget_activate`, result
-discarded; `GtkEntry` sets no activation signal): the commit is a
-`Return` keyboard synthesis — a virtual-keyboard tier input, not a
-semantic action — whose carrier is a backend design choice, decided
-per windowing stack. Typing targets role textbox; the value widgets
-(slider, spinbutton) stay proposed (G085, G090).
+discarded; `GtkEntry` sets no activation signal), nor a keyboard
+synthesis alone: on a Wayland desktop, the synthesized `Return`
+reaches the compositor's focused window, not the application of the
+step. The carrier is therefore the application's first, the
+backend's second: a field that exposes the commit as an action of
+its own — `submit`, the same one its Return handling runs, in an
+action group of the widget or of the box grouping it (the GTK 4
+bridge exposes a group's actions on boxes, not on entries) — is
+committed through it, a semantic activation delivered whatever the
+windowing stack; a field that exposes none gets the `Return`
+keyboard synthesis, whose carrier is a backend design choice,
+decided per windowing stack. Typing targets role textbox; the value
+widgets (slider, spinbutton) stay proposed (G085, G090).
 
 Verified by:
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md)
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task)
 (its `type` and `enter` steps). Open questions: Q018 (UTF-8, IME for
 non ASCII entries); upstream report of the GTK no-op `activate`
 action.
@@ -222,16 +252,26 @@ list is indistinguishable from stray labels in the window text.
 
 Grounding: roles
 [list](https://www.w3.org/TR/wai-aria-1.2/#list) and
-[listitem](https://www.w3.org/TR/wai-aria-1.2/#listitem); GTK 4 maps
+[listitem](https://www.w3.org/TR/wai-aria-1.2/#listitem), and their
+choice-list counterparts
+[listbox](https://www.w3.org/TR/wai-aria-1.2/#listbox) and
+[option](https://www.w3.org/TR/wai-aria-1.2/#option) — the same
+structure and the same lookup, the items carrying the selected state
+(G015) a plain `listitem` does not have. GTK 4 maps
 GtkListBox to AT-SPI role list (31), rows to list item (32), the row
-content to the row label's accessible name — the backend walks that
-same structure.
+content to the row label's accessible name — the backend walks that same structure
+for both pairs, and a web page names its own roles
+(`role="listbox"`, `role="option"`), the DOM mapping reading them as
+they are.
 
 Verified by:
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md),
-[complete_a_task.md](../Apps/ToDoMVC/docs/features/complete_a_task.md)
-(the two witness lists, "To do" and "Done", are the fixture). Open
-questions: Q013 (the deadlines are shared, the same as the window
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task),
+[completing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-completing-a-task)
+(the two witness lists, "To do" and "Done", are the fixture), and the
+`Show Done List`
+control of
+[showing the done list](../Apps/ToDoMVC/ToDoMVC.md#feature-showing-the-done-list).
+Open questions: Q013 (the deadlines are shared, the same as the window
 checks); and the implementation gap below.
 
 `is empty` is a user-facing statement, not a count of children: the
@@ -259,7 +299,12 @@ share one instance, closed explicitly by the story itself.
 - `When I close the window`: close the application's only window;
   the step refuses (diagnostic) if the application exposes several,
   since the name disambiguates;
-- `When I close the <title> window`.
+- `When I close the <title> window`;
+- both forms are accepted in the `Then` phase as well: a story that
+  ends with the close writes `Then I close the window`, the step
+  reading as the story's epilogue rather than as an action still
+  under test. The two phases run the same close, and the reports show
+  the step as written.
 
 Lifetime (runner level): `When I run` still closes any previous
 instance first (the G005 relaunch semantics); the runner no longer
@@ -269,7 +314,11 @@ the safety net. A story closes its windows explicitly, normally at
 the end of the last scenario of its document.
 
 Close (backend level): resolve the target window accessible (by
-title, or the application's only frame), trigger the AT-SPI action
+title, or the application's only showing frame — a window being
+destroyed is unmapped before it leaves the tree, so the SHOWING state
+tells it from a live one, and a story that dismisses a dialog can
+still close the application's window by the plain form), trigger the
+AT-SPI action
 named `window.close` — by name, never by index, the window action
 set being toolkit-version dependent — wait for the window to leave
 the accessibility tree within the harness deadline, and reap the
@@ -280,9 +329,9 @@ runs, persistence hooks included.
 
 Verified by: the `close the window` steps closing every witness
 story, the by-title form closing the last scenario of
-[edit_or_delete_a_task.md](../Apps/ToDoMVC/docs/features/edit_or_delete_a_task.md),
+[editing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-editing-a-task),
 and the chained scenarios of
-[add_a_task.md](../Apps/ToDoMVC/docs/features/add_a_task.md)
+[adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task)
 (several scenarios on one launch, cross-scenario lifetime).
 
 Open questions: close with no such window is an error — the step

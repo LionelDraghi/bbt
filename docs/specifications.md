@@ -126,8 +126,8 @@ exercises them together on a single application launch.
 | G025 | [G025_dialog_eventually.md](proposed/G025_dialog_eventually.md) | 1 — minimal loop (Web) | pending vocabulary |
 | G030 | [G030_text_fields_focus.md](proposed/G030_text_fields_focus.md) | 1 — minimal loop (Web) | pending vocabulary |
 | G040 | [G040_alert_status.md](proposed/G040_alert_status.md) | 1 — minimal loop (Web) | pending vocabulary |
-| G045 | [G045_widget_states.md](proposed/G045_widget_states.md) | 2 — wider ARIA vocabulary (Web) | not started |
-| G050 | [G050_mvp_widget_roles.md](proposed/G050_mvp_widget_roles.md) | 2 — wider ARIA vocabulary (Web) | not started |
+| G045 | [G045_widget_states.md](proposed/G045_widget_states.md) | 2 — wider ARIA vocabulary (Web) | partially absorbed: the `is selected` state (G015) |
+| G050 | [G050_mvp_widget_roles.md](proposed/G050_mvp_widget_roles.md) | 2 — wider ARIA vocabulary (Web) | partially absorbed: the `listbox` / `option` roles (G080) |
 | G055 | [G055_structure_landmarks.md](proposed/G055_structure_landmarks.md) | 2 — wider ARIA vocabulary (Web) | not started |
 | G060 | [G060_focus_navigation.md](proposed/G060_focus_navigation.md) | 2 — wider ARIA vocabulary (Web) | not started |
 | G065 | [G065_drag_and_drop.md](proposed/G065_drag_and_drop.md) | 3 — beyond the reference scenarios | gated |

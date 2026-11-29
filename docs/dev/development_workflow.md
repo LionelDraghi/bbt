@@ -37,7 +37,7 @@ or tweak the invocation (e.g. replace `./bbt` with `./bbt explain`, or
 add `-d` for debug traces).
 
 A GUI feature id (e.g. `make -C tests G005`) resolves to the witness
-stories tagged `[Gnnn]` on their steps (Apps/ToDoMVC/docs/features),
+stories tagged `[Gnnn]` on their steps (Apps/ToDoMVC/ToDoMVC.md),
 and runs them through the gtk4 backend, reusing the backends/Makefile
 wiring. To run a single story by file name:
 `make -C backends check-gtk4 STORY=add_a_task.md`.
@@ -236,6 +236,13 @@ unwanted:
 Check the file system directly, not only `git status`. Git-ignored artefacts
 such as `input._`, `expected__` or `cp...` remain invisible to Git.
 
+An artefact here is something a run of yours created, and that the clean
+targets cover. A tracked file that differs from HEAD is not one, whatever its
+content looks like: it is the change under review, or the owner's work in
+progress, which the next section reviews. Remove an artefact at most with
+`make clean` — never with `git checkout --`, `git restore`, `git stash`,
+`git reset` or `git clean`, which destroy what Git has not recorded.
+
 The suites run with `--cleanup=full`, and bbt removes at the end of each
 document every file and dir created during the run, whatever created it:
 `make clean` is only a fallback for direct runs of a single test made
@@ -314,6 +321,11 @@ Verify that:
 - all intended generated results, badges and indexes are present;
 - cleanup has not removed a file that must be committed;
 - the remaining changes are exactly those intended for the commit.
+
+"Unwanted" keeps its section 5 meaning: what the clean targets remove. A
+tracked file that differs from HEAD after `make distclean` is not an artefact
+left behind, it is the change under review: it is reported, never deleted, and
+removing it needs the owner's decision.
 
 If an unwanted artefact remains, update the cleanup rules and repeat the
 necessary validation.

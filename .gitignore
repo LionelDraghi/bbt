@@ -32,9 +32,16 @@ desktop.ini
 /Apps/ToDoMVC/web/todomvc
 /Apps/ToDoMVC/web/todomvc.exe
 /Apps/ToDoMVC/web/todos.state
+# The served page the running application writes from its own model, a
+# run artefact like the state file: parsed before the page attaches, so
+# that a freshly restarted application is not observed empty
+/Apps/ToDoMVC/web/html/state.js
 /Apps/ToDoMVC/adi2/todomvc
 /Apps/ToDoMVC/adi2/todomvc.exe
 /Apps/ToDoMVC/adi2/todos.state
+/Apps/Mixer/gtk4/mixer
+/Apps/Mixer/gtk4/mixer.exe
+/Apps/Mixer/gtk4/mixer.state
 /sut
 /sut.exe
 /rpl

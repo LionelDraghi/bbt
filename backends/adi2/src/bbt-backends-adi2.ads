@@ -19,9 +19,10 @@
 --  widget and no accessible-name channel (the probe audit recorded
 --  it), so role and name derive from what it does serialize:
 --  - role: the widget kind, by family — a button is one, a text input
---    is a textbox, a list box a list, a row label inside a list box a
+--    is a textbox, a list box a list (`listbox` too: the choice list
+--    of G050 is the same widget), a row label inside a list box a
 --    listitem (structure stands in for the arrow relation AT-SPI
---    gives);
+--    gives), and an `option` the same row label;
 --  - name: the widget's own text when it carries one (a button is what
 --    it displays), and otherwise the text of the label that
 --    immediately precedes it in tree order — the Adi2 counterpart of
@@ -84,6 +85,19 @@ package BBT.Backends.Adi2 is
       return Boolean;
    --  The named widget exists and is not disabled. Not found reads
    --  False: the existence check is the preceding scenario step
+
+   overriding function Widget_Selected
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named widget exists and carries the toolkit's selected state
+   --  (G045): the chosen row of a list box. Not found reads False
+
+   overriding function Widget_Checked
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named widget exists and carries the toolkit's checked state
+   --  (G045): the checked checkbox the bridge reports. Not found reads
+   --  False
 
    overriding function Press_Widget
      (The_Backend : Adi2_Backend; Role : String; Name : String)

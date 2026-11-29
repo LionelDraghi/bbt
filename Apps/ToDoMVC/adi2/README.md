@@ -15,7 +15,7 @@ bus.
 
 - builds a `./todomvc` binary (`alr build`),
 - satisfies the [behavior spec](../ToDoMVC.md) and its
-  [witness stories](../docs/features), with the same model, the same
+  [witness stories](../ToDoMVC.md#features), with the same model, the same
   widget naming contract and the same storage format as the
   [GTK 4 implementation](../gtk4/README.md),
 - exposes the [widget naming
@@ -43,11 +43,10 @@ message saying so, never silently un-probed.
 
 ## Scenarios
 
-`scenarios/` links the shared witness stories
-(`../docs/features`) — one suite per backend, the same expectations:
-`make check` runs them with `--backend=adi2` once the backend is in the
-`PATH` (`make -C ../../../backends check-adi2` does both).
-`make check STORY=add_a_task.md` restricts the run to one story.
+The suite is the specification itself: the Features chapter of
+`../ToDoMVC.md` holds the scenarios, one document for the three
+backends. `make check` runs it with `--backend=adi2` once the backend
+is in the `PATH` (`make -C ../../../backends check-adi2` does both).
 
 ## Notes for the adi2 backend users
 
@@ -62,21 +61,21 @@ audit grounds them):
   root widget's own label, declared for the bridge and left unpainted
   since the window decoration already shows it;
 - **roles**: the widget kind, by family — a text input is a `textbox`,
-  a list box a `list`, and its rows (plain label widgets) the
-  `listitem`s;
+  a list box a `list` (the choice list `listbox` too, the widget being
+  the same), and its rows (plain label widgets) the `listitem`s (the
+  choice list `option` too);
 - **states**: the serialized `disabled` state drives the enabled
-  checks, the serialized `selected` state the selection.
+  checks, the serialized `selected` state the selection; the `Show Done
+  List` control is the toolkit's switch, the widget the `checkbox` role
+  resolves to — Adi2 carries no check box of its own — and its toggled
+  state is what the `checked` check reads;
+- a switch is named by its own label: it derives from a label widget,
+  and a label widget is named by its text, not by the widget label a
+  box carries. The visible name is an ordinary label before it in the
+  row, exactly like the fields and the two lists.
 
 Deviations from the reference projection, and why:
 
-- the filters are buttons, not toggle buttons: Adi2's switch widget
-  carries neither a name nor a size, so three named buttons stand in,
-  the active one filled — the filter state stays visible, and the
-  suite's steps never target them;
-- `Complete`, `Edit` and `Delete` sit in a bar of their own rather than
-  in the footer: the spec hides the footer when there is no todo, and
-  the selection controls have to stay exposed — disabled — on a fresh
-  app;
 - an `enter` step needs a field that sees its Return key: Adi2's text
   input handles none, so the field type derives from it and reports
   Return (`src/todomvc_fields.ads`); a field built through the
@@ -86,11 +85,31 @@ Deviations from the reference projection, and why:
 - the two lists are titled by a label widget above them rather than by
   their own label: a container paints that one inside its clipped
   content box, where the frame cuts it and it covers the first row;
+- the switch's own text is declared for the bridge and painted
+  transparent: the name is visible as the label beside it, and drawing
+  it again inside the 44 px track would only smear the knob.
+
+## Layout
+
+The three bands of the specification, and the one deviation the
+toolkit forces:
+
+- the header carries the creation line and the `Show Done List` switch;
+- the body carries the two zones side by side, each equal half of the
+  width (`flex-basis: 0` plus `flex-grow: 1`), each holding its list
+  and, under it, the controls that apply to it — `Complete`, `Edit`
+  and `Delete` under `To do`, `Forget` under `Done`;
+- the status bar is the last row of the window, spanning its width and
+  flush with the bottom edge: the root box carries no padding of its
+  own — the bands do — so nothing insets it. It is drawn sunken, a
+  darker panel under a darker top edge and a lit bottom one, so that
+  the band reads even when its counter has nothing to announce.
 
 ## Persistence
 
-State file `todos.state` in the current directory:
-one `U <title>` (undone) or `D <title>` (done)
-line per todo, and a `F <filter>` line for the active filter. Written
-on every model change (not on exit), so closing the window never loses
-an acknowledged change. An edition in progress is not persisted.
+State file `todos.state` in the current directory: a `S on` /
+`S off` line for the `Show Done List` state, then one `U <title>`
+(undone) or `D <title>` (done) line per todo, in creation order.
+Written on every model change (not on exit), so closing the window
+never loses an acknowledged change. An edition in progress is not
+persisted, and `Forget` deletes the purged todos from the file too.

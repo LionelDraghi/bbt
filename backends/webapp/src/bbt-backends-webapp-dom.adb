@@ -101,6 +101,23 @@ package body BBT.Backends.Webapp.Dom is
          & "if(e===null){return '';}"
          & "return e.innerText||e.textContent||'';"));
 
+   function Selected_Script (Role : String; Name : String) return String is
+     (Script
+        ("var e=" & Lookup (Role, Name) & ";"
+         & "if(e===null){return false;}"
+         & "return e.getAttribute('aria-selected')==='true';"));
+   --  The state of a choice list item: aria-selected, the property the
+   --  vocabulary's `is selected` step is grounded on (G045), read on
+   --  the element the role and name resolve.
+
+   function Checked_Script (Role : String; Name : String) return String is
+     (Script
+        ("var e=" & Lookup (Role, Name) & ";"
+         & "if(e===null){return false;}"
+         & "return e.getAttribute('aria-checked')==='true';"));
+   --  The state of a checkbox: aria-checked, the property the
+   --  vocabulary's `is checked` step is grounded on (G045).
+
    function Child_Count_Script (Role : String; Name : String) return String is
      (Script
         ("var e=" & Lookup (Role, Name) & ";"

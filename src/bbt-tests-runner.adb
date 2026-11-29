@@ -406,18 +406,36 @@ package body BBT.Tests.Runner is
 
          when GUI_Widget_State =>
             --  The check inverts with the step polarity, like the CLI
-            --  comparisons: "is not enabled" expects the other state
+            --  comparisons: "is not enabled" expects the other state.
+            --  Each state word has its own backend predicate, all of
+            --  them read as "is the widget in that state".
             declare
+               Role     : constant String :=
+                            To_String (Step.Data.GUI_Role);
+               Name     : constant String :=
+                            To_String (Step.Data.GUI_Access_Name);
                Expected : constant Boolean :=
                  (case Step.Data.GUI_Widget_State is
                      when GUI_Enabled | GUI_Any => True,
-                     when GUI_Disabled          => False);
-               Enabled  : constant Boolean :=
-                 BBT.Backends.Widget_Enabled
-                   (To_String (Step.Data.GUI_Role),
-                    To_String (Step.Data.GUI_Access_Name));
+                     when GUI_Disabled          => False,
+                     when GUI_Selected          => True,
+                     when GUI_Checked           => True);
+               Observed : constant Boolean :=
+                 (case Step.Data.GUI_Widget_State is
+                     when GUI_Selected =>
+                        BBT.Backends.Widget_Selected (Role, Name),
+                     when GUI_Checked =>
+                        BBT.Backends.Widget_Checked (Role, Name),
+                     when others =>
+                        BBT.Backends.Widget_Enabled (Role, Name));
+               State_Name : constant String :=
+                 (case Step.Data.GUI_Widget_State is
+                     when GUI_Selected => "selected",
+                     when GUI_Checked  => "checked",
+                     when GUI_Disabled => "disabled",
+                     when others       => "enabled");
             begin
-               if (Enabled = Expected) xor Step.Data.Negated then
+               if (Observed = Expected) xor Step.Data.Negated then
                   Put_Step_Result (Step      => Step,
                                    Success   => True,
                                    Fail_Msg  => "",
@@ -427,9 +445,9 @@ package body BBT.Tests.Runner is
                   Put_Step_Result
                     (Step      => Step,
                      Success   => False,
-                     Fail_Msg  => To_String (Step.Data.GUI_Role)
-                               & " """ & To_String (Step.Data.GUI_Access_Name)
-                               & """ not in the expected state",
+                     Fail_Msg  => Role & " " & """" & Name
+                                  & """" & " is not "
+                                  & State_Name,
                      Loc       => Step.Location,
                      Verbosity => Verbosity);
                   Run_Error := True;

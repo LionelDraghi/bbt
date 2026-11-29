@@ -81,6 +81,7 @@ package BBT.Backends.Adi2.Bridge is
       Visible     : Boolean := False;
       Disabled    : Boolean := False;
       Selected    : Boolean := False;
+      Checked     : Boolean := False;
       Child_Count : Natural := 0;
    end record;
 

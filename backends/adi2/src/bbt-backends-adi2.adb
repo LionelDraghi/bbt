@@ -49,18 +49,24 @@ package body BBT.Backends.Adi2 is
       K : constant String := To_Lower (Kind);
       R : constant String := To_Lower (Role);
    begin
-      if R = "listitem" then
+      if R = "listitem" or else R = "option" then
          --  A list box's rows are plain label widgets: the structure
-         --  carries the relation the bridge does not expose
+         --  carries the relation the bridge does not expose. The
+         --  choice list item (`option`, G050) is the same row.
          return Ada.Strings.Fixed.Index (K, "label") /= 0;
       elsif R = "button" then
          return Ada.Strings.Fixed.Index (K, "button") /= 0
            and then Ada.Strings.Fixed.Index (K, "switch") = 0;
       elsif R = "toggle button" then
          return Ada.Strings.Fixed.Index (K, "switch") /= 0;
+      elsif R = "checkbox" then
+         --  Adi2 has no distinct check box: its switch is the
+         --  two-state control of the toolkit, toggled by a click and
+         --  reporting its state as the widget's selected one
+         return Ada.Strings.Fixed.Index (K, "switch") /= 0;
       elsif R = "textbox" then
          return Ada.Strings.Fixed.Index (K, "text_input") /= 0;
-      elsif R = "list" then
+      elsif R = "list" or else R = "listbox" then
          return Ada.Strings.Fixed.Index (K, "list_box") /= 0;
       else
          return Ada.Strings.Fixed.Index (K, R) /= 0;
@@ -252,6 +258,49 @@ package body BBT.Backends.Adi2 is
    begin
       return Poll;
    end Widget_Enabled;
+
+   overriding function Widget_Selected
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      function Try return Boolean is
+         Nodes  : constant Node_Vectors.Vector := Snapshot;
+         Target : constant Natural := Named_Node (Nodes, Role, Name);
+      begin
+         --  Not found reads False, never silently selected, like the
+         --  enabled state: the existence check is the preceding step
+         return Target /= 0 and then Nodes.Element (Target).Selected;
+      end Try;
+      function Poll is new Eventually (Try);
+   begin
+      return Poll;
+   end Widget_Selected;
+
+   overriding function Widget_Checked
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      function Try return Boolean is
+         Nodes  : constant Node_Vectors.Vector := Snapshot;
+         Target : constant Natural := Named_Node (Nodes, Role, Name);
+      begin
+         --  Not found reads False, never silently checked, like the
+         --  selected state: the existence check is the preceding step
+         if Target = 0 then
+            return False;
+         end if;
+         --  Adi2 carries no checked state: its switch, the widget the
+         --  `checkbox` role resolves to, keeps its toggled state in
+         --  the selected one
+         if Role_Matches (Kind_Of (Nodes, Target), "switch") then
+            return Nodes.Element (Target).Selected;
+         end if;
+         return Nodes.Element (Target).Checked;
+      end Try;
+      function Poll is new Eventually (Try);
+   begin
+      return Poll;
+   end Widget_Checked;
 
    overriding function Press_Widget
      (The_Backend : Adi2_Backend; Role : String; Name : String)

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="mixer_webapp_gui_results" tests="5" failures="0" errors="0" skipped="0" time="22.392263000">
+  <testsuite name="../Mixer.md" tests="5" failures="0" errors="0" skipped="0" time="22.392263000">
+    <testcase name="the mixer starts with its controls" classname="../Mixer.md" time="4.311068000"/>
+    <testcase name="applying asks for a confirmation" classname="../Mixer.md" time="12.175296000"/>
+    <testcase name="Preset levels" classname="../Mixer.md" time="3.963721000"/>
+    <testcase name="setting one volume with the slider" classname="../Mixer.md" time="1.068688000"/>
+    <testcase name="the level updates with the spinbutton" classname="../Mixer.md" time="0.872741000"/>
+  </testsuite>
+</testsuites>

@@ -333,7 +333,10 @@ package body BBT.Model.Steps is
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name) & " "
            & (if Step.Data.Negated then "is not " else "is ")
            & (case Step.Data.GUI_Widget_State is
-              when GUI_Enabled => "enabled", when others => "disabled");
+              when GUI_Enabled  => "enabled",
+              when GUI_Selected => "selected",
+              when GUI_Checked  => "checked",
+              when others       => "disabled");
 
       when GUI_Type_Into =>
          return Prefix_Start & "Type "

@@ -180,11 +180,16 @@ begin
      or Lower_Keyword = "dialog"
      or Lower_Keyword = "list"
      or Lower_Keyword = "listitem"
+     or Lower_Keyword = "listbox"
+     or Lower_Keyword = "option"
+     or Lower_Keyword = "checkbox"
    then
       --  An MVP role word: the widget role goes to the GUI payload;
       --  in the subject part it also resets a wrongly categorized
       --  subject (a code span met before the role word is a widget
-      --  name, not a file name)
+      --  name, not a file name). `listbox` and `option` are the
+      --  choice-list pair (G050): the same lookup, on the widget that
+      --  carries a selection.
       State.GUI_Role := To_Unbounded_String (Lower_Keyword);
       if In_Object_Part and then State.Object = No_Object then
          State.Object := Obj_Widget_Name;
@@ -245,12 +250,18 @@ begin
 
    elsif Lower_Keyword = "enabled"
      or Lower_Keyword = "disabled"
+     or Lower_Keyword = "selected"
+     or Lower_Keyword = "checked"
    then
-      --  "Then the `name` `role` is enabled / disabled"
+      --  "Then the `name` `role` is enabled / disabled / selected /
+      --  checked": one state step form, the state word picking the
+      --  predicate (G045: the selected state of a choice list item,
+      --  the checked state of a checkbox)
       State.GUI_Widget_State :=
-        (if Lower_Keyword = "enabled"
-         then Model.Steps.GUI_Enabled
-         else Model.Steps.GUI_Disabled);
+        (if Lower_Keyword = "enabled" then Model.Steps.GUI_Enabled
+         elsif Lower_Keyword = "disabled" then Model.Steps.GUI_Disabled
+         elsif Lower_Keyword = "selected" then Model.Steps.GUI_Selected
+         else Model.Steps.GUI_Checked);
       if In_Object_Part then
          State.Object := Obj_Widget_State;
       end if;

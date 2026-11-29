@@ -66,6 +66,22 @@ package BBT.Backends is
    --  The user-visible enabled state of the named widget (STATE_
    --  SENSITIVE on GTK 4, which never emits STATE_ENABLED)
 
+   function Widget_Selected
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+     is abstract;
+   --  The user-visible selected state of the named widget (the ARIA
+   --  aria-selected of an option, the AT-SPI STATE_SELECTED of a
+   --  list row): the item of a choice list that the user has chosen
+
+   function Widget_Checked
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+     is abstract;
+   --  The user-visible checked state of the named widget (the ARIA
+   --  aria-checked of a checkbox, the AT-SPI STATE_CHECKED of a toggle
+   --  control): the two-state control the user has set
+
    function Press_Widget
      (The_Backend : Backend; Role : String; Name : String)
       return Boolean
@@ -151,6 +167,14 @@ package BBT.Backends is
    function Widget_Enabled
      (Role : String; Name : String) return Boolean;
    --  Dispatches to Selected.Widget_Enabled, False without backend
+
+   function Widget_Selected
+     (Role : String; Name : String) return Boolean;
+   --  Dispatches to Selected.Widget_Selected, False without backend
+
+   function Widget_Checked
+     (Role : String; Name : String) return Boolean;
+   --  Dispatches to Selected.Widget_Checked, False without backend
 
    function Press_Widget (Role : String; Name : String) return Boolean;
    --  Dispatches to Selected.Press_Widget, False without backend

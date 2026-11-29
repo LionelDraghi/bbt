@@ -337,21 +337,58 @@ package body BBT.Backends.Webapp is
          return False;
    end Widget_Enabled;
 
+   overriding function Widget_Selected
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Settled (Dom.Selected_Script (Role, Name)) = "true";
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         return False;
+   end Widget_Selected;
+
+   overriding function Widget_Checked
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Settled (Dom.Checked_Script (Role, Name)) = "true";
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         return False;
+   end Widget_Checked;
+
    overriding function Press_Widget
      (The_Backend : Webapp_Backend; Role : String; Name : String)
       return Boolean
    is
       pragma Unreferenced (The_Backend);
-      Element : constant String := Mark_Target (Role, Name);
+
+      function Click_Once return Boolean is
+         --  The mark and the click are one attempt: the page is rendered
+         --  by the application's server, so a node marked by one lookup
+         --  can be replaced by the next rendering before the click
+         --  reaches it — the click then finds no such element, and the
+         --  step fails on a page that had the control all along. A
+         --  failed attempt is retried; a successful click never is.
+         Element : constant String := Mark_Target (Role, Name);
+      begin
+         if Element = "" then
+            return False;
+         end if;
+         Driver.Click (Element);
+         return True;
+      exception
+         when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+            return False;
+      end Click_Once;
+
+      function Poll is new BBT_Backends.Polling.Eventually (Click_Once);
    begin
-      if Element = "" then
-         return False;
-      end if;
-      Driver.Click (Element);
-      return True;
-   exception
-      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
-         return False;
+      return Poll;
    end Press_Widget;
 
    overriding function Widget_Contains

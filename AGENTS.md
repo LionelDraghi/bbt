@@ -15,6 +15,28 @@ policy, skills, Ada tooling (Serena MCP first). This file keeps only what
 is specific to bbt. The repository uses LF line endings on every
 platform, including Windows.
 
+A clone of the reference repository usually sits next to this one, in
+`../ada-project-template/AGENTS.md`: that is where to read the shared
+rules from, without a network.
+
+## Working alongside the owner
+
+The shared rules apply in full. These four are the ones an agent breaks
+first, so they are restated here on purpose:
+
+- the index is the approval mark: a staged file is frozen, `git add`,
+  `git commit` and `git push` are the owner's acts unless they asked for
+  them, and `git diff --staged` comes before any cleanup;
+- never revert, restore or clean a tracked file: no `git checkout --`,
+  `git restore`, `git checkout <rev> --`, `git stash`, `git reset`,
+  `git rm`, `git clean`. A wrong edit is edited again — fix forward;
+- the working tree is the review surface: work in the project, never in
+  a scratch directory, and never redirect `RESULTS_DIR` or another
+  documented output path;
+- a tracked file that differs from HEAD — generated documentation, a
+  results index, a metric badge — is a change to report, not an
+  artefact to remove.
+
 ## Commit messages
 
 Commit messages carry no trailer and no footer at all: no

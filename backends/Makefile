@@ -4,9 +4,9 @@
 #
 # Makefile for the GUI backend crates (cf. docs/backends.md and the
 # crate restructuring proposal). Builds the backend crates and runs
-# the shared GUI scenario suite (Apps/ToDoMVC/docs/features,
-# linked in each witness directory) against each backend's witness
-# application.
+# the GUI suite of the application under test (cf. APPLICATION below):
+# the scenarios of its own specification document, in
+# Apps/<APPLICATION>/, against the implementation that backend drives.
 #
 # The bbt core must be built first at the repository root (make
 # build): the backends link its static libbbt.a, and their test runs
@@ -29,20 +29,33 @@ endif
 # step 3 webapp, step 4 adi2)
 IMPLEMENTED := gtk4 webapp adi2
 
+# The application under test is the second axis: each backend drives
+# the witness app of its kind in Apps/<APPLICATION>/, so a backend
+# serves more than one application (cf. Apps/README.md). The name is
+# not APP, which the witness Makefiles use for their own binary.
+#   make check-gtk4                          # Apps/ToDoMVC, the default
+#   make check-gtk4 APPLICATION=Mixer        # Apps/Mixer
+APPLICATION ?= ToDoMVC
+
 # Per-backend parameters: the project file (each one withs the
 # common library project transitively), the witness application
 # directory, and the built executable path (Exec_Dir ./. in each
 # .gpr). Witness apps live in Apps/, are CI-bound test targets, not
-# products.
+# products. The application sub-directory name is per backend: the
+# webapp backend drives the `web/` projection.
+gtk4_SUBDIR   := gtk4
+webapp_SUBDIR := web
+adi2_SUBDIR   := adi2
+
 gtk4_GPR     := gtk4/bbt_gtk4.gpr
-gtk4_WITNESS := $(ROOT)/Apps/ToDoMVC/gtk4
+gtk4_WITNESS := $(ROOT)/Apps/$(APPLICATION)/$(gtk4_SUBDIR)
 gtk4_EXE     := gtk4/bbt_gtk4
 
 # The webapp backend drives the witness through a browser: it needs a
 # chromedriver and a chromium/chrome binary in the PATH, and no display
 # (headless by default).
 webapp_GPR     := webapp/bbt_webapp.gpr
-webapp_WITNESS := $(ROOT)/Apps/ToDoMVC/web
+webapp_WITNESS := $(ROOT)/Apps/$(APPLICATION)/$(webapp_SUBDIR)
 webapp_EXE     := webapp/bbt_webapp
 
 # The adi2 backend drives its witness through Adi2's own development
@@ -50,7 +63,7 @@ webapp_EXE     := webapp/bbt_webapp
 # witness itself needs a display, and a development-profile build of
 # Adi2 (the bridge is compiled in that profile only).
 adi2_GPR     := adi2/bbt_adi2.gpr
-adi2_WITNESS := $(ROOT)/Apps/ToDoMVC/adi2
+adi2_WITNESS := $(ROOT)/Apps/$(APPLICATION)/$(adi2_SUBDIR)
 adi2_EXE     := adi2/bbt_adi2
 
 # The per-backend targets are matched by the pattern rules below:
@@ -67,10 +80,12 @@ help:
 	@echo "                ($(IMPLEMENTED))"
 	@echo "  build       : build every implemented backend (the common"
 	@echo "                library is built transitively by each .gpr)"
-	@echo "  check-<b>   : build backend <b> and run its shared GUI"
+	@echo "  check-<b>   : build backend <b> and run the application's"
 	@echo "                suite against its witness (local session"
-	@echo "                with display and AT-SPI bus for gtk4)."
-	@echo "                Restrict to some stories with STORY=<files>"
+	@echo "                with display and AT-SPI bus for gtk4)"
+	@echo "  APPLICATION=<app>"
+	@echo "              : the witness application under test, an Apps/"
+	@echo "                sub-directory ($(APPLICATION) by default)"
 	@echo "  build-<b>   : build backend <b> only"
 	@echo "  witness-<b> : build the witness app of backend <b>"
 	@echo "  clean       : remove the backend build and test residues"
@@ -107,13 +122,12 @@ build-%:
 	  fi
 	@ if [ -z "$($*_GPR)" ]; then \
 	    echo "Error: no '$*' backend (implemented: $(IMPLEMENTED))"; \
-	    echo "Planned: adi2 (restructuring step 4)"; \
 	    exit 1; \
 	  fi
 	alr exec -- gprbuild -q -P $($*_GPR)
 
-# The shared suite entry point of each backend: build, then run the
-# witness check (Apps/ToDoMVC/<kind>/Makefile), with the freshly
+# The suite entry point of each backend: build, then run the witness
+# check (the Makefile of Apps/<APPLICATION>/<kind>/), with the freshly
 # built core and backend executable first in PATH, so that the
 # witness 'bbt --backend=<kind>' finds the backend built here. Extra bbt
 # options (e.g. BBT_OPTIONS=--keep_going) are forwarded.

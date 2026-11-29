@@ -204,10 +204,12 @@ they left open.
   Eleven proposals are still in `docs/proposed` (G025, G030, G040, G045,
   G050, G055, G060, G065, G070, G085, G090). Each enters the single
   grammar (`src/bbt-scenarios-steps-initialize_gui_grammar.adb`), its
-  scenarios in `Apps/ToDoMVC/docs/features`, its entries in
+  scenarios in `Apps/ToDoMVC/ToDoMVC.md`, its entries in
   `docs/gui_features.md`, `docs/specifications.md` and the
   [capability matrix](../gui_matrix.md),
-  then its proposal file disappears.
+  then its proposal file disappears. Two of them entered partially: the
+  `is selected` state of G045 and the `listbox` / `option` role pair of
+  G050, absorbed by G015 and G080, the rest of both proposals pending.
 
 - publish the backend crates  
   `alr publish --skip-submit` for `bbt_backends` and `bbt_gtk4`, then
@@ -228,7 +230,7 @@ they left open.
   `backends/adi2`; the witness gnoga applications become
   `Apps/ToDoMVC/web` (one dynamic target, one static ARIA page); the
   prototype test scenarios merged into the core grammar and
-  `Apps/ToDoMVC/docs/features`; the manifesto, comparables and roadmap
+  `Apps/ToDoMVC/ToDoMVC.md`; the manifesto, comparables and roadmap
   documents merged selectively into `docs/`; the Adi2 library was
   extracted as its own crate.
 

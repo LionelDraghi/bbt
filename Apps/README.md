@@ -20,6 +20,11 @@ Each sub-directory is a named application. Each application:
   specified on the basis of the TodoMVC project [application
   spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md)
   (Functionality chapter).
+- [Mixer](Mixer/Mixer.md) — a two-channel mixer, the valued-widget
+  witness: a level exposed as a slider and as a spinbutton, a mute
+  state, an exclusive solo group, a confirmation dialog and a status
+  line (first increment: the window, the `Apply` control and the
+  `Confirm` dialog).
 
 ## Backends
 
