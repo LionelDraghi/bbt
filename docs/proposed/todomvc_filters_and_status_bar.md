@@ -2,6 +2,8 @@
 
 Source: discussion with the project owner (2026), on the ToDoMVC
 witness
+Status: absorbed by the staged ToDoMVC refonte (57bcdc8) — the Show
+list and the status bar are in the shipped witnesses
 Milestone: 1 — minimal loop (Web): both requirements are layout and
 naming, they need no new vocabulary
 
