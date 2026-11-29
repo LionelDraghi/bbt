@@ -83,16 +83,7 @@ flowchart TB
     end
     dlg["dialog Confirm<br/>OK · Cancel"]
     apply -.->|press| dlg
-    linkStyle 0 stroke-width:0px
-    linkStyle 1 stroke-width:0px
-    linkStyle 2 stroke-width:0px
-    linkStyle 3 stroke-width:0px
-    linkStyle 4 stroke-width:0px
-    linkStyle 5 stroke-width:0px
-    linkStyle 6 stroke-width:0px
-    linkStyle 7 stroke-width:0px
-    linkStyle 8 stroke-width:0px
-    linkStyle 9 stroke-width:0px
+    linkStyle default stroke-width:0px
 ```
 
 ## Functionality
