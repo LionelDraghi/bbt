@@ -65,23 +65,18 @@ pressed, holding its `OK` and `Cancel` buttons.
 %%{init: {'theme':'base'}}%%
 flowchart TB
     subgraph win["window — Mixer"]
-        direction TB
-        subgraph chans["channel regions, side by side"]
-            direction LR
-            subgraph ch_bass["region Bass"]
-                direction TB
-                vol_bass["slider<br/>Volume"] --- lvl_bass["spinbutton<br/>Level"] --- mute_bass["toggle<br/>Mute"]
-            end
-            subgraph ch_treble["region Treble"]
-                direction TB
-                vol_treble["slider<br/>Volume"] --- lvl_treble["spinbutton<br/>Level"] --- mute_treble["toggle<br/>Mute"]
-            end
+        subgraph ch_bass["region Bass"]
+            vol_bass["slider<br/>Volume"] --- lvl_bass["spinbutton<br/>Level"] --- mute_bass["toggle<br/>Mute"]
+        end
+        subgraph ch_treble["region Treble"]
+            vol_treble["slider<br/>Volume"] --- lvl_treble["spinbutton<br/>Level"] --- mute_treble["toggle<br/>Mute"]
         end
         preset["listbox<br/>Presets"]
         solo["radio group<br/>Bass · Treble · None"]
         apply["button<br/>Apply"]
         bar["status line<br/>Levels applied"]
-        chans --- preset
+        ch_bass --- preset
+        ch_treble --- preset
         preset --- solo
         solo --- apply
         apply --- bar
@@ -96,6 +91,8 @@ flowchart TB
     linkStyle 5 stroke-width:0px
     linkStyle 6 stroke-width:0px
     linkStyle 7 stroke-width:0px
+    linkStyle 8 stroke-width:0px
+    linkStyle 9 stroke-width:0px
 ```
 
 ## Functionality
