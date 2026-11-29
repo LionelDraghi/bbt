@@ -397,8 +397,15 @@ package body BBT.Backends.Webapp is
    is
       pragma Unreferenced (The_Backend);
    begin
+      if BBT_Backends.Text.Contains
+           (Settled (Dom.Text_Script (Role, Name)), Expected)
+      then
+         return True;
+      end if;
+      --  A valued widget (slider, spinbutton) carries no text of its
+      --  own: its value is what a content check matches (G085)
       return BBT_Backends.Text.Contains
-               (Settled (Dom.Text_Script (Role, Name)), Expected);
+               (Settled (Dom.Value_Script (Role, Name)), Expected);
    exception
       when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
          return False;
@@ -495,6 +502,43 @@ package body BBT.Backends.Webapp is
          raise No_Backend_Available
            with "cannot commit the " & Role & " """ & Name & """";
    end Enter_Into;
+
+   overriding procedure Set_Value
+     (The_Backend : in out Webapp_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String)
+   is
+      pragma Unreferenced (The_Backend);
+      Set_Ok : Boolean := False;
+   begin
+      --  The same settled set as Type_Into: the value is confirmed by
+      --  a read-back, since a widget may clamp or reject what a
+      --  scenario asked it to hold. The set goes through the input
+      --  event a real pointer or keyboard move raises, so that the
+      --  application reacts like it would to its user.
+      for Attempt in 1 .. Value_Attempts loop
+         if Mark_Target (Role, Name) = "" then
+            raise No_Backend_Available
+              with "no " & Role & " named """ & Name & """ in the page";
+         end if;
+         Set_Ok :=
+           Driver.Execute_String (Dom.Set_Value_Script (Role, Name, Value))
+           = "true";
+         exit when not Set_Ok;
+         delay BBT_Backends.Poll_Interval;
+         exit when Driver.Execute_String (Dom.Value_Script (Role, Name))
+                    = Value;
+      end loop;
+      if not Set_Ok then
+         raise No_Backend_Available
+           with "cannot set the value of the " & Role & " """ & Name & """";
+      end if;
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         raise No_Backend_Available
+           with "cannot set the value of the " & Role & " """ & Name & """";
+   end Set_Value;
 
    overriding function Close_Window
      (The_Backend : Webapp_Backend; Title : String := "")

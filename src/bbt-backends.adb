@@ -160,6 +160,18 @@ package body BBT.Backends is
       end if;
    end Enter_Into;
 
+   procedure Set_Value
+     (Role : String; Name : String; Value : String)
+   is
+   begin
+      if Selected = null then
+         raise No_Backend_Available
+           with "no GUI backend available: select one with --backend=<kind>";
+      else
+         Selected.Set_Value (Role, Name, Value);
+      end if;
+   end Set_Value;
+
    function Close_Window (Title : String := "") return Boolean is
    begin
       if Selected = null then

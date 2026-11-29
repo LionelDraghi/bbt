@@ -139,6 +139,17 @@ package BBT.Backends.Adi2 is
    --  injected into the focused field. Raises No_Backend_Available
    --  when the field is not reachable or the commit is not accepted
 
+   overriding procedure Set_Value
+     (The_Backend : in out Adi2_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String);
+   --  Not representable: the Adi2 bridge serializes one text per
+   --  widget and the disabled/selected states, no value — a valued
+   --  widget (slider, spinbutton) carries nothing a scenario could
+   --  set (cf. the Mixer witness constraints). Always raises
+   --  No_Backend_Available.
+
    overriding function Close_Window
      (The_Backend : Adi2_Backend; Title : String := "")
       return Boolean;

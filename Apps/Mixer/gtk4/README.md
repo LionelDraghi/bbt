@@ -47,18 +47,23 @@ application and the backend:
 
 ## What is implemented
 
-The first increment only: the window, the `Apply` control and the
-`Confirm` dialog, with the model behind them (two channels, a level
-from 0 to 10, a mute flag, an exclusive solo option) persisted to
-`mixer.state` when the confirmation is accepted. The controls that
-address the model — the level slider and spinbutton, the mute toggle,
-the solo group, the status line — arrive with the vocabulary that can
-address them ([G085](../../../docs/proposed/G085_slider.md),
-[G090](../../../docs/proposed/G090_spinbutton.md),
+Two increments: the window, the `Apply` control and the `Confirm`
+dialog (increment 1), and the `Volume` slider of the `Bass` channel
+(increment 2) — a GtkScale over the channel level, its accessible
+name `Volume`, its value the one the backend's AT-SPI `Value`
+interface sets and reads, the value-changed emission updating the
+model and the channel label (G085, cf.
+[gui_features.md](../../../docs/gui_features.md#g085--slider-value-setting)).
+The model (two channels, a level from 0 to 10, a mute flag, an
+exclusive solo option) is persisted to `mixer.state` when the
+confirmation is accepted. The remaining controls — the spinbutton,
+the mute toggle, the solo group, the status line — arrive with the
+vocabulary that can address them
+([G090](../../../docs/proposed/G090_spinbutton.md),
 [G045](../../../docs/proposed/G045_widget_states.md),
 [G040](../../../docs/proposed/G040_alert_status.md)). Until then the
-channels are plain labels, visual only, and the levels are the
-defaults: the app carries no control a scenario cannot reach.
+Treble channel is a plain label, visual only, and its level is the
+default: the app carries no control a scenario cannot reach.
 
 The `web/` and `adi2/` projections are not written yet; the adi2 one
 depends on a decision about the bridge, which serializes neither a

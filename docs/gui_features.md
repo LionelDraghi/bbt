@@ -18,6 +18,7 @@ The per-step backend status is tracked in the
 - [G020 — Press action on a control](#g020--press-action-on-a-control)
 - [G035 — Type text into a field, and enter it](#g035--type-text-into-a-field-and-enter-it)
 - [G080 — List structure, with content and emptiness checks](#g080--list-structure-with-content-and-emptiness-checks)
+- [G085 — Slider value setting](#g085--slider-value-setting)
 - [G095 — Window close and cross-scenario application lifetime](#g095--window-close-and-cross-scenario-application-lifetime)
 
 #### G005 — Launch and window observation
@@ -210,8 +211,9 @@ bridge exposes a group's actions on boxes, not on entries) — is
 committed through it, a semantic activation delivered whatever the
 windowing stack; a field that exposes none gets the `Return`
 keyboard synthesis, whose carrier is a backend design choice,
-decided per windowing stack. Typing targets role textbox; the value
-widgets (slider, spinbutton) stay proposed (G085, G090).
+decided per windowing stack. Typing targets role textbox; the
+spinbutton stays proposed (G090), and the slider is G085's — its
+value set is a step of its own, not a typing.
 
 Verified by:
 [adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task)
@@ -287,6 +289,51 @@ scope is thus per role family, with a (qualifier, role) pair that
 means nothing failing with a diagnostic instead of answering.
 Nothing is implemented nor decided yet: the step accepts every role,
 and only the two witness lists are exercised (cf.
+[gui_matrix.md](gui_matrix.md#roles)).
+
+#### G085 — Slider value setting
+
+*Source: the [Mixer](../Apps/Mixer/Mixer.md) witness, milestone 2 —
+the app's second increment.*
+
+Need: the vocabulary had no way to set a value. Setting it
+semantically — a value, never a mouse drag or key sequence — keeps
+scenarios in the black box register of the GUI vocabulary, the same
+register as the press and the type steps.
+
+    - When I set the `Volume` slider to `7`
+
+The set is a semantic value change: exactly what the widget's value
+interface exposes (AT-SPI `Value`, ARIA
+[aria-valuenow](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow)),
+carried out by the widget itself — the value-changed emission, the
+label refresh and the model update are the application's own reaction
+to the change, not steps of the scenario. Reading a value back is
+covered by the widget content checks: the step
+`the `Volume` slider contains `7`` reads the same interface, so the
+two projections of the level — the slider and the spinbutton, over
+the same model value — are asserted the same way.
+
+Grounding: role
+[slider](https://www.w3.org/TR/wai-aria-1.2/#slider); the value is
+[aria-valuenow](https://www.w3.org/TR/wai-aria-1.2/#aria-valuenow)
+(with `aria-valuemin`, `aria-valuemax`, `aria-orientation` as
+context), the AT-SPI `Value` interface (ATK
+[value](https://docs.gtk.org/atk/iface.Value.html) on GTK 4: the
+widget the backend drives carries its own range, and a set beyond it
+is the toolkit's clamp, a fact a read-back shows, not a step error).
+The arrows of the keyboard move the level by one step: an arrow key
+on the focused slider is a user move, the tier the system input
+belongs to (S001) — the backend synthesizes nothing for it.
+
+Verified by: the
+[volume_slider](../Apps/Mixer/docs/features/volume_slider.md) story of
+the [Mixer](../Apps/Mixer/Mixer.md) witness: the set of
+`Volume` to `7`, the value-changed reaction of the app (its level
+label refreshed, the model updated), and the read-back
+`the window contains "Bass — level 7"`. The `Bass` channel carries
+the witness slider; the web and adi2 projections have no such widget
+yet (cf. the [proposal](mixer_witness_app.md) and
 [gui_matrix.md](gui_matrix.md#roles)).
 
 #### G095 — Window close and cross-scenario application lifetime

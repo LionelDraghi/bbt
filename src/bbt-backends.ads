@@ -131,6 +131,19 @@ package BBT.Backends is
    --  Enter key). Raises No_Backend_Available when the named field is
    --  not reachable or the commit cannot be injected.
 
+   procedure Set_Value
+     (The_Backend : in out Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String)
+   is abstract;
+   --  The semantic value set on a named valued widget (a slider, a
+   --  spinbutton): the G085 "I set the `name` `role` to `value`"
+   --  step. Not an injected drag or key sequence: whatever the
+   --  toolkit does when its user moves the control is the toolkit's
+   --  own reaction to the value change. Raises No_Backend_Available
+   --  when the named widget is not reachable or carries no value.
+
    function Close_Window
      (The_Backend : Backend; Title : String := "")
       return Boolean
@@ -197,6 +210,11 @@ package BBT.Backends is
    function Enter_Into
      (Role : String; Name : String; Text : String) return Boolean;
    --  Dispatches to Selected.Enter_Into, False without backend
+
+   procedure Set_Value
+     (Role : String; Name : String; Value : String);
+   --  Dispatches to Selected.Set_Value, raises No_Backend_Available
+   --  without backend
 
    function Close_Window (Title : String := "") return Boolean;
    --  Dispatches to Selected.Close_Window, False without backend

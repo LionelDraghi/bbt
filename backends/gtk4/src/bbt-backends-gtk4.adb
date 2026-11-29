@@ -98,6 +98,11 @@ package body BBT.Backends.Gtk4 is
    Role_List_Item   : constant int := 32;
    Role_List_Box    : constant int := 98;
    Role_Check_Box   : constant int := 7;
+   Role_Slider      : constant int := 51;
+   --  The valued widget of G085: a GtkScale carries the SLIDER role
+   --  and the Value interface, its current value the one the
+   --  `Volume` slider step sets and reads (verified by introspection,
+   --  as the role ids above).
    --  LIST_BOX exists in the AtspiRoleType enumeration, but no GTK 4
    --  widget emits it: GtkListBox carries the LIST role, its rows the
    --  LIST_ITEM one. The `listbox` and `list` words therefore resolve
@@ -156,6 +161,30 @@ package body BBT.Backends.Gtk4 is
       Error : System.Address) return int;
    pragma Import (C, Atspi_Editable_Text_Set_Text_Contents,
                      "atspi_editable_text_set_text_contents");
+
+   --  The Value interface of a valued widget (slider, spinbutton):
+   --  the G085 semantic value set and the value read back. The
+   --  interface getter returns a new reference (unref it), null when
+   --  the widget carries no value; the C prototype (docs.gtk.org/
+   --  atspi2) is gdouble atspi_value_get_current_value (AtspiValue
+   --  *obj, GError **error) and gboolean
+   --  atspi_value_set_current_value (AtspiValue *obj, gdouble
+   --  new_value, GError **error).
+   function Atspi_Accessible_Get_Value_Iface
+     (Obj : System.Address; Error : System.Address) return System.Address;
+   pragma Import (C, Atspi_Accessible_Get_Value_Iface,
+                     "atspi_accessible_get_value_iface");
+
+   function Atspi_Value_Get_Current_Value
+     (Obj : System.Address; Error : System.Address) return double;
+   pragma Import (C, Atspi_Value_Get_Current_Value,
+                     "atspi_value_get_current_value");
+
+   function Atspi_Value_Set_Current_Value
+     (Obj : System.Address; Value : double; Error : System.Address)
+     return int;
+   pragma Import (C, Atspi_Value_Set_Current_Value,
+                     "atspi_value_set_current_value");
 
    --  The keyboard synthesis of the accessibility stack itself
    --  (atspi_generate_keyboard_event, the virtual keyboards API of
@@ -218,6 +247,32 @@ package body BBT.Backends.Gtk4 is
          return Text;
       end;
    end C_String_Of;
+
+   --  The current value of a valued widget, as the scenario reads it:
+   --  the integer form when the value is whole, the level format of
+   --  the witness state file.
+   function Atspi_Value_Text_Of (Obj : System.Address) return String is
+      Iface : constant System.Address :=
+        Atspi_Accessible_Get_Value_Iface (Obj, System.Null_Address);
+   begin
+      if Iface = System.Null_Address then
+         return "";
+      end if;
+      declare
+         V : constant double :=
+           Atspi_Value_Get_Current_Value (Iface, System.Null_Address);
+         Whole : constant Integer := Integer (V);
+      begin
+         G_Object_Unref (Iface);
+         if double (Whole) = V then
+            return Ada.Strings.Fixed.Trim
+              (Integer'Image (Whole), Ada.Strings.Both);
+         else
+            return Ada.Strings.Fixed.Trim
+              (double'Image (V), Ada.Strings.Both);
+         end if;
+      end;
+   end Atspi_Value_Text_Of;
 
    --  Is that desktop application ours? by pid first, then by the
    --  simple name of the launched binary.
@@ -913,6 +968,7 @@ package body BBT.Backends.Gtk4 is
       elsif T = "listitem" then return Role_List_Item;
       elsif T = "option"   then return Role_List_Item;
       elsif T = "checkbox" then return Role_Check_Box;
+      elsif T = "slider"  then return Role_Slider;
       else return -1;
       end if;
    end Atspi_Role_Of;
@@ -1136,6 +1192,70 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Type_Into;
 
+   --  The G085 semantic value set on a named valued widget: find the
+   --  widget of role Role named Name, then set its Value interface
+   --  current value — what the toolkit's own reaction to a user
+   --  moving the control goes through, never an injected drag or key
+   --  sequence. A value the toolkit clamps to the widget range is a
+   --  toolkit fact: the set is confirmed by a read-back, so that a
+   --  scenario asserting the value right after sees the clamped one.
+
+   function Atspi_Set_Value
+     (Role : String; Name : String; Value : String) return Boolean
+   is
+      Widget : System.Address := System.Null_Address;
+
+      function Present return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame /= System.Null_Address then
+            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            G_Object_Unref (Frame);
+            Widget := Found;
+         end if;
+         return Widget /= System.Null_Address;
+      end Present;
+
+      function Set return Boolean is
+         Iface : constant System.Address :=
+           Atspi_Accessible_Get_Value_Iface (Widget, System.Null_Address);
+      begin
+         if Iface = System.Null_Address then
+            G_Object_Unref (Widget);
+            Widget := System.Null_Address;
+            return False;
+         end if;
+         declare
+            New_Value : double;
+         begin
+            New_Value := double'Value (Value);
+            declare
+               Done : constant Boolean :=
+                 Atspi_Value_Set_Current_Value
+                   (Iface, New_Value, System.Null_Address) /= 0;
+               Read_Back : constant String := Atspi_Value_Text_Of (Widget);
+            begin
+               G_Object_Unref (Iface);
+               G_Object_Unref (Widget);
+               Widget := System.Null_Address;
+               return Done and then Read_Back /= "";
+            end;
+         exception
+            when Constraint_Error =>
+               G_Object_Unref (Iface);
+               G_Object_Unref (Widget);
+               Widget := System.Null_Address;
+               return False;
+         end;
+      end Set;
+
+      function Poll is new Eventually_Get (Present   => Present,
+                                           Observed  => Set);
+   begin
+      return Poll;
+   end Atspi_Set_Value;
+
    --  The Enter of "I enter `text` into the `name` textbox" (G035):
    --  the value set of I type, then the submission of the value, as
    --  when a user presses Return in the field. The value set alone
@@ -1294,10 +1414,18 @@ package body BBT.Backends.Gtk4 is
          end if;
          declare
             Text : constant String := Gather_Text (Found);
+            --  A valued widget (slider, spinbutton) carries no text
+            --  of its own: its value read from the Value interface is
+            --  what a content check matches, the read-back G085
+            --  states ("the value widgets read back like any other
+            --  content").
+            Value : constant String := Atspi_Value_Text_Of (Found);
          begin
             G_Object_Unref (Found);
             Last_Text := To_Unbounded_String (Text);
-            return Ada.Strings.Fixed.Index (Text, Expected) /= 0;
+            return Ada.Strings.Fixed.Index (Text, Expected) /= 0
+              or else (Value /= "" and then
+                         Ada.Strings.Fixed.Index (Value, Expected) /= 0);
          end;
       end Try;
       function Poll is new Eventually (Try);
@@ -1548,6 +1676,22 @@ package body BBT.Backends.Gtk4 is
               & " cf. G035)";
       end if;
    end Enter_Into;
+
+   procedure Set_Value
+     (The_Backend : in out Gtk4_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String)
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      if not Atspi_Set_Value (Role, Name, Value) then
+         raise No_Backend_Available
+           with "cannot set " & Name & " to " & Value
+              & " (no valued widget of that name, or the value is not"
+              & " a number, cf. G085)";
+      end if;
+   end Set_Value;
 
    function Close_Window
      (The_Backend : Gtk4_Backend; Title : String := "")

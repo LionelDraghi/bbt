@@ -34,6 +34,7 @@ begin
       when Is_V             => return "is";
       when Type_Text        => return "type";
       when Enter_Text       => return "enter";
+      when Set_V            => return "set";
       when Appears          => return "appears";
       when Press            => return "press";
       when Close            => return "close";

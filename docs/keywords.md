@@ -50,6 +50,9 @@
 - listitem
 - listbox
 - option
+- slider
+- set
+- to
 - selected
 - checked
 - empty

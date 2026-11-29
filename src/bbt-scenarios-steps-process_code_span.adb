@@ -63,6 +63,7 @@ begin
          when Run              |
               Type_Text        |
               Enter_Text       |
+              Set_V            |
               Press            |
               Close            |
               Get              |

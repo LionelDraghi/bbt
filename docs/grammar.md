@@ -62,6 +62,7 @@
 | Then  |         |        | has        | `<n>` items       | GUI_WIDGET_ITEM_COUNT   |            | - Then the `name` `role` has `<n>` items |  
 | Then  |         | window | contains   | `text`            | GUI_WINDOW_CONTAINS     |            | - Then the window contains `text` |  
 | When  |         |        | press      | `text`            | GUI_PRESS_WIDGET        |            | - When I press the `name` `role` |  
+| When  |         |        | set        | `text`            | GUI_SET_VALUE           |            | - When I set the `name` `role` to `value` |  
 | When  |         |        | close      | `window name`     | GUI_CLOSE_WINDOW        |            | - When I close the window / the `title` window |  
 | Then  |         |        | close      | `window name`     | GUI_CLOSE_WINDOW        |            | - Then I close the window / the `title` window |  
 | When  |         |        | type       | `widget name`     | GUI_TYPE_INTO           |            | - When I type `text` into the `name` textbox |  

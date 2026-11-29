@@ -627,6 +627,31 @@ package body BBT.Tests.Runner is
                   Run_Error := True;
             end;
 
+         when GUI_Set_Value =>
+            --  The G085 semantic value set on a valued widget: the
+            --  backend's Value interface set (AT-SPI), never an
+            --  injected drag or key sequence
+            begin
+               BBT.Backends.Set_Value
+                 (To_String (Step.Data.GUI_Role),
+                  To_String (Step.Data.GUI_Access_Name),
+                  To_String (Step.Data.GUI_Widget_Text));
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            exception
+               when E : BBT.Backends.No_Backend_Available =>
+                  Put_Step_Result (Step      => Step,
+                                   Success   => False,
+                                   Fail_Msg  =>
+                                     Ada.Exceptions.Exception_Message (E),
+                                   Loc       => Step.Location,
+                                   Verbosity => Verbosity);
+                  Run_Error := True;
+            end;
+
          when GUI_Press_Widget =>
             if BBT.Backends.Press_Widget
                  (To_String (Step.Data.GUI_Role),

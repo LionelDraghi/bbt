@@ -68,6 +68,9 @@ package body BBT.Scenarios.Steps is
                     Fail,
                     Type_Text,
                     Enter_Text,
+                    Set_V,
+                    -- the verb of the GUI value set step ("I set the
+                    -- `Volume` slider to `7`", cf. Initialize_GUI_Grammar)
                     Appears,
                     Press,
                     Close,
@@ -622,6 +625,16 @@ package body BBT.Scenarios.Steps is
          --  "the `name` `role` contains `text`": the widget comes from
          --  the subject phrase, the expected text from the object
          State.GUI_Access_Name := State.Subject_String;
+         State.GUI_Widget_Text := State.Object_String;
+         State.Object_String   := Null_Unbounded_String;
+         State.Subject_String  := Null_Unbounded_String;
+
+      elsif State.Action = GUI_Set_Value then
+         --  "I set the `name` `role` to `value`": the widget name came
+         --  from the code span before "to", the value from the one
+         --  after. The value is the payload of the semantic value set
+         --  the backend's Value interface (AT-SPI) or the ARIA
+         --  aria-valuenow (webapp) carries out.
          State.GUI_Widget_Text := State.Object_String;
          State.Object_String   := Null_Unbounded_String;
          State.Subject_String  := Null_Unbounded_String;

@@ -108,6 +108,14 @@ package BBT.Model.Steps is
                     --  synthesized key press, not an AT-SPI action:
                     --  the entries' activate action is a silent no-op
                     --  on GTK 4 (cf. G035)
+                    GUI_Set_Value,
+                    --  semantic value set on a named valued widget (a
+                    --  slider, a spinbutton): the value carried by
+                    --  GUI_Entry_Text, the widget named by
+                    --  GUI_Access_Name. The set step of G085, not an
+                    --  injected drag: whatever the toolkit does when
+                    --  its user moves the control is the toolkit's
+                    --  own reaction to the value change
                     GUI_Close_Window);
                     --  close the named window, or the application's
                     --  only window when no name is given: the
@@ -202,7 +210,8 @@ package BBT.Model.Steps is
       --  The text expected inside the named widget subtree, for the
       --  GUI_Widget_Contains action
       GUI_Entry_Text   : Unbounded_String          := Null_Unbounded_String;
-      --  The text to type, for the GUI_Type_Into action
+      --  The text to type, for the GUI_Type_Into action; the value to
+      --  set, for the GUI_Set_Value action
    end record with Put_Image => Put_Image;
 
    -- --------------------------------------------------------------------------

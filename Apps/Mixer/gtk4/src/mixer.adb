@@ -20,13 +20,16 @@
 --                           "OK" and "Cancel" buttons
 --
 --  Implemented so far: the window, the Apply control and the Confirm
---  dialog. The model (two channels, a level 0 to 10, a mute flag, an
---  exclusive solo option) exists and is persisted on confirmation, but
---  its widgets — the slider, the spinbutton, the mute toggle, the solo
---  group and the status line — arrive with the vocabulary that can
---  address them (G085, G090, G045, G040, cf. the spec). Until then the
---  channels are shown as plain labels, visual only, and the levels are
---  the defaults.
+--  dialog (increment 1), and the Volume slider of the Bass channel
+--  (increment 2, G085): a GtkScale over the channel level, its
+--  accessible name "Volume", its current value the one the backend's
+--  Value interface sets and reads. The model (two channels, a level 0
+--  to 10, a mute flag, an exclusive solo option) exists and is
+--  persisted on confirmation, but its remaining widgets — the
+--  spinbutton, the mute toggle, the solo group and the status line —
+--  arrive with the vocabulary that can address them (G090, G045,
+--  G040, cf. the spec). Until then the Treble channel is a plain
+--  label, visual only, and its level is the default.
 --
 --  Persistence: 'mixer.state' in the current directory, written when
 --  the confirmation is accepted and never on exit, so that an
@@ -41,15 +44,19 @@ with Interfaces.C;
 with Interfaces.C.Strings;
 with System;
 
+with Glib;
 with Glib.Main;
 with Glib.Object;
+use type Glib.Gdouble;
 
+with Gtk.Adjustment;
 with Gtk.Box;
 with Gtk.Button;
 with Gtk.Dialog;
 with Gtk.Enums;
 with Gtk.Label;
 with Gtk.Main;
+with Gtk.Scale;
 with Gtk.Widget;
 with Gtk.Window;
 
@@ -136,6 +143,22 @@ procedure Mixer is
    Apply_Button : Gtk.Button.Gtk_Button;
    Confirm      : Gtk.Dialog.Gtk_Dialog;
    Confirm_Open : Boolean := False;
+
+   --  The Volume slider of the Bass channel (G085, increment 2) and
+   --  the view of its level: the handler below keeps the model and
+   --  the label in step with the slider, whatever moved it (pointer,
+   --  arrow keys, the backend's Value interface set).
+   Bass_Adjustment  : Gtk.Adjustment.Gtk_Adjustment;
+   Bass_Level_Label : Gtk.Label.Gtk_Label;
+
+   procedure On_Bass_Value_Changed
+     (Self : access Gtk.Adjustment.Gtk_Adjustment_Record'Class)
+   is
+      Value : constant Glib.Gdouble := Self.Get_Value;
+   begin
+      Level (Bass) := Level_Range (Value);
+      Bass_Level_Label.Set_Text ("Bass — level " & Image (Level (Bass)));
+   end On_Bass_Value_Changed;
 
    --  Accessible names --------------------------------------------------------
    --  GTK 4 does not propagate a widget's visible text as the
@@ -299,19 +322,62 @@ begin
    Main_Box.Set_Margin_Bottom (12);
    Win.Set_Child (Main_Box);
 
-   --  The channels, visual only for now: their controls (slider,
-   --  spinbutton, mute, solo) arrive with the vocabulary that can
-   --  address them, cf. the header comment.
-   for C in Channel_Kind loop
-      declare
-         Channel_Label : Gtk.Label.Gtk_Label;
-      begin
-         Gtk.Label.Gtk_New
-           (Channel_Label, Channel_Name (C) & " — level " & Image (Level (C)));
-         Channel_Label.Set_Halign (Gtk.Enums.Align_Start);
-         Main_Box.Append (Channel_Label);
-      end;
-   end loop;
+   --  The channels, side by side (the spec's layout): each channel is
+   --  a vertical box with its region label on top — the slider of the
+   --  Bass channel (G085) is named by the label that precedes it in
+   --  tree order — then its Volume slider, its Level spinbutton and
+   --  its Mute toggle when their vocabulary arrives. The Treble
+   --  channel is visual only until then.
+   declare
+      Channels_Box : Gtk.Box.Gtk_Box;
+   begin
+      Gtk.Box.Gtk_New (Channels_Box, Gtk.Enums.Orientation_Horizontal, 12);
+      for C in Channel_Kind loop
+         declare
+            Channel_Box : Gtk.Box.Gtk_Box;
+            Channel_Label : Gtk.Label.Gtk_Label;
+         begin
+            Gtk.Box.Gtk_New (Channel_Box, Gtk.Enums.Orientation_Vertical, 6);
+            Gtk.Label.Gtk_New
+              (Channel_Label, Channel_Name (C) & " — level " & Image (Level (C)));
+            Channel_Label.Set_Halign (Gtk.Enums.Align_Start);
+            Channel_Box.Append (Channel_Label);
+            if C = Bass then
+               Bass_Level_Label := Channel_Label;
+            end if;
+
+            if C = Bass then
+               declare
+                  Volume_Label : Gtk.Label.Gtk_Label;
+                  Volume_Slider : Gtk.Scale.Gtk_Scale;
+               begin
+                  Gtk.Label.Gtk_New (Volume_Label, "Volume");
+                  Volume_Label.Set_Halign (Gtk.Enums.Align_Start);
+                  Channel_Box.Append (Volume_Label);
+                  --  The slider's accessible name is set explicitly
+                  --  (the GTK 4 bridge does not merge a label into a
+                  --  scale), and the adjustment is the model of the
+                  --  level: a change from any tier — pointer, arrow
+                  --  keys, the backend's Value interface set — runs
+                  --  the handler.
+                  Gtk.Adjustment.Gtk_New
+                    (Bass_Adjustment,
+                     Glib.Gdouble (Level (Bass)), 0.0, 10.0, 1.0, 1.0);
+                  Gtk.Scale.Gtk_New
+                    (Volume_Slider,
+                     Gtk.Enums.Orientation_Horizontal, Bass_Adjustment);
+                  Set_Accessible_Name (Volume_Slider, "Volume");
+                  Bass_Adjustment.On_Value_Changed
+                    (On_Bass_Value_Changed'Unrestricted_Access);
+                  Channel_Box.Append (Volume_Slider);
+               end;
+            end if;
+
+            Channels_Box.Append (Channel_Box);
+         end;
+      end loop;
+      Main_Box.Append (Channels_Box);
+   end;
 
    Gtk.Button.Gtk_New (Apply_Button, "Apply");
    Set_Accessible_Name (Apply_Button, "Apply");

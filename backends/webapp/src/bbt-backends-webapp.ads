@@ -128,6 +128,17 @@ package BBT.Backends.Webapp is
    --  reaches the browser's key handling). Raises No_Backend_Available
    --  when the field is not in the page.
 
+   overriding procedure Set_Value
+     (The_Backend : in out Webapp_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String);
+   --  The G085 semantic value set on a named valued widget: its value
+   --  set, with the input event a real pointer or keyboard move
+   --  raises, confirmed by a read-back (a widget may clamp or reject
+   --  what a scenario asked it to hold). Raises No_Backend_Available
+   --  when no such widget is in the page.
+
    overriding function Close_Window
      (The_Backend : Webapp_Backend; Title : String := "")
       return Boolean;

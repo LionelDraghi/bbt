@@ -457,6 +457,23 @@ package body BBT.Backends.Adi2 is
       end;
    end Enter_Into;
 
+   overriding procedure Set_Value
+     (The_Backend : in out Adi2_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String)
+   is
+      pragma Unreferenced (The_Backend, Role, Name, Value);
+   begin
+      --  The Adi2 bridge serializes one text per widget and the
+      --  disabled/selected states, no value: a set on a valued widget
+      --  (slider, spinbutton) is not representable in the Adi2
+      --  projection (cf. the Mixer witness constraints)
+      raise No_Backend_Available
+        with "the Adi2 bridge serializes no value: cannot set " & Name
+           & " to " & Value & " (cf. the Mixer witness constraints)";
+   end Set_Value;
+
    overriding function Close_Window
      (The_Backend : Adi2_Backend; Title : String := "")
       return Boolean

@@ -73,4 +73,117 @@
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
    - OK : And I enter `Water the plants` into the `New task` textbox  
-   - OK : A
+   - OK : And I select the `Buy milk` listitem  
+   - OK : And I press the `Complete` button  
+   - OK : Then the `Done` list contains `Buy milk`  
+   - OK : When I press the `Forget` button  
+   - OK : Then the `Done` list is empty  
+   - OK : And the `To do` list contains `Water the plants`  
+   - [X] scenario   [forget deletes the done todos for good](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+   ### Scenario: [a purged todo never comes back](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : When I close the application window  
+   - OK : Then the `Done` list is empty  
+   - OK : And the `To do` list contains `Water the plants`  
+   - OK : And the window does not contain `Buy milk`  
+   - OK : And I close the window  
+   - [X] scenario   [a purged todo never comes back](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+  ## Feature: Editing a task  
+   ### Scenario: [the edition actions wait for a selection](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : Given there is no file `todos.state`  
+   - OK : Then a window named `ToDoMVC` appears  
+   - OK : And the `Edit` button is disabled  
+   - OK : And the `Delete` button is disabled  
+   - [X] scenario   [the edition actions wait for a selection](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+   ### Scenario: [the user edits the second item, and that one is edited](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : When I enter `Buy milk` into the `New task` textbox  
+   - OK : And I enter `Water the plants` into the `New task` textbox  
+   - OK : And I enter `Book the dentist` into the `New task` textbox  
+   - OK : Then the `Edit` button is disabled  
+   - OK : When I select the `Water the plants` listitem  
+   - OK : Then the `Edit` button is enabled  
+   - OK : When I press the `Edit` button  
+   - OK : Then there is a textbox named `Edit todo`  
+   - OK : When I type `Water the roses` into the `Edit todo` textbox  
+   - OK : And I select the `Buy milk` listitem  
+   - OK : Then the `To do` list contains `Water the roses`  
+   - OK : And the `To do` list does not contain `Water the plants`  
+   - OK : Then I close the window  
+   - [X] scenario   [the user edits the second item, and that one is edited](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+  ## Feature: Deleting a task  
+   ### Scenario: [delete removes the selected todo and selects the next one](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : Given there is no file `todos.state`  
+   - OK : And I enter `Buy milk` into the `New task` textbox  
+   - OK : And I enter `Water the plants` into the `New task` textbox  
+   - OK : And I enter `Book the dentist` into the `New task` textbox  
+   - OK : When I select the `Water the plants` listitem  
+   - OK : And I press the `Delete` button  
+   - OK : Then the `To do` list has `2` items  
+   - OK : And the window does not contain `Water the plants`  
+   - OK : And the `Edit` button is enabled  
+   - [X] scenario   [delete removes the selected todo and selects the next one](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+   ### Scenario: [deleting the last of the list clears the selection](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : When I select the `Book the dentist` listitem  
+   - OK : And I press the `Delete` button  
+   - OK : Then the `To do` list has `1` item  
+   - OK : And the `Edit` button is disabled  
+   - OK : Then I close the window  
+   - [X] scenario   [deleting the last of the list clears the selection](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+  ## Feature: Showing the done list  
+   ### Scenario: [the done zone follows the show control](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : Given there is no file `todos.state`  
+   - OK : And I enter `Buy milk` into the `New task` textbox  
+   - OK : And I select the `Buy milk` listitem  
+   - OK : And I press the `Complete` button  
+   - OK : Then the `Done` list contains `Buy milk`  
+   - OK : When I press the `Show Done List` checkbox  
+   - OK : Then the `Show Done List` checkbox is not checked  
+   - OK : And the window does not contain `Buy milk`  
+   - OK : When I press the `Show Done List` checkbox  
+   - OK : Then the `Show Done List` checkbox is checked  
+   - OK : And the `Done` list contains `Buy milk`  
+   - [X] scenario   [the done zone follows the show control](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+   ### Scenario: [unchecking show clears a selection held by the done zone](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : When I select the `Buy milk` listitem  
+   - OK : Then the `Delete` button is enabled  
+   - OK : When I press the `Show Done List` checkbox  
+   - OK : Then the `Delete` button is disabled  
+   - OK : When I press the `Show Done List` checkbox  
+   - OK : Then the `Edit` button is disabled  
+   - OK : And the `Done` list contains `Buy milk`  
+   - OK : Then I close the window  
+   - [X] scenario   [unchecking show clears a selection held by the done zone](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+  ## Feature: Restarting  
+   ### Scenario: [the todos and the show state survive a restart](../../../../Apps/ToDoMVC/ToDoMVC.md): 
+   - OK : Given there is no file `todos.state`  
+   - OK : And I enter `Buy milk` into the `New task` textbox  
+   - OK : And I enter `Water the plants` into the `New task` textbox  
+   - OK : And I select the `Buy milk` listitem  
+   - OK : And I press the `Complete` button  
+   - OK : And I press the `Show Done List` checkbox  
+   - OK : Then the `Show Done List` checkbox is not checked  
+   - OK : When I close the application window  
+   - OK : Then the `To do` list contains `Water the plants`  
+   - OK : And the `To do` list has `1` item  
+   - OK : And the `Show Done List` checkbox is not checked  
+   - OK : And the window contains `1 item left`  
+   - OK : Then I close the window  
+   - [X] scenario   [the todos and the show state survive a restart](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
+
+
+## Summary : **Success**, 15 scenarios OK
+
+| Status     | Count |
+|------------|-------|
+| Failed     | 0     |
+| Successful | 15    |
+| Empty      | 0     |
+| Not Run    | 0     |
+

@@ -34,6 +34,9 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("listitem");
       Lexer.Register_Keyword ("listbox");
       Lexer.Register_Keyword ("option");
+      Lexer.Register_Keyword ("slider");
+      Lexer.Register_Keyword ("set");
+      Lexer.Register_Keyword ("to");
       Lexer.Register_Keyword ("selected");
       Lexer.Register_Keyword ("checked");
       Lexer.Register_Keyword ("empty");
@@ -72,6 +75,15 @@ begin
 
    Set ([When_P], No_SA, No_Subject, Press, Obj_Text,
         GUI_Press_Widget, "I press the `name` `role`");
+   Set ([When_P], No_SA, No_Subject, Set_V, Obj_Text,
+        GUI_Set_Value,
+        "I set the `name` `role` to `value`");
+   --  The G085 value set on a valued widget: the first code span is
+   --  the widget name, the role word is its role, the last one the
+   --  value to set. The set is semantic (the backend's Value
+   --  interface set, the ARIA aria-valuenow of the element), never an
+   --  injected drag or key sequence.
+
    Set ([When_P, Then_P], No_SA, No_Subject, Close, Obj_Window_Name,
         GUI_Close_Window,
         "I close the window / the `title` window");

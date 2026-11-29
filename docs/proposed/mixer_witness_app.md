@@ -3,6 +3,13 @@
 Source: discussion with the project owner (2026), on the second
 witness application that G085 and G090 declare as their precondition
 Milestone: 2 — wider ARIA vocabulary (Web)
+Status: increments 1 and 2 are absorbed — G085 is in
+[gui_features.md](../gui_features.md), the gtk4 witness exposes the
+`Volume` slider, its story is
+[volume_slider.md](../Apps/Mixer/docs/features/volume_slider.md);
+the spinbutton, the mute toggle, the solo group and the status line
+wait for their proposals (G090, G040), and the web and adi2
+projections for the adi2 bridge decision
 
 ## Need
 
@@ -121,7 +128,6 @@ exactly one open proposal:
 
 | Story | Blocked by |
 |---|---|
-| the volume moves with the slider, and its value is readable | G085 (value), G050 (role) |
 | the level increments with the spinbutton | G090, G050 |
 | muting a channel is visible as a state | G045 (checked) |
 | soloing a channel releases the others | G045, G050 |
@@ -129,6 +135,11 @@ exactly one open proposal:
 | the status line announces the result | G040 |
 | the focus returns to the refused level | G030 (focus), G060 (movement) |
 | the arrows change the level, Tab enters the solo group | G060 (keyboard) |
+
+Written: the story of the `Volume` slider moved out of this table —
+the [volume_slider.md](../Apps/Mixer/docs/features/volume_slider.md)
+of the witness, its capability absorbed (G085, cf.
+[gui_features.md](../gui_features.md#g085--slider-value-setting)).
 
 ## Scope
 

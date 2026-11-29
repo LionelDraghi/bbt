@@ -115,6 +115,16 @@ package BBT.Backends.Gtk4 is
    --  Raises No_Backend_Available when the field is not reachable or
    --  no X11 display is available for the injection
 
+   overriding procedure Set_Value
+     (The_Backend : in out Gtk4_Backend;
+      Role        : String;
+      Name        : String;
+      Value       : String);
+   --  The G085 semantic value set on a named valued widget: sets its
+   --  AT-SPI Value interface current value, and raises
+   --  No_Backend_Available when the widget is not reachable, carries
+   --  no value, or the value is not a number
+
    overriding function Close_Window
      (The_Backend : Gtk4_Backend; Title : String := "")
       return Boolean;

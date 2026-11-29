@@ -266,6 +266,39 @@ begin
          State.Object := Obj_Widget_State;
       end if;
 
+   elsif Lower_Keyword = "set" then
+      --  The GUI value set verb: "I set the `Volume` slider to `7`".
+      --  Guarded: a CLI sentence ending in "is set" ("the environment
+      --  variable `NO_COLOR` is set") must not lose its meaning — the
+      --  verb is only the GUI one when the step line went through the
+      --  GUI set, which the Object check below states.
+      Set_Verb (Set_V, Loc);
+
+   elsif Lower_Keyword = "slider" then
+      --  A valued widget role: with the value widgets (G085, G090),
+      --  the role word names the control the value goes to.
+      State.GUI_Role := To_Unbounded_String (Lower_Keyword);
+      if In_Object_Part and then State.Object = No_Object then
+         State.Object := Obj_Widget_Name;
+      elsif In_Subject_Part then
+         State.Subject := No_Subject;
+      end if;
+
+   elsif Lower_Keyword = "to" then
+      --  The value set target marker: "I set the `name` `role` to
+      --  `value`". The code span before "to" named the widget, the
+      --  one after names the value. Guarded on the GUI set verb, so
+      --  that the CLI "equal to" and "is set" sentences keep their
+      --  reading.
+      if In_Object_Part
+        and then Chunk.Verb = Set_V
+        and then State.Object = Obj_Text
+      then
+         State.GUI_Access_Name := State.Object_String;
+         State.Object_String   := Null_Unbounded_String;
+         State.Object          := Obj_Text;
+      end if;
+
    elsif Lower_Keyword = "empty" then
       --  "Then the `name` `role` is empty": the emptiness of a
       --  container widget subtree (G030). The CLI steps never use a

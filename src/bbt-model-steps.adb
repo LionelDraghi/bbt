@@ -352,6 +352,12 @@ package body BBT.Model.Steps is
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
            & " (set the field value, then validate it)";
 
+      when GUI_Set_Value =>
+         return Prefix_Start & "Set "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name) & " to "
+           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text)
+           & " (the semantic value set of G085, not an injected drag)";
+
       when GUI_Close_Window =>
          return Prefix_Start & "Close "
            & (if Step.Data.GUI_Access_Name = Null_Unbounded_String

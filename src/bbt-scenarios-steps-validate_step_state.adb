@@ -117,6 +117,17 @@ begin
       IO.Put_Error
         ("both the text to type and the field name are expected in code"
          & " spans, as in: I type `text` into the `name` textbox", Loc);
+
+   elsif State.Action = GUI_Set_Value
+     and then (Is_Null (State.Object_String)
+                 or else Is_Null (State.GUI_Access_Name))
+   then
+      --  Run before the payload extraction: the value is still the
+      --  object string, the widget name already moved to
+      --  GUI_Access_Name by the "to" marker
+      IO.Put_Error
+        ("both the value and the widget name are expected in code spans, as"
+         & " in: I set the `name` `role` to `value`", Loc);
    end if;
 
    if State.Ignoring_Clause
