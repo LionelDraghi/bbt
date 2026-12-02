@@ -1,3 +1,25 @@
+# Grammar
+
+*bbt* recognizes almost-plain-English sentences thanks to a
+[partial parser](https://devopedia.org/natural-language-parsing): it
+ignores everything that is not relevant to it, and only looks for a
+few keywords to recognize the skeleton of a sentence.
+
+When you write:
+
+> - Then I should get `version 15.0.0` (Fix #2398 and #2402)
+
+*bbt* only sees two keywords and one parameter:
+
+> - **Then** ~~I should~~ **get** `version 15.0.0` ~~(Fix #2398 and #2402)~~
+
+As a result, the writer enjoys a lot of flexibility, and is not
+constrained by a rigid grammar as in a scripting language: steps can
+be written in almost natural English.
+
+The table below lists all the skeletons *bbt* recognizes. It is also
+available with `bbt help grammar`.
+
 | Prep  |         |Subject |       Verb       | Object |         Action          | Code block expected | Use Example |  
 |-------|---------|--------|------------------|--------|-------------------------|---------------------|-------------|  
 | Given |         |        | is          | `file`            | CHECK_FILE_EXISTENCE       |            | - Given there is a `config.ini` file |  

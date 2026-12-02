@@ -243,3 +243,9 @@ they left open.
   section on running GUI scenarios, the `AGENTS.md` build pointers
   (`make gtk4`, `make check BACKEND=gtk4`, `make -C backends`), and the
   `--backend` line in the base help (`docs/help/base.txt`).
+- README illustrations
+  Two screenshots for the README "Why bbt" section: one showing
+  `bbt explain` / a failure with its precise diagnostics in operation,
+  one showing a GUI test scenario driving an app. Deferred when the
+  README was rewritten short (they would lengthen the page and are
+  better produced once the GUI backends settle).

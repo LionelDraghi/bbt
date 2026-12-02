@@ -2,6 +2,7 @@ User Guide  <!-- omit from toc -->
 ==========
 
 - [Where to start](#where-to-start)
+- [Anatomy of a scenario](#anatomy-of-a-scenario)
 - [Features](#features)
   - [Cleanup](#cleanup)
   - [Background](#background)
@@ -27,11 +28,43 @@ User Guide  <!-- omit from toc -->
 The quickest way to get started is to generate the short tutorial with `bbt help tutorial`, and the scenario example with `bbt help example`.
 That's enough to start playing.
 
-However, it is also highly recommended to read the [*bbt* README](https://github.com/LionelDraghi/bbt/tree/main/README.md) to grasp the tool’s core concepts and design philosophy.
+However, it is also highly recommended to read the [*bbt* README](https://github.com/LionelDraghi/bbt/tree/main/README.md) to grasp the tool’s philosophy, and the [grammar reference](grammar.md) to see what *bbt* recognizes.
 
-A few examples can be found [here](https://github.com/LionelDraghi/bbt/tree/main/docs/examples).
+A few examples can be found [here](https://github.com/LionelDraghi/bbt/tree/main/docs/examples), and real-life uses in the [Topoproof](https://github.com/LionelDraghi/topoproof/blob/main/docs/features/orientation.md) and [ArchiCheck](https://github.com/LionelDraghi/ArchiCheck/blob/master/docs/features/05_layer_rule.md) documentation.
  
 And finally, to have an overview of the available commands run `bbt` without arguments.
+
+## Anatomy of a scenario
+
+Consider the following example, from [docs/examples](examples/rpl_case_insensitivity.md):
+
+![a complete example](assets/rpl_example.png)
+
+It shows the three building blocks *bbt* recognizes in a document:
+
+1. **A Feature or Scenario header.**
+   *bbt* only processes content that follows a header starting with
+   `# Features`, `# Background`, `# Scenario` or `# Example` — a few of the
+   Gherkin structural keywords. Everything else, like an overview section,
+   is ignored. The header level does not matter (`#### Scenario` is as good
+   as `# Scenario`), so you can structure your document freely.
+
+2. **Steps.**
+   Within scenarios, *bbt* reads steps: lines starting with `- Given`,
+   `- When`, `- Then`, `- And` or `- But`. Those lines hold the things to do
+   or to check. `-` is the only list marker *bbt* reads; use `*` or `+`
+   lists for comments, *bbt* will ignore them.
+
+3. **Step arguments.**
+   Strings — file names, commands, expected text — are Markdown code spans (`` `config.ini` ``); multiline text, like expected output or file content, is a fenced code block. This follows the [Markdown for Gherkin](https://github.com/cucumber/gherkin/blob/main/MARKDOWN_WITH_GHERKIN.md) convention.
+
+Everything else in the file is ignored: *bbt* stays out of your way, and you can use Markdown almost without constraints to draft nice documents. To see what *bbt* understands in a given document, run:
+
+```
+bbt explain my_scenario.md
+```
+
+The full list of recognized sentence skeletons is in the [grammar reference](grammar.md), also available with `bbt help grammar`.
 
 ## Features
 

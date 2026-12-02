@@ -10,7 +10,7 @@ alr install bbt   # recommended installation method
 bbt help          # check that bbt is in the PATH
 ```
 
-For other installation methods (AppImage, building from sources), see the [repository](https://github.com/LionelDraghi/bbt#installation).
+For other installation methods (AppImage, building from sources), see [docs/install.md](https://github.com/LionelDraghi/bbt/blob/main/docs/install.md).
 
 ## Running
 
