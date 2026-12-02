@@ -1,3 +1,5 @@
+..\docs\examples\gcc_hello_world.md:52: Warning: Verb is 'is', ignoring following 'set'
+..\docs\examples\gcc_hello_world.md:72: Warning: Verb is 'is', ignoring following 'set'
 
 # Document: [gcc_hello_world.md](../../../examples/gcc_hello_world.md)  
    ### Scenario: [1: Checking installed gcc version](../../../examples/gcc_hello_world.md): 
