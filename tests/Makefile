@@ -296,7 +296,8 @@ clean:
 	# each run, visible in git status, removed here (cf. .gitignore).
 	@ - rm -f alt.txt hello.txt hi.txt new_name.txt \
 	       file1.tmp text.4 input.1 input.2 input.3 out.version.txt
-	@ - rm -f index_4.md verbose_output_NOK.md verbose_output_OK.md \
+	@ - rm -f index_1.md index_2.md index_3.md index_4.md \
+	       verbose_output_NOK.md verbose_output_OK.md \
 	       time_attribute.md time_attribute.xml
 	@ - rm -f all_results.xml result.xml result2.xml windows_results.xml
 	# Same policy as the root clean: drop the ignored local results,

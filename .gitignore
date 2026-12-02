@@ -42,6 +42,12 @@ desktop.ini
 /Apps/Mixer/gtk4/mixer
 /Apps/Mixer/gtk4/mixer.exe
 /Apps/Mixer/gtk4/mixer.state
+/Apps/Mixer/web/mixer
+/Apps/Mixer/web/mixer.exe
+/Apps/Mixer/web/mixer.state
+/Apps/Mixer/adi2/mixer
+/Apps/Mixer/adi2/mixer.exe
+/Apps/Mixer/adi2/mixer.state
 /sut
 /sut.exe
 /rpl
