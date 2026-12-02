@@ -444,6 +444,26 @@ package body BBT.Backends.Adi2 is
       return Poll;
    end Widget_Is_Empty;
 
+   overriding function Widget_Value_Is_Empty
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      function Try return Boolean is
+         Nodes  : constant Node_Vectors.Vector := Snapshot;
+         Target : constant Natural := Named_Node (Nodes, Role, Name);
+      begin
+         --  The field's emptiness is its value's (G080's field
+         --  family): the bridge reports the widget's own text apart
+         --  from its label overlay (cf. Name_Of), the value is the
+         --  Text member
+         return Target /= 0
+           and then Length (Nodes.Element (Target).Text) = 0;
+      end Try;
+      function Poll is new Eventually (Try);
+   begin
+      return Poll;
+   end Widget_Value_Is_Empty;
+
    overriding function Widget_Contains_Widget
      (The_Backend : Adi2_Backend;
       Role        : String;

@@ -545,32 +545,44 @@ package body BBT.Tests.Runner is
             end if;
 
          when GUI_Widget_Empty =>
-            --  The named widget holds no child (empty list checks,
-            --  G030); the check inverts with the step polarity
-            if BBT.Backends.Widget_Is_Empty
-                 (To_String (Step.Data.GUI_Role),
-                  To_String (Step.Data.GUI_Access_Name))
-                 xor Step.Data.Negated
-            then
-               Put_Step_Result (Step      => Step,
-                                Success   => True,
-                                Fail_Msg  => "",
-                                Loc       => Step.Location,
-                                Verbosity => Verbosity);
-            else
-               Put_Step_Result
-                 (Step      => Step,
-                  Success   => False,
-                  Fail_Msg  => "the "
-                            & To_String (Step.Data.GUI_Role)
-                            & " """ & To_String (Step.Data.GUI_Access_Name)
-                            & """ is"
-                            & (if Step.Data.Negated then "" else " not")
-                            & " empty",
-                  Loc       => Step.Location,
-                  Verbosity => Verbosity);
-               Run_Error := True;
-            end if;
+            --  The emptiness of the role's own terms (G080): no text
+            --  for a field, no item for a list; the check inverts
+            --  with the step polarity
+            begin
+               if BBT.Backends.Widget_Is_Empty
+                    (To_String (Step.Data.GUI_Role),
+                     To_String (Step.Data.GUI_Access_Name))
+                    xor Step.Data.Negated
+               then
+                  Put_Step_Result (Step      => Step,
+                                   Success   => True,
+                                   Fail_Msg  => "",
+                                   Loc       => Step.Location,
+                                   Verbosity => Verbosity);
+               else
+                  Put_Step_Result
+                    (Step      => Step,
+                     Success   => False,
+                     Fail_Msg  => "the "
+                               & To_String (Step.Data.GUI_Role)
+                               & " """ & To_String (Step.Data.GUI_Access_Name)
+                               & """ is"
+                               & (if Step.Data.Negated then "" else " not")
+                               & " empty",
+                     Loc       => Step.Location,
+                     Verbosity => Verbosity);
+                  Run_Error := True;
+               end if;
+            exception
+               when E : BBT.Backends.No_Backend_Available =>
+                  Put_Step_Result (Step      => Step,
+                                   Success   => False,
+                                   Fail_Msg  =>
+                                     Ada.Exceptions.Exception_Message (E),
+                                   Loc       => Step.Location,
+                                   Verbosity => Verbosity);
+                  Run_Error := True;
+            end;
 
          when GUI_Widget_Item_Count =>
             --  The named container holds the expected number of

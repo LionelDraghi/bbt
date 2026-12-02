@@ -312,18 +312,22 @@ Open questions: Q013 (the deadlines are shared, the same as the window
 checks); and the implementation gap below.
 
 `is empty` is a user-facing statement, not a count of children: the
-emptiness is the one of the role at hand. A `textbox` holding no
-text is empty even when it also exposes a button in its corner; a
-`list` with no item is empty, whatever the toolkit keeps under the
-widget; a `button` is neither empty nor full of anything, it is
-named, so the qualifier means nothing there. Both backends
-implement it today as "no child under the widget", for every role —
-right for the witness lists, wrong for the fields (a filled
-`textbox` reads empty) and meaningless for a `button`. The intended
-scope is thus per role family, with a (qualifier, role) pair that
-means nothing failing with a diagnostic instead of answering.
-Nothing is implemented nor decided yet: the step accepts every role,
-and only the two witness lists are exercised (cf.
+emptiness is the one of the role at hand — the least surprise for a
+human reader. A `textbox` holding no text is empty, even when it
+also exposes a button in its corner; a `list` with no item is empty,
+whatever the toolkit keeps under the widget; a `button` is neither
+empty nor full of anything, it is named, so the qualifier means
+nothing there.
+
+Decided (Editor witness design session, 2026): the semantics are per
+role family — the field family (`textbox`) reads its value, the list
+family (`list`, `listbox`) its items, and a (qualifier, role) pair
+that means nothing fails with a diagnostic instead of answering. The
+dispatcher in the core carries the family map and raises that
+diagnostic; the webapp backend reads the DOM value, the gtk4 backend
+the widget's own AT-SPI Text interface, the adi2 backend the bridge's
+Text member (a label overlay is not the value). Only the two witness
+lists and the Editor's field exercise it so far (cf.
 [gui_matrix.md](gui_matrix.md#roles)).
 
 #### G085 — Slider value setting

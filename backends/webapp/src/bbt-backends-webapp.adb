@@ -423,6 +423,22 @@ package body BBT.Backends.Webapp is
          return False;
    end Widget_Is_Empty;
 
+   overriding function Widget_Value_Is_Empty
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      --  The field's emptiness is its value's (G080's field family):
+      --  a textarea's content is not rendered text, and an input has
+      --  no child at all, so neither a subtree read nor a child
+      --  count can answer it
+      return Settled (Dom.Value_Script (Role, Name)) = "";
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         return False;
+   end Widget_Value_Is_Empty;
+
    overriding function Widget_Contains_Widget
      (The_Backend : Webapp_Backend;
       Role        : String;

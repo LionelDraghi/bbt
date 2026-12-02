@@ -189,6 +189,21 @@ package body BBT.Backends.Gtk4 is
    pragma Import (C, Atspi_Accessible_Get_Value_Iface,
                      "atspi_accessible_get_value_iface");
 
+   --  The Text interface, the field family's value read (G080): char*
+   --  atspi_text_get_text (AtspiText *obj, gint start_offset, gint
+   --  end_offset, GError **error), an end offset of -1 reading to the
+   --  end; the returned string is allocated, C_String_Of frees it.
+
+   function Atspi_Accessible_Get_Text_Iface
+     (Obj : System.Address; Error : System.Address) return System.Address;
+   pragma Import (C, Atspi_Accessible_Get_Text_Iface,
+                     "atspi_accessible_get_text_iface");
+
+   function Atspi_Text_Get_Text
+     (Obj : System.Address; Start, Stop : int; Error : System.Address)
+     return System.Address;
+   pragma Import (C, Atspi_Text_Get_Text, "atspi_text_get_text");
+
    function Atspi_Value_Get_Current_Value
      (Obj : System.Address; Error : System.Address) return double;
    pragma Import (C, Atspi_Value_Get_Current_Value,
@@ -1616,6 +1631,47 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Widget_Is_Empty;
 
+   function Atspi_Widget_Value_Is_Empty (Role, Name : String) return Boolean is
+      Widget : System.Address := System.Null_Address;
+
+      function Present return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame /= System.Null_Address then
+            Found := Find_Scoped (Frame, Role, Name);
+            G_Object_Unref (Frame);
+            Widget := Found;
+         end if;
+         return Widget /= System.Null_Address;
+      end Present;
+
+      function Value_Is_Empty return Boolean is
+         Iface : constant System.Address :=
+           Atspi_Accessible_Get_Text_Iface (Widget, System.Null_Address);
+         Text  : constant String :=
+           (if Iface = System.Null_Address
+            then ""
+            else C_String_Of
+                   (Atspi_Text_Get_Text
+                      (Iface, 0, -1, System.Null_Address)));
+      begin
+         if Iface /= System.Null_Address then
+            G_Object_Unref (Iface);
+         end if;
+         G_Object_Unref (Widget);
+         Widget := System.Null_Address;
+         return Text = "";
+      end Value_Is_Empty;
+      --  The field's emptiness is its value's (G080's field family):
+      --  the widget's own Text interface, not the subtree's names
+
+      function Poll is new Eventually_Get (Present   => Present,
+                                           Observed  => Value_Is_Empty);
+   begin
+      return Poll;
+   end Atspi_Widget_Value_Is_Empty;
+
    function Atspi_Widget_Contains_Widget
      (Role, Name, Inner_Role, Inner_Name : String) return Boolean
    is
@@ -1788,6 +1844,15 @@ package body BBT.Backends.Gtk4 is
    begin
       return Atspi_Widget_Is_Empty (Role, Name);
    end Widget_Is_Empty;
+
+   function Widget_Value_Is_Empty
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Widget_Value_Is_Empty (Role, Name);
+   end Widget_Value_Is_Empty;
 
    function Widget_Item_Count
      (The_Backend : Gtk4_Backend; Role : String; Name : String)

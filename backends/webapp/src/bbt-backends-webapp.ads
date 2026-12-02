@@ -103,6 +103,12 @@ package BBT.Backends.Webapp is
       return Boolean;
    --  The named container holds no shown child
 
+   overriding function Widget_Value_Is_Empty
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named field holds no value (the field family of the is
+   --  empty semantics, G080)
+
    overriding function Widget_Contains_Widget
      (The_Backend : Webapp_Backend;
       Role        : String;

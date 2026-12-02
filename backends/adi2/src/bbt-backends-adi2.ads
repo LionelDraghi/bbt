@@ -116,6 +116,13 @@ package BBT.Backends.Adi2 is
       return Boolean;
    --  The named container widget holds no child
 
+   overriding function Widget_Value_Is_Empty
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named field holds no text: the bridge's own Text member,
+   --  not the label overlay (the field family of the is empty
+   --  semantics, G080)
+
    overriding function Widget_Item_Count
      (The_Backend : Adi2_Backend; Role : String; Name : String)
       return Natural;

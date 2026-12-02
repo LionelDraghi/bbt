@@ -130,12 +130,29 @@ package body BBT.Backends is
       end if;
    end Widget_Contains_Widget;
 
+   function Is_Field_Role (Role : String) return Boolean is
+     (Role = "textbox");
+   --  The field family of the is empty semantics (G080): the
+   --  emptiness of a field is its value's, not its structure's —
+   --  the least surprise for a human reader
+
+   function Is_Item_Role (Role : String) return Boolean is
+     (Role = "list" or else Role = "listbox");
+   --  The item family: the emptiness of a list is its items'
+
    function Widget_Is_Empty (Role : String; Name : String) return Boolean is
    begin
       if Selected = null then
          return False;
-      else
+      elsif Is_Field_Role (Role) then
+         return Selected.Widget_Value_Is_Empty (Role, Name);
+      elsif Is_Item_Role (Role) then
          return Selected.Widget_Is_Empty (Role, Name);
+      else
+         raise No_Backend_Available
+           with "the " & Role & " """ & Name & """ is neither empty nor"
+             & " full of anything: is empty means no text for a field,"
+             & " no item for a list (G080)";
       end if;
    end Widget_Is_Empty;
 
