@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="examples_results" tests="10" failures="0" errors="0" skipped="0" time="1.050426000">
-  <testsuite name="" tests="7" failures="0" errors="0" skipped="0" time="1.050426000">
-    <testcase name="1: Checking installed gcc version" classname="" time="0.042135000"/>
-    <testcase name="2 : compiling and executing an hello word" classname="" time="0.098914000"/>
-    <testcase name="3 : get gcc version" classname="" time="0.031705000"/>
-    <testcase name="4 : checking error output and return code" classname="" time="0.037784000"/>
-    <testcase name="5 : checking environment variables handling" classname="" time="0.086301000"/>
-    <testcase name="6 : interacting with a program prompt" classname="" time="0.653351000"/>
-    <testcase name="7 : ignoring a volatile part of the output" classname="" time="0.099121000"/>
+<testsuites name="examples_results" tests="10" failures="0" errors="0" skipped="0" time="0.923500000">
+  <testsuite name="" tests="7" failures="0" errors="0" skipped="0" time="0.923500000">
+    <testcase name="1: Checking installed gcc version" classname="" time="0.033121000"/>
+    <testcase name="2 : compiling and executing an hello word" classname="" time="0.067621000"/>
+    <testcase name="3 : get gcc version" classname="" time="0.022368000"/>
+    <testcase name="4 : checking error output and return code" classname="" time="0.031283000"/>
+    <testcase name="5 : checking environment variables handling" classname="" time="0.078930000"/>
+    <testcase name="6 : interacting with a program prompt" classname="" time="0.618506000"/>
+    <testcase name="7 : ignoring a volatile part of the output" classname="" time="0.070620000"/>
   </testsuite>
-  <testsuite name="../docs/examples/rpl_case_insensitivity.md" tests="1" failures="0" errors="0" skipped="0" time="0.007624000">
-    <testcase name="1.1 : simple use (single file, no globbing)" classname="../docs/examples/rpl_case_insensitivity.md" time="0.007034000"/>
+  <testsuite name="../docs/examples/rpl_case_insensitivity.md" tests="1" failures="0" errors="0" skipped="0" time="0.006611000">
+    <testcase name="1.1 : simple use (single file, no globbing)" classname="../docs/examples/rpl_case_insensitivity.md" time="0.006108000"/>
   </testsuite>
-  <testsuite name="" tests="2" failures="0" errors="0" skipped="0" time="0.010006000">
-    <testcase name="I want to know sut version 1/2" classname="" time="0.004810000"/>
-    <testcase name="I want to know sut version 2/2" classname="" time="0.004665000"/>
+  <testsuite name="" tests="2" failures="0" errors="0" skipped="0" time="0.007510000">
+    <testcase name="I want to know sut version 1/2" classname="" time="0.003658000"/>
+    <testcase name="I want to know sut version 2/2" classname="" time="0.003381000"/>
   </testsuite>
 </testsuites>
