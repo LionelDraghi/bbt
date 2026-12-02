@@ -56,15 +56,16 @@ The shared build pointers apply ([reference repository on GitHub](https://github
 
 ## Test procedure
 
+Run the tests through make. Use a raw `./bbt` commands only if you need specific options.
+- To run all tests: `make check` (features, examples, non-regression
+  and unit suites, with the right options).
+- To run sanity checks only: `make examples`.
+- To run functional tests only: `make features`.
 - To run a specific test: `make A300` (where `A300` is the id that starts
   the test file name). It runs the scenario with the right options for
   the platform and prints the exact command line; grab that line to
   rerun or tweak it, e.g. replace `./bbt` with `./bbt explain`, or add
   `-d` for debug traces.
-- To run sanity checks (rapid): `cd tests && ./bbt ../docs/examples`
-- To run functional tests: `cd tests && ./bbt ../docs/cli_features`
-- Add the option `--exclude Windows_Only` when you are on Linux/macOS.
-- Add the option `--exclude Unix_Only` when you are on Windows.
 
 ## Conditional readings
 
