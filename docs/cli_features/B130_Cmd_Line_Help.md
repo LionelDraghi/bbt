@@ -184,6 +184,9 @@ _Table of Contents:_
 - textbox
 - checkbox
 - dialog
+- menu
+- menuitem
+- status
 - press
 - close
 - select
