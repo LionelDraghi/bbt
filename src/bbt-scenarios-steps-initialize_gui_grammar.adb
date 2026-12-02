@@ -24,6 +24,9 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("textbox");
       Lexer.Register_Keyword ("checkbox");
       Lexer.Register_Keyword ("dialog");
+      Lexer.Register_Keyword ("menu");
+      Lexer.Register_Keyword ("menuitem");
+      Lexer.Register_Keyword ("status");
       Lexer.Register_Keyword ("press");
       Lexer.Register_Keyword ("close");
       Lexer.Register_Keyword ("select");
