@@ -1651,19 +1651,12 @@
    - OK : And the output contains `## Summary : **Success**, 1 scenarios OK`  
    - [X] scenario   [the dash shell is set on the command line (Unix_Only) (needs_dash)](../../../cli_features/A310_Run_Shell.md) pass  
 
-   ### Scenario: [the zsh shell is set on the command line (Unix_Only) (needs_zsh)](../../../cli_features/A310_Run_Shell.md): 
+   ### Scenario: [the pwsh shell is set on the command line (needs_pwsh)](../../../cli_features/A310_Run_Shell.md): 
    - OK : Given the new file `shell_test.md`  
-   - OK : When I run `./bbt --shell=zsh -c shell_test.md`  
+   - OK : When I run `./bbt --shell=pwsh -c shell_test.md`  
    - OK : Then I get no error  
    - OK : And the output contains `## Summary : **Success**, 1 scenarios OK`  
-   - [X] scenario   [the zsh shell is set on the command line (Unix_Only) (needs_zsh)](../../../cli_features/A310_Run_Shell.md) pass  
-
-   ### Scenario: [the fish shell is set on the command line (Unix_Only) (needs_fish)](../../../cli_features/A310_Run_Shell.md): 
-   - OK : Given the new file `shell_test.md`  
-   - OK : When I run `./bbt --shell=fish -c shell_test.md`  
-   - OK : Then I get no error  
-   - OK : And the output contains `## Summary : **Success**, 1 scenarios OK`  
-   - [X] scenario   [the fish shell is set on the command line (Unix_Only) (needs_fish)](../../../cli_features/A310_Run_Shell.md) pass  
+   - [X] scenario   [the pwsh shell is set on the command line (needs_pwsh)](../../../cli_features/A310_Run_Shell.md) pass  
 
 
 # Document: [A320_Backend_Selection.md](../../../cli_features/A320_Backend_Selection.md)  
@@ -2998,12 +2991,12 @@
    - [X] scenario   [tables and diagrams with Gherkin-like content](../../../cli_features/C140_Special_Markdown_Constructs.md) pass  
 
 
-## Summary : **Success**, 298 scenarios OK
+## Summary : **Success**, 297 scenarios OK
 
 | Status     | Count |
 |------------|-------|
 | Failed     | 0     |
-| Successful | 298   |
+| Successful | 297   |
 | Empty      | 0     |
-| Not Run    | 5     |
+| Not Run    | 6     |
 
