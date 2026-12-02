@@ -87,6 +87,12 @@ package BBT.Backends.Gtk4 is
       return Boolean;
    --  The named container widget holds no child
 
+   overriding function Widget_Value_Is_Empty
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named field holds no text: the widget's own AT-SPI Text
+   --  interface (the field family of the is empty semantics, G080)
+
    overriding function Widget_Item_Count
      (The_Backend : Gtk4_Backend; Role : String; Name : String)
       return Natural;

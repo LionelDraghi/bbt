@@ -1,0 +1,127 @@
+/*
+ bbt, the black box tester (https://github.com/LionelDraghi/bbt)
+ SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
+ SPDX-FileCopyrightText: 2026, Lionel Draghi
+
+ The stylesheet of the web implementation of the Editor witness app,
+ following the spec's Layout chapter: three horizontal bands, the
+ dialogs above the window. Nothing here is asserted by a scenario,
+ and nothing here may be used to recognize a widget: the styling is
+ guidance, the markup's roles and accessible names are the interface.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* the menu bar: the first band, the three menus side by side */
+
+.menubar {
+  display: flex;
+  flex-direction: row;
+  background: #f0f0f0;
+  border-bottom: 1px solid #c0c0c0;
+}
+
+.menu {
+  position: relative;
+  padding: 4px 12px;
+}
+
+.menu-title {
+  pointer-events: none;
+}
+
+.menuitem {
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+
+/* the open menu's items drop below their menu, above the text field */
+
+.menu:not(:empty)::after {
+  content: none;
+}
+
+.menuitem {
+  display: none;
+}
+
+.menu > .menuitem {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 140px;
+  background: #ffffff;
+  border: 1px solid #c0c0c0;
+  z-index: 10;
+}
+
+/* the document: the second band, filling what is left */
+
+.text {
+  flex: 1;
+  resize: none;
+  border: none;
+  padding: 8px;
+  font-family: monospace;
+  font-size: 14px;
+  outline: none;
+}
+
+/* the status bar: the last band */
+
+.status {
+  background: #f0f0f0;
+  border-top: 1px solid #c0c0c0;
+  padding: 4px 8px;
+}
+
+/* the dialogs: above the window, holding their field and buttons */
+
+.dialog {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 20;
+}
+
+.dialog-box {
+  margin-top: 80px;
+  background: #ffffff;
+  border: 1px solid #808080;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 260px;
+}
+
+.dialog-field {
+  padding: 4px;
+  font-family: monospace;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

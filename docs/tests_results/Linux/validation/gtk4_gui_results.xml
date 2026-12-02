@@ -1,32 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="gtk4_gui_results" tests="15" failures="4" errors="0" skipped="0" time="335.942392000">
-  <testsuite name="../ToDoMVC.md" tests="15" failures="4" errors="0" skipped="0" time="335.942392000">
-    <testcase name="the creation line is ready for a new task" classname="../ToDoMVC.md" time="96.314560000">
-      <failure message="Test failed">
-        Failed steps:  16      </failure>
-    </testcase>
-    <testcase name="the user adds a task" classname="../ToDoMVC.md" time="72.155935000">
-      <failure message="Test failed">
-        Failed steps:  12      </failure>
-    </testcase>
-    <testcase name="the user adds several tasks, and validating the field creates one" classname="../ToDoMVC.md" time="72.147016000">
-      <failure message="Test failed">
-        Failed steps:  12      </failure>
-    </testcase>
-    <testcase name="a duplicate title is refused" classname="../ToDoMVC.md" time="36.070453000">
-      <failure message="Test failed">
-        Failed steps:  8      </failure>
-    </testcase>
-    <testcase name="a completed todo moves to the Done list" classname="../ToDoMVC.md" time="2.528786000"/>
-    <testcase name="completing several tasks" classname="../ToDoMVC.md" time="1.828117000"/>
-    <testcase name="forget deletes the done todos for good" classname="../ToDoMVC.md" time="1.131343000"/>
-    <testcase name="a purged todo never comes back" classname="../ToDoMVC.md" time="12.690193000"/>
-    <testcase name="the edition actions wait for a selection" classname="../ToDoMVC.md" time="0.231519000"/>
-    <testcase name="the user edits the second item, and that one is edited" classname="../ToDoMVC.md" time="12.860164000"/>
-    <testcase name="delete removes the selected todo and selects the next one" classname="../ToDoMVC.md" time="13.440042000"/>
-    <testcase name="deleting the last of the list clears the selection" classname="../ToDoMVC.md" time="0.472891000"/>
-    <testcase name="the done zone follows the show control" classname="../ToDoMVC.md" time="12.619507000"/>
-    <testcase name="unchecking show clears a selection held by the done zone" classname="../ToDoMVC.md" time="0.108730000"/>
-    <testcase name="the todos and the show state survive a restart" classname="../ToDoMVC.md" time="1.339808000"/>
+<testsuites name="gtk4_gui_results" tests="15" failures="0" errors="0" skipped="0" time="64.144568000">
+  <testsuite name="../ToDoMVC.md" tests="15" failures="0" errors="0" skipped="0" time="64.144568000">
+    <testcase name="the creation line is ready for a new task" classname="../ToDoMVC.md" time="4.119836000"/>
+    <testcase name="the user adds a task" classname="../ToDoMVC.md" time="0.462958000"/>
+    <testcase name="the user adds several tasks, and validating the field creates one" classname="../ToDoMVC.md" time="1.081211000"/>
+    <testcase name="a duplicate title is refused" classname="../ToDoMVC.md" time="0.705295000"/>
+    <testcase name="a completed todo moves to the Done list" classname="../ToDoMVC.md" time="0.928127000"/>
+    <testcase name="completing several tasks" classname="../ToDoMVC.md" time="1.801043000"/>
+    <testcase name="forget deletes the done todos for good" classname="../ToDoMVC.md" time="1.121350000"/>
+    <testcase name="a purged todo never comes back" classname="../ToDoMVC.md" time="12.729412000"/>
+    <testcase name="the edition actions wait for a selection" classname="../ToDoMVC.md" time="0.230683000"/>
+    <testcase name="the user edits the second item, and that one is edited" classname="../ToDoMVC.md" time="12.920676000"/>
+    <testcase name="delete removes the selected todo and selects the next one" classname="../ToDoMVC.md" time="13.439882000"/>
+    <testcase name="deleting the last of the list clears the selection" classname="../ToDoMVC.md" time="0.471008000"/>
+    <testcase name="the done zone follows the show control" classname="../ToDoMVC.md" time="12.701412000"/>
+    <testcase name="unchecking show clears a selection held by the done zone" classname="../ToDoMVC.md" time="0.097364000"/>
+    <testcase name="the todos and the show state survive a restart" classname="../ToDoMVC.md" time="1.330654000"/>
   </testsuite>
 </testsuites>

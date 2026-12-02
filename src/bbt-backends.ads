@@ -100,7 +100,16 @@ package BBT.Backends is
      (The_Backend : Backend; Role : String; Name : String)
       return Boolean
      is abstract;
-   --  The named container widget holds no child
+   --  The named container widget holds no item (the item family of
+   --  the is empty semantics, G080)
+
+   function Widget_Value_Is_Empty
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+     is abstract;
+   --  The named field widget holds no text: the value's emptiness,
+   --  not the structure's (the field family of the is empty
+   --  semantics, G080)
 
    function Widget_Contains_Widget
      (The_Backend : Backend;
@@ -238,7 +247,12 @@ package BBT.Backends is
    --  Dispatches to Selected.Widget_Contains, False without backend
 
    function Widget_Is_Empty (Role : String; Name : String) return Boolean;
-   --  Dispatches to Selected.Widget_Is_Empty, False without backend
+   --  The is empty semantics, per role family (G080's decided one):
+   --  no text for the field family, dispatched to
+   --  Selected.Widget_Value_Is_Empty; no item for the list family,
+   --  dispatched to Selected.Widget_Is_Empty; a (qualifier, role)
+   --  pair that means nothing raises No_Backend_Available instead of
+   --  answering. False without backend
 
    function Widget_Contains_Widget
      (Role, Name, Inner_Role, Inner_Name : String) return Boolean;
