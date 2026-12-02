@@ -5,8 +5,8 @@ Milestone: 2 — wider ARIA vocabulary
 Status: absorbed — the vocabulary is in
 [gui_features.md](../gui_features.md#g085--slider-value-setting), the
 gtk4 backend implements the AT-SPI `Value` set and read, and the
-witness story is
-[volume_slider.md](../Apps/Mixer/docs/features/volume_slider.md).
+witness story is the [Features](../Apps/Mixer/Mixer.md#features)
+chapter of the behavior spec.
 
 ## Need
 

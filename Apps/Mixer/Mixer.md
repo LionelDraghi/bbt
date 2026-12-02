@@ -35,6 +35,11 @@ never on positions or pixels. Each implementation must expose:
 | Confirmation | dialog | `Confirm`, with `OK` and `Cancel` buttons |
 | Status line | status | the announced text (see below) |
 
+A control is addressed by its role and accessible name; when two
+regions carry the same name, the step adds the scope clause `in the
+`Bass` region` — `the `Volume` slider in the `Treble` region contains
+`8`` — so that no scenario depends on tree order.
+
 A slider carries no text of its own: it is named by the label that
 precedes it in tree order, which is also the convention the adi2
 bridge imposes. The level is exposed twice, as a slider and as a
@@ -49,7 +54,7 @@ The layout is the same in every implementation:
 1. the **channel row**, at the top of the window, holds the two regions
    side by side — `Bass` on the left, `Treble` on the right — each with
    its `Volume` slider, its `Level` spinbutton and its `Mute` toggle,
-   in that order;
+   in that order; the sliders are vertical, as a mixing table's are;
 2. under it, the **preset list**: a choice list named `Presets`, whose
    options `Flat`, `Vocal` and `Loud` set both channels at once;
 3. then the **solo group**: one exclusive choice over `Bass`, `Treble`
@@ -116,11 +121,13 @@ dialog and changes nothing.
 ### Level
 
 Each channel carries a level from 0 to 10, set by its slider or typed
-in its spinbutton; the two projections show the same model value. A
-level typed out of range is refused before any confirmation opens: the
-field takes the `invalid` state, the status line says `Level out of
-range`, and the focus stays on the refused field. An arrow key on the
-focused slider moves the level by one step.
+in its spinbutton; the two projections show the same model value. The
+slider's graduations mark the scale from 0 to 10, and its current
+value shows beside the control, so the level needs no label of its
+own. A level typed out of range is refused before any confirmation
+opens: the field takes the `invalid` state, the status line says
+`Level out of range`, and the focus stays on the refused field. An
+arrow key on the focused slider moves the level by one step.
 
 ### Presets
 
@@ -152,4 +159,120 @@ channel (absent when unmuted), and `S <option>` for the solo option
 (`none` for the released state). It is written when the confirmation
 is accepted, never on exit: an unconfirmed change is lost, and a
 restart shows the last accepted model.
+
+## Features
+
+Each feature below is a story of its own: its scenarios chain on the
+same instance, and a story that ends the application closes its window
+explicitly (G095). The steps are normative; the prose above says why
+they are what they are.
+
+### Feature: Applying the levels
+
+#### Scenario: the mixer starts with its controls
+
+The first scenario states the composition the designer drew: the
+window holds the two channels, each one a named region with its valued
+controls, then the preset choice and the `Apply` control. Both channels
+carry the same names, so a lookup resolves the first one in tree order —
+the `Bass` channel — unless the step says which region it means: the
+scope clause `in the `Bass` region` restricts the lookup to that
+region's subtree, which is what makes one channel's level readable and
+settable on its own.
+
+- Given there is no file `mixer.state`
+
+- When I run `./mixer`
+
+- Then a window appears
+- And there is a region named `Bass` [G015]
+- And there is a region named `Treble` [G015]
+- And the `Bass` region contains the `Volume` slider [G015]
+- And the `Bass` region contains the `Level` spinbutton [G015]
+- And the `Treble` region contains the `Volume` slider [G015]
+- And the `Treble` region contains the `Level` spinbutton [G015]
+- And there is a listbox named `Presets` [G015]
+- And the `Flat` option is selected [G045]
+- And the `Volume` slider in the `Bass` region contains `5` [G080]
+- And the `Volume` slider in the `Treble` region contains `5`
+- And the `Level` spinbutton in the `Bass` region contains `5` [G080]
+- And the `Level` spinbutton in the `Treble` region contains `5`
+- And there is a button named `Apply` [G015]
+
+#### Scenario: applying asks for a confirmation
+
+The application launched by the previous scenario is still running:
+the scenarios of a story chain on the same instance (G095).
+
+- When I press the `Apply` button [G020]
+
+- Then there is a dialog named `Confirm` [G015]
+
+The dialog carries the decision: the story does not accept it, it
+cancels, so that the model stays as it was and the application goes
+back to its single window.
+
+- When I press the `Cancel` button [G020]
+
+- Then there is no more a dialog named `Confirm` [G015]
+
+What the scenario states is the dismissal, not the window behind it:
+the dialog is gone, which is the user-visible effect of `Cancel`, and
+the negated lookup is the step for it.
+
+The story is done with the application: its window is closed
+explicitly (G095).
+
+#### Scenario: Preset levels
+
+Choosing a preset is a whole-panel change: one option sets both
+channels at once, and both projections of a level follow, since the
+slider and the spinbutton read the same model value. `Loud` puts both
+channels at the top, `Vocal` favors the treble one — which is what a
+preset is for, and the reason the choice list is the app's own control
+rather than a saved file.
+
+- When I select the `Loud` option [G020]
+
+- Then the `Volume` slider contains `10` [G080]
+- And the `Level` spinbutton contains `10` [G080]
+- And the `Loud` option is selected [G045]
+- And the `Flat` option is not selected [G045]
+- And the `Vocal` option is not selected [G045]
+
+`Vocal` is the preset the two channels no longer share a level in, so
+each channel is read in its own region: `Bass` at 3, `Treble` at 8 —
+the pair the preset exists for.
+
+- When I select the `Vocal` option [G020]
+
+- Then the `Volume` slider in the `Bass` region contains `3` [G080]
+- And the `Volume` slider in the `Treble` region contains `8` [G080]
+- And the `Level` spinbutton in the `Bass` region contains `3` [G080]
+- And the `Level` spinbutton in the `Treble` region contains `8` [G080]
+- And the `Vocal` option is selected [G045]
+- And the `Loud` option is not selected [G045]
+- And the `Flat` option is not selected [G045]
+
+#### Scenario: setting one volume with the slider
+
+The set targets one channel: the `Bass` level goes to 7 and the
+`Treble` one, which `Vocal` left at 8, does not move — the two
+channels are independent, and the scope clause is what states it.
+
+- When I set the `Volume` slider in the `Bass` region to `7` [G085]
+
+- Then the `Level` spinbutton in the `Bass` region contains `7`
+- And the `Volume` slider in the `Treble` region still contains `8`
+
+#### Scenario: the level updates with the spinbutton
+
+- When I increment the `Level` spinbutton in the `Bass` region [G090]
+
+- Then the `Volume` slider in the `Bass` region contains `8`
+
+- When I decrement the `Level` spinbutton in the `Bass` region [G090]
+
+- Then the `Volume` slider in the `Bass` region contains `7`
+
 

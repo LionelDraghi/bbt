@@ -1,0 +1,203 @@
+/*
+ bbt, the black box tester (https://github.com/LionelDraghi/bbt)
+ SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
+ SPDX-FileCopyrightText: 2026 Lionel Draghi
+
+ Styling of the web implementation of the Mixer witness app. Per the
+ spec (Apps/Mixer/Mixer.md), the colors, the borders and the layout
+ are visual only: a scenario never relies on them, and the widget
+ naming contract (role + accessible name) is the interface.
+*/
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  color: #21252b;
+  background: #fafafa;
+}
+
+/* The window itself: the boot page's single root, filled by the
+   application's rendering (cf. html/boot.html). */
+#app {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The [hidden] rule: the zones below set their own display, which
+   would otherwise win over the user agent's [hidden] default. */
+[hidden] {
+  display: none !important;
+}
+
+/* The window: three horizontal bands — the channel row, the body, the
+   status bar. The body takes the height the other two leave, so the
+   status bar stays the last row of the window whatever the level.
+
+   Its width is the one its content asks for — two channel regions and
+   their controls — not the window's: a browser window is as wide as
+   the user makes it, and a mixing table stretched across a 2000 px one
+   is neither readable nor its sliders usable. A wider window centres
+   the page and keeps that width, the desktop witnesses opening at
+   theirs (cf. ../../gtk4/src/mixer.adb, ../../adi2/src/mixer.adb). */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+/* The channel row: the two channels side by side, each with its
+   region box */
+.channels {
+  display: flex;
+  gap: 1rem;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* One channel region: the frame the spec draws, with the channel's
+   own name as its title */
+.region {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  background: #eef0f3;
+  min-width: 0;
+}
+
+.region-name {
+  font-weight: 600;
+  color: #195ac8;
+}
+
+/* One control of a region: the label that names it, the control
+   itself, and — for the level — the value readout beside it */
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field-name {
+  color: #495057;
+  min-width: 3.5rem;
+}
+
+/* The valued widgets: the slider is the pointer projection, vertical,
+   as a mixing table's is; the spinbutton the typed and stepped one.
+   The level value shows beside the control (G085), so the level needs
+   no label of its own. */
+.channel-value {
+  font-variant-numeric: tabular-nums;
+  color: #6c757d;
+}
+
+input[type="range"].vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 1.5rem;
+  height: 10rem;
+}
+
+input[type="number"] {
+  width: 4.5rem;
+}
+
+/* The preset list and the solo group: the choice lists under the
+   channel row, their options laid out in a row, the selected and the
+   checked one told apart by their mark only — no scenario reads a
+   pixel */
+.presets,
+.solo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.option {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.option[aria-selected="true"] {
+  border-color: #195ac8;
+  background: #e7effc;
+}
+
+.option[role="option"]:focus-visible {
+  outline: 2px solid #195ac8;
+}
+
+/* The controls row and the status line: the same bands as the spec's
+   layout, applied last */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.status {
+  flex: 0 0 auto;
+  padding: 0.375rem 0.5rem;
+  background: #e4e7eb;
+  border: 1px solid #b0b7bf;
+  border-radius: 4px;
+  color: #21252b;
+  min-height: 1.25rem;
+}
+
+/* The Confirm dialog: not part of the window — it opens above it when
+   Apply is pressed, holding its OK and Cancel buttons */
+.dialog {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 35%);
+}
+
+.dialog-box {
+  background: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 18rem;
+}
+
+.dialog-text {
+  font-weight: 600;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}

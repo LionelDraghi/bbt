@@ -5,10 +5,10 @@ witness application that G085 and G090 declare as their precondition
 Milestone: 2 — wider ARIA vocabulary (Web)
 Status: increments 1 and 2 are absorbed — G085 is in
 [gui_features.md](../gui_features.md), the gtk4 witness exposes the
-`Volume` slider, its story is
-[volume_slider.md](../Apps/Mixer/docs/features/volume_slider.md);
-the spinbutton, the mute toggle, the solo group and the status line
-wait for their proposals (G090, G040), and the web and adi2
+`Volume` slider, its story is the
+[Features](../Apps/Mixer/Mixer.md#features) chapter of the behavior
+spec; the spinbutton, the mute toggle, the solo group and the status
+line wait for their proposals (G090, G040), and the web and adi2
 projections for the adi2 bridge decision
 
 ## Need
@@ -33,9 +33,8 @@ capability-matrix column.
 ToDoMVC pattern:
 
 - `Apps/Mixer/Mixer.md`: the behaviour specification, with the widget
-  naming contract below and the requirements in prose;
-- `Apps/Mixer/docs/features/`: the shared witness stories, executable
-  bbt scenarios, linked from each implementation's `scenarios/`;
+  naming contract below, the requirements in prose and the executable
+  scenarios in its Features chapter;
 - `Apps/Mixer/gtk4/`, `Apps/Mixer/web/`, `Apps/Mixer/adi2/`: one
   implementation per backend, each building a `mixer` binary, each
   satisfying the same specification.
@@ -102,9 +101,10 @@ convention the adi2 bridge imposes
 ## Executable scenarios
 
 The stories whose capability is absorbed today, so that the
-application is testable from its first increment. They live in
-`Apps/Mixer/docs/features/` once the app exists; this block is their
-candidate text, and `bbt explain` reads every step of it.
+application is testable from its first increment. They live in the
+[Features](../Apps/Mixer/Mixer.md#features) chapter of the behavior
+spec (`Apps/Mixer/Mixer.md`); this block is their original candidate
+text, and `bbt explain` reads every step of it.
 
 ```bbt
 ### Scenario: the mixer starts with its controls
@@ -137,9 +137,10 @@ exactly one open proposal:
 | the arrows change the level, Tab enters the solo group | G060 (keyboard) |
 
 Written: the story of the `Volume` slider moved out of this table —
-the [volume_slider.md](../Apps/Mixer/docs/features/volume_slider.md)
-of the witness, its capability absorbed (G085, cf.
-[gui_features.md](../gui_features.md#g085--slider-value-setting)).
+its capability absorbed in
+[gui_features.md](../gui_features.md#g085--slider-value-setting), the
+steps of the [Features](../Apps/Mixer/Mixer.md#features) chapter of
+the behavior spec.
 
 ## Scope
 

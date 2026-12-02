@@ -1,0 +1,67 @@
+# bbt, the black box tester (https://github.com/LionelDraghi/bbt)
+# SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
+# SPDX-FileCopyrightText: 2026 Lionel Draghi
+#
+# Local Makefile for the Mixer web witness app.
+# `make help` lists the targets.
+
+APP := mixer
+
+# The port the app serves on by default (gnoga's --gnoga-port=<n>
+# overrides it).
+PORT := 8080
+
+# The backend under test, and where its runs are recorded.
+BACKEND := webapp
+PROFILE ?= validation
+PLATFORM := $(shell uname -s)
+ifeq ($(OS), Windows_NT)
+	PLATFORM := Windows
+endif
+RESULTS_DIR ?= ../../../docs/tests_results/$(PLATFORM)/$(PROFILE)
+REPORT := $(APP)_$(BACKEND)_gui_results
+
+# The suite is the specification itself: its Features chapter holds the
+# scenarios, one bbt document for the three backends.
+SPEC := ../Mixer.md
+
+# Optional GUI=1 variable: run the scenarios under the interactive bbt
+# --gui debugger window. A debug session is not a check: it writes no
+# test report.
+
+.PHONY: all help build run check clean
+
+all: build
+
+help:
+	@echo "Targets:"
+	@echo "  all   - build the app (default target)"
+	@echo "  build - build ./$(APP) with Alire"
+	@echo "  run   - build then serve the app on http://127.0.0.1:$(PORT)"
+	@echo "  check - run the specification scenarios ($(SPEC)) with"
+	@echo "          --backend=$(BACKEND), and record the run in"
+	@echo "          $(RESULTS_DIR)/$(REPORT).*"
+	@echo "          add GUI=1 to run under the interactive bbt --gui"
+	@echo "          debugger window"
+	@echo "  clean - remove everything that can be rebuilt, and run residues"
+
+build:
+	alr build
+
+run: build
+	./$(APP)
+
+check:
+	@if [ ! -x ./$(APP) ]; then \
+	   echo "No $(APP) binary: run 'make build' first."; \
+	   exit 1; \
+	fi
+	@mkdir -p $(RESULTS_DIR)
+	bbt --yes $(BBT_OPTIONS) $(if $(GUI),--gui,) --backend=$(BACKEND) \
+	  $(if $(GUI),,--junit $(RESULTS_DIR)/$(REPORT).xml) \
+	  $(if $(GUI),,--index $(RESULTS_DIR)/$(REPORT).md) \
+	  $(SPEC)
+
+clean:
+	alr clean
+	rm -f $(APP).state

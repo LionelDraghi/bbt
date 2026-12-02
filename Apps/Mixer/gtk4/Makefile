@@ -31,20 +31,14 @@ REPORT := $(APP)_$(BACKEND)_gui_results
 GTKADA_COMMIT := $(shell sed -n 's/.*commit = "\([0-9a-f]*\)".*/\1/p' alire.toml | cut -c1-8)
 GTKADA_PIN := alire/cache/pins/gtkada4_$(GTKADA_COMMIT)
 
-# Optional STORY variable: when set, restrict the check to the given
-# story files (relative to ./scenarios), e.g.
-#   make check STORY=apply_and_confirm.md
+# The suite is the specification itself: its Features chapter holds the
+# scenarios, one bbt document for the three backends.
+SPEC := ../Mixer.md
+
 # Optional GUI=1 variable: run the scenarios under the interactive bbt
 # --gui debugger window (the working combination with the backend
 # selection is --gui --backend=gtk4, cf. src/bbt-driver.adb). A debug
 # session is not a check: it writes no test report.
-ifeq ($(OS), Windows_NT)
-	# ./scenarios holds plain files carrying the link target on Windows
-	# (a symlink needs a privilege): run the stories where they live
-	SCENARIOS := $(if $(STORY),$(addprefix ../docs/features/,$(STORY)),../docs/features)
-else
-	SCENARIOS := $(if $(STORY),$(addprefix ./scenarios/,$(STORY)),./scenarios)
-endif
 
 .PHONY: all help build pin check clean
 
@@ -56,10 +50,9 @@ help:
 	@echo "  build - build ./$(APP) with Alire"
 	@echo "  pin   - build the GtkAda pin library, then ./$(APP) (first"
 	@echo "          build of a fresh clone, cf. README)"
-	@echo "  check - run the shared GUI scenarios (Apps/Mixer/docs,"
-	@echo "          /scenarios, linked in ./scenarios) with --backend=$(BACKEND)"
-	@echo "          and record the run in $(RESULTS_DIR)/$(REPORT).*"
-	@echo "          restrict to some stories with STORY=<files>"
+	@echo "  check - run the behavior spec's scenarios (Apps/Mixer/Mixer.md)"
+	@echo "          with --backend=$(BACKEND) and record the run in"
+	@echo "          $(RESULTS_DIR)/$(REPORT).*"
 	@echo "          add GUI=1 to run under the interactive bbt --gui"
 	@echo "          debugger window"
 	@echo "  clean - remove everything that can be rebuilt, and run residues"
@@ -89,7 +82,7 @@ check:
 	bbt --yes $(BBT_OPTIONS) $(if $(GUI),--gui,) --backend=$(BACKEND) \
 	  $(if $(GUI),,--junit $(RESULTS_DIR)/$(REPORT).xml) \
 	  $(if $(GUI),,--index $(RESULTS_DIR)/$(REPORT).md) \
-	  $(SCENARIOS)
+	  $(SPEC)
 
 clean:
 	alr clean
