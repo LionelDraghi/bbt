@@ -56,11 +56,26 @@ package body BBT.Model.Steps is
       Output.New_Line;
       Output.Put ("   GUI_Widget_State = " & S.GUI_Widget_State'Image);
       Output.New_Line;
+      Output.Put ("   GUI_Scope_Role   = " & S.GUI_Scope_Role'Image);
+      Output.New_Line;
+      Output.Put ("   GUI_Scope_Name   = " & S.GUI_Scope_Name'Image);
+      Output.New_Line;
+      Output.Put ("   GUI_Contains_Role = " & S.GUI_Contains_Role'Image);
+      Output.New_Line;
+      Output.Put ("   GUI_Contains_Name = " & S.GUI_Contains_Name'Image);
+      Output.New_Line;
       Output.Put ("   GUI_Entry_Text   = " & S.GUI_Entry_Text'Image);
       Output.New_Line;
    end Put_Image;
 
    -- --------------------------------------------------------------------------
+   function Scope_Suffix (S : Step_Data) return String is
+      --  The scope clause of a widget step, as the scenario states it:
+      --  "in the `Treble` region". Empty when the step is unscoped.
+     (if S.GUI_Scope_Name = Null_Unbounded_String then ""
+      else " in the " & (+S.GUI_Scope_Role) & " "
+           & Wrap_In_Backticks (+S.GUI_Scope_Name));
+
    function Explain (Step : Step_Type) return String is
       Prefix_Start : constant String := Line (Step.Location)
         & (if Step.Filtered then " [filtered] " else "") & ": - ";
@@ -325,8 +340,12 @@ package body BBT.Model.Steps is
            & " the text " & Wrap_In_Backticks (+Step.Data.GUI_Access_Name);
 
       when GUI_Widget_Exists =>
-         return Prefix & "that there is a " & (+Step.Data.GUI_Role)
-           & " named " & Wrap_In_Backticks (+Step.Data.GUI_Access_Name);
+         return Prefix
+           & (if Step.Data.Negated
+              then "that there is no " & (+Step.Data.GUI_Role)
+              else "that there is a " & (+Step.Data.GUI_Role))
+           & " named " & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
+           & Scope_Suffix (Step.Data);
 
       when GUI_Widget_State =>
          return Prefix & "that the " & (+Step.Data.GUI_Role) & " "
@@ -336,27 +355,43 @@ package body BBT.Model.Steps is
               when GUI_Enabled  => "enabled",
               when GUI_Selected => "selected",
               when GUI_Checked  => "checked",
-              when others       => "disabled");
+              when others       => "disabled")
+           & Scope_Suffix (Step.Data);
 
       when GUI_Type_Into =>
          return Prefix_Start & "Type "
            & Wrap_In_Backticks (+Step.Data.GUI_Entry_Text) & " into the "
            & (+Step.Data.GUI_Role) & " "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
-           & " (set the field value, without validating it)";
+           & " (set the field value, without validating it)"
+           & Scope_Suffix (Step.Data);
 
       when GUI_Enter_Into =>
          return Prefix_Start & "Enter "
            & Wrap_In_Backticks (+Step.Data.GUI_Entry_Text) & " into the "
            & (+Step.Data.GUI_Role) & " "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
-           & " (set the field value, then validate it)";
+           & " (set the field value, then validate it)"
+           & Scope_Suffix (Step.Data);
 
       when GUI_Set_Value =>
          return Prefix_Start & "Set "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name) & " to "
            & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text)
-           & " (the semantic value set of G085, not an injected drag)";
+           & " (the semantic value set of G085, not an injected drag)"
+           & Scope_Suffix (Step.Data);
+
+      when GUI_Increment_Widget =>
+         return Prefix_Start & "Increment the "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
+           & " spinbutton (one step of its own arithmetic, G090)"
+           & Scope_Suffix (Step.Data);
+
+      when GUI_Decrement_Widget =>
+         return Prefix_Start & "Decrement the "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
+           & " spinbutton (one step backward, G090)"
+           & Scope_Suffix (Step.Data);
 
       when GUI_Close_Window =>
          return Prefix_Start & "Close "
@@ -371,20 +406,32 @@ package body BBT.Model.Steps is
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
            & (if Step.Data.Negated
               then """ is not pressed"""
-              else " is pressed");
+              else " is pressed")
+           & Scope_Suffix (Step.Data);
 
       when GUI_Widget_Contains =>
          return Prefix & "that the " & (+Step.Data.GUI_Role) & " "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name) & " "
            & (if Step.Data.Negated then "does not contain " else "contains ")
-           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text);
+           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text)
+           & Scope_Suffix (Step.Data);
 
       when GUI_Widget_Empty =>
          return Prefix & "that the " & (+Step.Data.GUI_Role) & " "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
            & (if Step.Data.Negated
               then " is not empty"
-              else " is empty");
+              else " is empty")
+           & Scope_Suffix (Step.Data);
+
+      when GUI_Widget_Contains_Widget =>
+         return Prefix & "that the " & (+Step.Data.GUI_Contains_Role)
+           & " " & Wrap_In_Backticks (+Step.Data.GUI_Contains_Name) & " "
+           & (if Step.Data.Negated
+              then "does not hold the "
+              else "holds the ")
+           & (+Step.Data.GUI_Role) & " "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name);
 
       when GUI_Widget_Item_Count =>
          return Prefix & "that the " & (+Step.Data.GUI_Role) & " "
@@ -392,7 +439,8 @@ package body BBT.Model.Steps is
            & (if Step.Data.Negated
               then " has not "
               else " has ")
-           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text) & " items";
+           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text) & " items"
+           & Scope_Suffix (Step.Data);
 
       end case;
 

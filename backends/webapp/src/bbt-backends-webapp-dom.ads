@@ -20,6 +20,15 @@
 
 package BBT.Backends.Webapp.Dom is
 
+   procedure Set_Scope (Role : String; Name : String);
+   --  Restricts the lookups to the subtree of the named container (the
+   --  `in the ``Treble`` region` clause of a widget step): the
+   --  container is resolved first, and a lookup that cannot find it
+   --  finds nothing — a scoped step never falls back to the page
+
+   procedure Clear_Scope;
+   --  Back to the whole page
+
    function Exists_Script (Role : String; Name : String) return String;
    --  A shown element of that role and accessible name is in the page
 
@@ -45,6 +54,16 @@ package BBT.Backends.Webapp.Dom is
    --  "has n items" checks (G080), where an invisible placeholder does
    --  not count, the way the accessibility tree hides it
 
+   function Contains_Widget_Script
+     (Role       : String;
+      Name       : String;
+      Inner_Role : String;
+      Inner_Name : String)
+      return String;
+   --  The named container element holds, in its subtree, a shown
+   --  element of the inner role and accessible name: the composition
+   --  step's region-scoped lookup
+
    function Value_Script (Role : String; Name : String) return String;
    --  The current value of the named field, "" when it is absent: the
    --  value a commit is about to read
@@ -53,6 +72,13 @@ package BBT.Backends.Webapp.Dom is
      (Role : String; Name : String; Value : String) return String;
    --  The semantic value set of a text field (G035, its "type" step):
    --  the value, an input event, and no validation
+
+   function Step_Script
+     (Role : String; Name : String; Up : Boolean) return String;
+   --  The G090 semantic stepping on the web: the widget's own
+   --  arithmetic (its stepUp/stepDown, or the aria-valuenow move of
+   --  an element that carries one and no step method), with the input
+   --  event a real move raises
 
    function Window_Text_Script return String;
    --  The rendered text of the page: the window content checks (G010)

@@ -82,6 +82,17 @@ Need: the first widget lookup — find a control by role and
 accessible name, and assert its enabled state.
 
 - `there is a button named <name>`;
+- `the <name> region contains the <name> <role>` / `does not
+  contain the <name> <role>`: the container-scoped lookup — the
+  contained widget is searched in the named container's subtree only,
+  which is what lets two regions carry controls with the same
+  accessible names, the two channels of a mixing table above all;
+- the same scoping as a *clause* on any widget step: `the <name>
+  <role> in the <name> region contains <value>`, `I set the <name>
+  <role> in the <name> region to <value>`, `I press the <name> <role>
+  in the <name> region` — the lookup of the step is restricted to that
+  container's subtree, and a container that cannot be found matches
+  nothing (a scoped step never falls back to the whole application);
 - `the <name> <role> is enabled` / `is disabled`;
 - `the <name> <role> is selected` / `is not selected`: the selected
   state, the same step form as the enabled state, the state word
@@ -111,12 +122,36 @@ toplevel of the same process, which a confirmation opens — is found
 like any other, which is what makes a dialog's own controls
 addressable (cf. G025 and the Mixer witness).
 
+The container is a `region`: the named section a designer groups
+controls in, grounded on
+[ARIA region](https://www.w3.org/TR/wai-aria-1.2/#region) — a landmark
+with an accessible name. The backends answer it with what their
+toolkit has: the webapp reads the `role="region"` attribute the witness
+writes; GTK 4 has no such widget, a plain box being a nameless panel,
+so the witness wraps each channel in a `GtkFrame` (its accessible role
+is GROUP, which AT-SPI exposes as a `grouping`, named by the frame's
+accessible name); adi2 has no section widget either, its boxes being
+containers whose label the bridge reports as the node's text. The
+region is also the first place where a lookup needs a scope: every
+other form resolves against the whole application, this one against a
+subtree. The containment form states the structure ("the region holds
+such a control"); the clause states which of the same-named controls a
+step means ("the level of *that* channel"), which is what a value step
+needs — without it, two regions carrying `Volume` leave the second one
+unreachable.
+
 Verified by:
 [adding a task](../Apps/ToDoMVC/ToDoMVC.md#feature-adding-a-task),
 [completing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-completing-a-task),
 [editing a task](../Apps/ToDoMVC/ToDoMVC.md#feature-editing-a-task),
-the dialog controls of
-[apply_and_confirm.md](../Apps/Mixer/docs/features/apply_and_confirm.md),
+the channel regions of the
+[applying the levels](../Apps/Mixer/Mixer.md#feature-applying-the-levels)
+feature of the [Mixer](../Apps/Mixer/Mixer.md) witness — both channels
+holding a `Volume` slider and a `Level` spinbutton, so the container is
+what tells them apart —
+and the dialog controls of the
+[applying the levels](../Apps/Mixer/Mixer.md#feature-applying-the-levels)
+feature of the [Mixer](../Apps/Mixer/Mixer.md) witness,
 and the selected item of the filter choice list in
 [showing the done list](../Apps/ToDoMVC/ToDoMVC.md#feature-showing-the-done-list).
 Open questions: Q010, Q011, Q012.
@@ -327,8 +362,8 @@ on the focused slider is a user move, the tier the system input
 belongs to (S001) — the backend synthesizes nothing for it.
 
 Verified by: the
-[volume_slider](../Apps/Mixer/docs/features/volume_slider.md) story of
-the [Mixer](../Apps/Mixer/Mixer.md) witness: the set of
+[moving the volume with the slider](../Apps/Mixer/Mixer.md#feature-moving-the-volume-with-the-slider)
+feature of the [Mixer](../Apps/Mixer/Mixer.md) witness: the set of
 `Volume` to `7`, the value-changed reaction of the app (its level
 label refreshed, the model updated), and the read-back
 `the window contains "Bass — level 7"`. The `Bass` channel carries

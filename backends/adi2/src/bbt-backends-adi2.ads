@@ -121,6 +121,26 @@ package BBT.Backends.Adi2 is
       return Natural;
    --  The number of children of the named container widget (G080)
 
+   overriding function Widget_Contains_Widget
+     (The_Backend : Adi2_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean;
+   --  The named container holds the named widget below its path in
+   --  the bridge's flattened tree (the composition step's region-scoped
+   --  lookup)
+
+   overriding procedure Set_Scope
+     (The_Backend : in out Adi2_Backend; Role : String; Name : String);
+   --  Restricts the lookups of the next step to the subtree of the
+   --  named container in the bridge's tree (the `in the ``Treble``
+   --  region` clause)
+
+   overriding procedure Clear_Scope (The_Backend : in out Adi2_Backend);
+   --  Back to the whole tree
+
    overriding procedure Type_Into
      (The_Backend : in out Adi2_Backend;
       Role        : String;
@@ -149,6 +169,18 @@ package BBT.Backends.Adi2 is
    --  widget (slider, spinbutton) carries nothing a scenario could
    --  set (cf. the Mixer witness constraints). Always raises
    --  No_Backend_Available.
+
+   overriding function Increment_Widget
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  Not representable: the bridge serializes no value, so a valued
+   --  widget carries nothing a scenario could step (cf. the Mixer
+   --  witness constraints). Always False.
+
+   overriding function Decrement_Widget
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  Not representable, symmetric. Always False.
 
    overriding function Close_Window
      (The_Backend : Adi2_Backend; Title : String := "")

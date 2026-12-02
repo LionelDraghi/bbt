@@ -92,6 +92,24 @@ package BBT.Backends.Gtk4 is
       return Natural;
    --  The number of children of the named container widget (G080)
 
+   overriding function Widget_Contains_Widget
+     (The_Backend : Gtk4_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean;
+   --  The named container holds the named widget in its AT-SPI
+   --  subtree (the composition step's region-scoped lookup)
+
+   overriding procedure Set_Scope
+     (The_Backend : in out Gtk4_Backend; Role : String; Name : String);
+   --  Restricts the lookups of the next step to the AT-SPI subtree of
+   --  the named container (the `in the ``Treble`` region` clause)
+
+   overriding procedure Clear_Scope (The_Backend : in out Gtk4_Backend);
+   --  Back to the whole application
+
    overriding procedure Type_Into
      (The_Backend : in out Gtk4_Backend;
       Role        : String;
@@ -124,6 +142,20 @@ package BBT.Backends.Gtk4 is
    --  AT-SPI Value interface current value, and raises
    --  No_Backend_Available when the widget is not reachable, carries
    --  no value, or the value is not a number
+
+   overriding function Increment_Widget
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The G090 semantic stepping of the named valued widget: presses
+   --  the increment action the widget (or the box grouping it)
+   --  exposes, never a value set. False when the widget is not
+   --  reachable or exposes no such action.
+
+   overriding function Decrement_Widget
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The symmetric decrement, same feature number (G090), symmetric
+   --  wording.
 
    overriding function Close_Window
      (The_Backend : Gtk4_Backend; Title : String := "")

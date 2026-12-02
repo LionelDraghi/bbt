@@ -32,8 +32,9 @@ package body BBT.Backends.Webapp.Dom is
      & "return (e.textContent||'').replace(/\s+/g,' ').trim();};"
      & "var shown=function(e){"
      & "return !e.hasAttribute('hidden')&&e.getClientRects().length>0;};"
-     & "var find=function(role,name){"
-     & "var all=document.querySelectorAll('*');"
+     & "var find=function(role,name,root){"
+     & "if(root===null){return null;}"
+     & "var all=(root||document).querySelectorAll('*');"
      & "for(var i=0;i<all.length;i++){"
      & "var e=all[i];"
      & "if(shown(e)&&role_of(e)===role&&name_of(e)===name){return e;}}"
@@ -45,8 +46,36 @@ package body BBT.Backends.Webapp.Dom is
    --  visibility test (a hidden or laid-out-away element is not in the
    --  accessibility tree), and the lookup itself.
 
+   Scope_Role : Unbounded_String := Null_Unbounded_String;
+   Scope_Name : Unbounded_String := Null_Unbounded_String;
+   --  The container of the scope clause of the step being run (cf.
+   --  Set_Scope)
+
+   procedure Set_Scope (Role : String; Name : String) is
+   begin
+      Scope_Role := To_Unbounded_String (BBT_Backends.Text.Normalized (Role));
+      Scope_Name := To_Unbounded_String (BBT_Backends.Text.Normalized (Name));
+   end Set_Scope;
+
+   procedure Clear_Scope is
+   begin
+      Scope_Role := Null_Unbounded_String;
+      Scope_Name := Null_Unbounded_String;
+   end Clear_Scope;
+
+   function Js_Literal (Text : String) return String;
+
+   function Scope_Setup return String is
+     (if Scope_Name = Null_Unbounded_String then
+         "var bbt_scope;"
+      else
+         "var bbt_scope=find(" & Js_Literal (To_String (Scope_Role))
+         & "," & Js_Literal (To_String (Scope_Name)) & ",document);");
+   --  Declares bbt_scope before the script body: the container element
+   --  of the step's scope clause, undefined when the step is unscoped
+
    function Script (Code : String) return String is
-     ("return (function(){" & Helper & Code & "})();");
+     ("return (function(){" & Helper & Scope_Setup & Code & "})();");
    --  The WebDriver script body is a function body: the lookup value is
    --  only returned to the caller by an explicit top-level return.
 
@@ -72,7 +101,8 @@ package body BBT.Backends.Webapp.Dom is
 
    function Lookup (Role : String; Name : String) return String is
      ("find(" & Js_Literal (BBT_Backends.Text.Normalized (Role))
-      & "," & Js_Literal (BBT_Backends.Text.Normalized (Name)) & ")");
+      & "," & Js_Literal (BBT_Backends.Text.Normalized (Name))
+      & ",bbt_scope)");
 
    function Exists_Script (Role : String; Name : String) return String is
      (Script ("return " & Lookup (Role, Name) & "!==null;"));
@@ -127,6 +157,26 @@ package body BBT.Backends.Webapp.Dom is
          & "if(shown(e.children[i])){n=n+1;}}"
          & "return n;"));
 
+   function Contains_Widget_Script
+     (Role       : String;
+      Name       : String;
+      Inner_Role : String;
+      Inner_Name : String)
+      return String
+   is
+     (Script
+        ("var o=" & Lookup (Role, Name) & ";"
+         & "if(o===null){return false;}"
+         & "var d=o.querySelectorAll('*');"
+         & "for(var i=0;i<d.length;i++){"
+         & "if(shown(d[i])"
+         & "&&role_of(d[i])==="
+         & Js_Literal (BBT_Backends.Text.Normalized (Inner_Role))
+         & "&&name_of(d[i])==="
+         & Js_Literal (BBT_Backends.Text.Normalized (Inner_Name))
+         & "){return true;}}"
+         & "return false;"));
+
    function Value_Script (Role : String; Name : String) return String is
      (Script
         ("var e=" & Lookup (Role, Name) & ";"
@@ -143,6 +193,26 @@ package body BBT.Backends.Webapp.Dom is
          & "e.value=" & Js_Literal (Value) & ";"
          & "e.dispatchEvent(new Event('input',{bubbles:true}));"
          & "return true;"));
+
+   function Step_Script
+     (Role : String; Name : String; Up : Boolean) return String
+   is
+     (Script
+        ("var e=" & Lookup (Role, Name) & ";"
+         & "if(e===null){return false;}"
+         & "e.focus();"
+         & (if Up then "if(e.stepUp){e.stepUp();}"
+                       else "if(e.stepDown){e.stepDown();}")
+         & "else{var v=parseInt(e.getAttribute('aria-valuenow')||'0',10);"
+         & "e.setAttribute('aria-valuenow',String(v"
+         & (if Up then "+1" else "-1") & "));}"
+         & "e.dispatchEvent(new Event('input',{bubbles:true}));"
+         & "return true;"));
+   --  The G090 semantic stepping on the web: the widget's own
+   --  arithmetic — its stepUp/stepDown, the step size and the clamp
+   --  being the widget's — with the input event a real move raises.
+   --  An element with neither a step method nor an aria-valuenow
+   --  answers false.
 
    function Window_Text_Script return String is
      (Script ("return (document.body&&document.body.innerText)||'';"));

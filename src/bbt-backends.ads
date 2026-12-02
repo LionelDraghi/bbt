@@ -102,12 +102,37 @@ package BBT.Backends is
      is abstract;
    --  The named container widget holds no child
 
+   function Widget_Contains_Widget
+     (The_Backend : Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean
+     is abstract;
+   --  The named container widget holds the named widget: the
+   --  region-scoped lookup of the composition step ("the `Bass` region
+   --  contains the `Volume` slider"), which is what lets two regions
+   --  carry controls with the same accessible names
+
    function Widget_Item_Count
      (The_Backend : Backend; Role : String; Name : String)
       return Natural
    is abstract;
    --  The number of children of the named container widget (the
    --  "`To do` list has `3` items" step, G080)
+
+   procedure Set_Scope
+     (The_Backend : in out Backend; Role : String; Name : String) is null;
+   --  Restricts the lookups of the next step to the subtree of the
+   --  named container — the "in the `Treble` region" clause of a
+   --  widget step, and the only way two regions carrying the same
+   --  control names are told apart. A backend that cannot narrow a
+   --  lookup keeps the null body: the step then reads the unscoped
+   --  widget, which the witness's own scenario makes visible.
+
+   procedure Clear_Scope (The_Backend : in out Backend) is null;
+   --  Back to the whole application, after a step
 
    procedure Type_Into
      (The_Backend : in out Backend;
@@ -143,6 +168,22 @@ package BBT.Backends is
    --  toolkit does when its user moves the control is the toolkit's
    --  own reaction to the value change. Raises No_Backend_Available
    --  when the named widget is not reachable or carries no value.
+
+   function Increment_Widget
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+   is abstract;
+   --  The G090 spinbutton step: one step of the widget's own
+   --  arithmetic — its step size on its adjustment — the scenario
+   --  stating the intent, the widget owning the value. False when the
+   --  named widget is not reachable.
+
+   function Decrement_Widget
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+   is abstract;
+   --  The symmetric decrement, same feature number (G090), symmetric
+   --  wording: one step backward.
 
    function Close_Window
      (The_Backend : Backend; Title : String := "")
@@ -199,9 +240,20 @@ package BBT.Backends is
    function Widget_Is_Empty (Role : String; Name : String) return Boolean;
    --  Dispatches to Selected.Widget_Is_Empty, False without backend
 
+   function Widget_Contains_Widget
+     (Role, Name, Inner_Role, Inner_Name : String) return Boolean;
+   --  Dispatches to Selected.Widget_Contains_Widget, False without
+   --  backend
+
    function Widget_Item_Count
      (Role : String; Name : String) return Natural;
    --  Dispatches to Selected.Widget_Item_Count, 0 without backend
+
+   procedure Set_Scope (Role : String; Name : String);
+   --  Dispatches to Selected.Set_Scope, nothing without backend
+
+   procedure Clear_Scope;
+   --  Dispatches to Selected.Clear_Scope, nothing without backend
 
    function Type_Into
      (Role : String; Name : String; Text : String) return Boolean;
@@ -215,6 +267,14 @@ package BBT.Backends is
      (Role : String; Name : String; Value : String);
    --  Dispatches to Selected.Set_Value, raises No_Backend_Available
    --  without backend
+
+   function Increment_Widget
+     (Role : String; Name : String) return Boolean;
+   --  Dispatches to Selected.Increment_Widget, False without backend
+
+   function Decrement_Widget
+     (Role : String; Name : String) return Boolean;
+   --  Dispatches to Selected.Decrement_Widget, False without backend
 
    function Close_Window (Title : String := "") return Boolean;
    --  Dispatches to Selected.Close_Window, False without backend

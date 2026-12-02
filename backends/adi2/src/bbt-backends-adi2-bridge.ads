@@ -13,11 +13,11 @@
 --  polls it once per frame; one command in flight at a time.
 --
 --  The snapshot reader rests on the bridge's own serialization: one
---  flat object per widget, carrying type, id, path, geometry, text,
---  states, the visible/clickable/focusable flags and its child count,
---  children nested under "children". It walks that answer linearly —
---  every widget object starts with {"type": and carries its own
---  absolute path — which is enough to rebuild the tree the checks
+--  flat object per widget, carrying type, id, path, geometry, text and
+--  label, states, the visible/clickable/focusable flags and its child
+--  count, children nested under "children". It walks that answer
+--  linearly — every widget object starts with {"type": and carries its
+--  own absolute path — which is enough to rebuild the tree the checks
 --  need, and keeps a full JSON reader out of the crate.
 
 with Ada.Containers.Vectors;
@@ -78,6 +78,7 @@ package BBT.Backends.Adi2.Bridge is
       Kind        : Unbounded_String := Null_Unbounded_String;
       Id          : Natural := 0;
       Text        : Unbounded_String := Null_Unbounded_String;
+      Label       : Unbounded_String := Null_Unbounded_String;
       Visible     : Boolean := False;
       Disabled    : Boolean := False;
       Selected    : Boolean := False;
@@ -86,6 +87,13 @@ package BBT.Backends.Adi2.Bridge is
    end record;
 
    package Node_Vectors is new Ada.Containers.Vectors (Positive, Node);
+
+   function Name_Of (N : Node) return String;
+   --  The name the bridge hands the checks for a node: the widget's own
+   --  text, or the Set_Label overlay it carries when it has no text of
+   --  its own. Adi2 reports the two apart since its #22: a label is not
+   --  the widget's text, and a container — a box, a list box, the root
+   --  carrying the window title — is named by its label alone
 
    function Parse (Response : String) return Node_Vectors.Vector;
    --  The nodes of a widget_tree answer, in tree order (the root

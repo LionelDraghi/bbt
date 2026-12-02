@@ -35,6 +35,11 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("listbox");
       Lexer.Register_Keyword ("option");
       Lexer.Register_Keyword ("slider");
+      Lexer.Register_Keyword ("region");
+      Lexer.Register_Keyword ("in");
+      Lexer.Register_Keyword ("spinbutton");
+      Lexer.Register_Keyword ("increment");
+      Lexer.Register_Keyword ("decrement");
       Lexer.Register_Keyword ("set");
       Lexer.Register_Keyword ("to");
       Lexer.Register_Keyword ("selected");
@@ -62,6 +67,13 @@ begin
 
    Set ([Then_P], No_SA, No_Subject, Contains, Obj_Text,
         GUI_Widget_Contains, "the `name` `role` contains `text`");
+   Set ([Then_P], No_SA, No_Subject, Contains, Obj_Widget_Name,
+        GUI_Widget_Contains_Widget,
+        "the `Bass` region contains the `Volume` slider");
+   --  The container step: the composition a designer drew, region by
+   --  region — the named section (a `region`) holds the named widget
+   --  (its role word after the verb). The container scopes the lookup,
+   --  which is what lets two channels carry the same control names.
    Set ([Then_P], No_SA, No_Subject, Is_V, Obj_Widget_Empty,
         GUI_Widget_Empty, "the `name` `role` is empty");
 
@@ -75,14 +87,31 @@ begin
 
    Set ([When_P], No_SA, No_Subject, Press, Obj_Text,
         GUI_Press_Widget, "I press the `name` `role`");
-   Set ([When_P], No_SA, No_Subject, Set_V, Obj_Text,
+   Set ([When_P, Then_P], No_SA, No_Subject, Set_V, Obj_Text,
         GUI_Set_Value,
         "I set the `name` `role` to `value`");
    --  The G085 value set on a valued widget: the first code span is
    --  the widget name, the role word is its role, the last one the
    --  value to set. The set is semantic (the backend's Value
    --  interface set, the ARIA aria-valuenow of the element), never an
-   --  injected drag or key sequence.
+   --  injected drag or key sequence. Both phases, like close: an
+   --  "And" continuation carries the phase of the step before it, so
+   --  a chain "When ... / Then ... / And I set ..." resolves in the
+   --  Then phase.
+
+   Set ([When_P, Then_P], No_SA, No_Subject, Increment_V, Obj_Text,
+        GUI_Increment_Widget,
+        "I increment the `name` spinbutton");
+   --  The G090 spinbutton step: one step of the widget's own
+   --  arithmetic, its step size on its adjustment — the scenario
+   --  states the intent, the widget owns the value.
+
+   Set ([When_P, Then_P], No_SA, No_Subject, Decrement_V, Obj_Text,
+        GUI_Decrement_Widget,
+        "I decrement the `name` spinbutton");
+   --  The symmetric decrement, same feature number (G090), symmetric
+   --  wording: the open question of the proposal, settled as one
+   --  vocabulary entry with both forms.
 
    Set ([When_P, Then_P], No_SA, No_Subject, Close, Obj_Window_Name,
         GUI_Close_Window,

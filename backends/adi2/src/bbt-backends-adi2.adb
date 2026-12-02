@@ -68,6 +68,16 @@ package body BBT.Backends.Adi2 is
          return Ada.Strings.Fixed.Index (K, "text_input") /= 0;
       elsif R = "list" or else R = "listbox" then
          return Ada.Strings.Fixed.Index (K, "list_box") /= 0;
+      elsif R = "spinbutton" then
+         --  Adi2 has no spin button: the typed value input is the
+         --  toolkit's widget carrying a number the user types or steps
+         return Ada.Strings.Fixed.Index (K, "value_input") /= 0;
+      elsif R = "region" then
+         --  Adi2 has no section widget: a region is a plain box, the
+         --  named container a designer groups controls in, its name
+         --  the widget label the bridge reports
+         return Ada.Strings.Fixed.Index (K, "box") /= 0
+           and then Ada.Strings.Fixed.Index (K, "list_box") = 0;
       else
          return Ada.Strings.Fixed.Index (K, R) /= 0;
       end if;
@@ -125,7 +135,7 @@ package body BBT.Backends.Adi2 is
       for J in Nodes.First_Index .. Nodes.Last_Index loop
          if Shown (Nodes, J)
            and then Role_Matches (Kind_Of (Nodes, J), "label")
-           and then To_String (Nodes.Element (J).Text) = Name
+           and then Name_Of (Nodes.Element (J)) = Name
            and then Following_Path (To_String (Nodes.Element (J).Path))
                     = To_String (Nodes.Element (Index).Path)
          then
@@ -135,33 +145,92 @@ package body BBT.Backends.Adi2 is
       return False;
    end Preceding_Label_Names;
 
-   function Named_Node
-     (Nodes : Node_Vectors.Vector; Role, Name : String) return Natural is
+   function Raw_Named_Node
+     (Nodes      : Node_Vectors.Vector;
+      Role, Name : String;
+      Under      : String)
+      return Natural
+   is
+      --  Under restricts the search to the subtree of that path
+      --  prefix (its descendants, the container excluded)
+      function In_Scope (Index : Natural) return Boolean is
+        (Under = ""
+         or else Ada.Strings.Fixed.Index
+                   (To_String (Nodes.Element (Index).Path), Under) = 1);
    begin
       for I in Nodes.First_Index .. Nodes.Last_Index loop
-         if Shown (Nodes, I) and then Role_Matches (Kind_Of (Nodes, I), Role)
+         if Shown (Nodes, I)
+           and then In_Scope (I)
+           and then Role_Matches (Kind_Of (Nodes, I), Role)
          then
             if Role_Matches (Kind_Of (Nodes, I), "textbox")
               or else Role_Matches (Kind_Of (Nodes, I), "list")
+              or else Role_Matches (Kind_Of (Nodes, I), "slider")
+              or else Role_Matches (Kind_Of (Nodes, I), "spinbutton")
             then
                --  A widget carrying no text of its own -- a field, a
-               --  list -- is named by the label that precedes it: the
-               --  label's next sibling is the widget itself
+               --  list, a valued widget (a slider reports no text, a
+               --  spinbutton reports its value) -- is named by the
+               --  label that precedes it: the label's next sibling is
+               --  the widget itself
                if Preceding_Label_Names (Nodes, I, Name) then
                   return I;
                end if;
             elsif Role_Matches (Kind_Of (Nodes, I), "listitem") then
                if Inside_A_List (Nodes, I)
-                 and then To_String (Nodes.Element (I).Text) = Name
+                 and then Name_Of (Nodes.Element (I)) = Name
                then
                   return I;
                end if;
-            elsif To_String (Nodes.Element (I).Text) = Name then
+            elsif Name_Of (Nodes.Element (I)) = Name then
                return I;
             end if;
          end if;
       end loop;
       return 0;
+   end Raw_Named_Node;
+
+   Scope_Role : Unbounded_String := Null_Unbounded_String;
+   Scope_Name : Unbounded_String := Null_Unbounded_String;
+   --  The container of the scope clause of the step being run: the
+   --  lookup of the step is restricted to its subtree (cf.
+   --  Set_Scope, and the runner that sets and clears it)
+
+   function Named_Node
+     (Nodes : Node_Vectors.Vector;
+      Role, Name : String;
+      Under      : String := "")
+      return Natural
+   is
+   begin
+      if Under /= "" then
+         return Raw_Named_Node (Nodes, Role, Name, Under);
+
+      elsif Scope_Name = Null_Unbounded_String then
+         return Raw_Named_Node (Nodes, Role, Name, "");
+
+      else
+         --  The bridge serializes a flat list of nodes, each one
+         --  carrying its tree path: the container's descendants are
+         --  the nodes whose path it prefixes. A container that is not
+         --  found matches nothing — a scoped lookup never falls back
+         --  to the whole tree.
+         declare
+            Container  : constant Natural :=
+                           Raw_Named_Node
+                             (Nodes, To_String (Scope_Role),
+                              To_String (Scope_Name), "");
+            Under_Path : constant String :=
+                           (if Container = 0 then ""
+                            else To_String (Nodes.Element (Container).Path)
+                                 & ".");
+         begin
+            if Container = 0 then
+               return 0;
+            end if;
+            return Raw_Named_Node (Nodes, Role, Name, Under_Path);
+         end;
+      end if;
    end Named_Node;
 
    function Named_Node (Role, Name : String) return Natural is
@@ -191,8 +260,7 @@ package body BBT.Backends.Adi2 is
          return Root /= 0
            and then Shown (Nodes, Root)
            and then (Expected_Title = ""
-                     or else To_String (Nodes.Element (Root).Text)
-                             = Expected_Title);
+                     or else Name_Of (Nodes.Element (Root)) = Expected_Title);
       end Try;
       function Poll is new Eventually (Try);
    begin
@@ -208,7 +276,7 @@ package body BBT.Backends.Adi2 is
       if Root = 0 then
          return "";
       end if;
-      return To_String (Nodes.Element (Root).Text);
+      return Name_Of (Nodes.Element (Root));
    end Observed_Title;
 
    overriding function Window_Contains
@@ -219,7 +287,7 @@ package body BBT.Backends.Adi2 is
       begin
          for I in Nodes.First_Index .. Nodes.Last_Index loop
             if Shown (Nodes, I)
-              and then Contains (To_String (Nodes.Element (I).Text), Expected)
+              and then Contains (Name_Of (Nodes.Element (I)), Expected)
             then
                return True;
             end if;
@@ -349,7 +417,7 @@ package body BBT.Backends.Adi2 is
             if Is_Descendant (To_String (Nodes.Element (I).Path),
                               To_String (Sub_Path))
               and then Shown (Nodes, I)
-              and then Contains (To_String (Nodes.Element (I).Text), Expected)
+              and then Contains (Name_Of (Nodes.Element (I)), Expected)
             then
                return True;
             end if;
@@ -376,6 +444,36 @@ package body BBT.Backends.Adi2 is
       return Poll;
    end Widget_Is_Empty;
 
+   overriding function Widget_Contains_Widget
+     (The_Backend : Adi2_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean
+   is
+      function Try return Boolean is
+         Nodes  : constant Node_Vectors.Vector := Snapshot;
+         Target : constant Natural := Named_Node (Nodes, Role, Name);
+         --  The bridge serializes a flat list of nodes, each one
+         --  carrying its tree path: the descendants of the container
+         --  are the nodes whose path it prefixes. The search of the
+         --  contained widget is scoped on that prefix, so that two
+         --  regions' same-named controls are told apart.
+         Under  : constant String :=
+           (if Target = 0 then ""
+            else To_String (Nodes.Element (Target).Path) & ".");
+      begin
+         if Target = 0 then
+            return False;
+         end if;
+         return Named_Node (Nodes, Inner_Role, Inner_Name, Under) /= 0;
+      end Try;
+      function Poll is new Eventually (Try);
+   begin
+      return Poll;
+   end Widget_Contains_Widget;
+
    overriding function Widget_Item_Count
      (The_Backend : Adi2_Backend; Role : String; Name : String)
       return Natural
@@ -395,6 +493,22 @@ package body BBT.Backends.Adi2 is
    begin
       return Result;
    end Widget_Item_Count;
+
+   overriding procedure Set_Scope
+     (The_Backend : in out Adi2_Backend; Role : String; Name : String)
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      Scope_Role := To_Unbounded_String (Role);
+      Scope_Name := To_Unbounded_String (Name);
+   end Set_Scope;
+
+   overriding procedure Clear_Scope (The_Backend : in out Adi2_Backend) is
+      pragma Unreferenced (The_Backend);
+   begin
+      Scope_Role := Null_Unbounded_String;
+      Scope_Name := Null_Unbounded_String;
+   end Clear_Scope;
 
    overriding procedure Type_Into
      (The_Backend : in out Adi2_Backend;
@@ -463,7 +577,7 @@ package body BBT.Backends.Adi2 is
       Name        : String;
       Value       : String)
    is
-      pragma Unreferenced (The_Backend, Role, Name, Value);
+      pragma Unreferenced (The_Backend, Role, Name);
    begin
       --  The Adi2 bridge serializes one text per widget and the
       --  disabled/selected states, no value: a set on a valued widget
@@ -473,6 +587,27 @@ package body BBT.Backends.Adi2 is
         with "the Adi2 bridge serializes no value: cannot set " & Name
            & " to " & Value & " (cf. the Mixer witness constraints)";
    end Set_Value;
+
+   overriding function Increment_Widget
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend, Role, Name);
+   begin
+      --  Not representable: the bridge serializes no value (cf.
+      --  Set_Value)
+      return False;
+   end Increment_Widget;
+
+   overriding function Decrement_Widget
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend, Role, Name);
+   begin
+      --  Not representable, symmetric (cf. Increment_Widget)
+      return False;
+   end Decrement_Widget;
 
    overriding function Close_Window
      (The_Backend : Adi2_Backend; Title : String := "")

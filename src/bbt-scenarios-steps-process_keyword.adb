@@ -16,6 +16,36 @@ procedure Process_Keyword (Tok      : String;
    Lower_Keyword : constant String := Translate (Source  => Tok,
                                                  Mapping => Lower_Case_Map);
 
+   procedure Note_GUI_Role is
+      --  A role word names the widget the step addresses: it goes to
+      --  the GUI payload, and in the object part it reclassifies the
+      --  code span met so far
+   begin
+      if State.Scope_Expected then
+         --  The role word types the container of a scope clause ("in
+         --  the `Treble` region"): it is not the widget's own role,
+         --  and it moves no object
+         State.GUI_Scope_Role := To_Unbounded_String (Lower_Keyword);
+         State.Scope_Expected := False;
+         return;
+      end if;
+      State.GUI_Role := To_Unbounded_String (Lower_Keyword);
+      if In_Object_Part and then State.Object = No_Object then
+         State.Object := Obj_Widget_Name;
+      elsif In_Object_Part
+        and then Chunk.Verb = Contains
+        and then State.Object = Obj_Text
+      then
+         --  A container step ("the `Bass` region contains the
+         --  `Volume` slider"): the contained widget's role word
+         --  follows its name, so the code span met before it is that
+         --  name, not a text
+         State.Object := Obj_Widget_Name;
+      elsif In_Subject_Part then
+         State.Subject := No_Subject;
+      end if;
+   end Note_GUI_Role;
+
 begin
    Put_Debug_Line ("  In Process_Keyword, Keyword = " & Lower_Keyword, Loc);
    if Lower_Keyword = "executable" then
@@ -123,6 +153,16 @@ begin
    elsif Lower_Keyword = "contains" or
      Lower_Keyword = "contain"
    then
+      --  A container step ("the `Bass` region contains the `Volume`
+      --  slider", cf. Initialize_GUI_Grammar): what precedes the verb
+      --  names the container — its code span is the subject string,
+      --  its role word the GUI role recorded so far — what follows
+      --  names the contained widget. Stashed unconditionally: the
+      --  rule lookup decides whether the step is that one.
+      if State.GUI_Role /= Null_Unbounded_String then
+         State.GUI_Contains_Role := State.GUI_Role;
+         State.GUI_Contains_Name := State.Subject_String;
+      end if;
       Set_Verb (Contains, Loc);
 
    elsif Lower_Keyword = "match" or
@@ -190,11 +230,16 @@ begin
       --  name, not a file name). `listbox` and `option` are the
       --  choice-list pair (G050): the same lookup, on the widget that
       --  carries a selection.
-      State.GUI_Role := To_Unbounded_String (Lower_Keyword);
-      if In_Object_Part and then State.Object = No_Object then
-         State.Object := Obj_Widget_Name;
-      elsif In_Subject_Part then
-         State.Subject := No_Subject;
+      Note_GUI_Role;
+
+   elsif Lower_Keyword = "in" then
+      --  The scope clause of a widget step: "the `Volume` slider in the
+      --  `Treble` region contains `8`". Only after a role word, so that
+      --  the "in" of a CLI sentence stays free text; the code span that
+      --  follows names the container, the next role word types it
+      --  (cf. Process_Code_Span and Note_GUI_Role).
+      if State.GUI_Role /= Null_Unbounded_String then
+         State.Scope_Expected := True;
       end if;
 
    elsif Lower_Keyword = "has" then
@@ -274,15 +319,35 @@ begin
       --  GUI set, which the Object check below states.
       Set_Verb (Set_V, Loc);
 
+   elsif Lower_Keyword = "increment" then
+      --  The G090 spinbutton step verb: "I increment the `Level`
+      --  spinbutton" — one step of the widget's own arithmetic, the
+      --  scenario stating the intent, the widget owning the value.
+      --  No guard on the GUI set: no CLI sentence carries a bare
+      --  "increment" outside a code span.
+      Set_Verb (Increment_V, Loc);
+
+   elsif Lower_Keyword = "decrement" then
+      --  The symmetric decrement of G090: same feature number,
+      --  symmetric wording, one step backward.
+      Set_Verb (Decrement_V, Loc);
+
    elsif Lower_Keyword = "slider" then
       --  A valued widget role: with the value widgets (G085, G090),
       --  the role word names the control the value goes to.
-      State.GUI_Role := To_Unbounded_String (Lower_Keyword);
-      if In_Object_Part and then State.Object = No_Object then
-         State.Object := Obj_Widget_Name;
-      elsif In_Subject_Part then
-         State.Subject := No_Subject;
-      end if;
+      Note_GUI_Role;
+
+   elsif Lower_Keyword = "region" then
+      --  A section role: the named section a designer draws — the
+      --  channel of a mixing table — holds the controls of its group.
+      --  The region is the ARIA word for it: a named landmark, the one
+      --  meaningful grouping role of the vocabulary.
+      Note_GUI_Role;
+
+   elsif Lower_Keyword = "spinbutton" then
+      --  The spinbutton role of G090: the same valued-widget family
+      --  as the slider, the typed projection of the value.
+      Note_GUI_Role;
 
    elsif Lower_Keyword = "to" then
       --  The value set target marker: "I set the `name` `role` to

@@ -297,6 +297,14 @@ package body BBT.Backends.Adi2.Bridge is
         or else Index (To_Lower (Text), To_Lower (Pattern)) /= 0;
    end Contains;
 
+   function Name_Of (N : Node) return String is
+     (if Length (N.Text) > 0 then To_String (N.Text)
+      else To_String (N.Label));
+   --  The widget's own text wins, the overlay label names what has none:
+   --  a button answers with its caption, a box with the label it was
+   --  given, and a switch — a label widget, holding both channels — with
+   --  its text, as it always did
+
    --  Snapshot ------------------------------------------------------------
 
    function Parse (Response : String) return Node_Vectors.Vector is
@@ -392,6 +400,8 @@ package body BBT.Backends.Adi2.Bridge is
                   Id          => Member_Number (Own, "id"),
                   Text        => To_Unbounded_String
                                    (Member_Value (Own, "text")),
+                  Label       => To_Unbounded_String
+                                   (Member_Value (Own, "label")),
                   Visible     => Member_Boolean (Own, "visible") = 2,
                   Disabled    => Index (States, "disabled") /= 0,
                   Selected    => Index (States, "selected") /= 0,

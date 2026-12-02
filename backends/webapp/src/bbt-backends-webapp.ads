@@ -103,11 +103,29 @@ package BBT.Backends.Webapp is
       return Boolean;
    --  The named container holds no shown child
 
+   overriding function Widget_Contains_Widget
+     (The_Backend : Webapp_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean;
+   --  The named container element holds the named widget in its
+   --  subtree (the composition step's region-scoped lookup)
+
    overriding function Widget_Item_Count
      (The_Backend : Webapp_Backend; Role : String; Name : String)
       return Natural;
    --  The number of shown children of the named container (G080);
    --  0 when the container is absent
+
+   overriding procedure Set_Scope
+     (The_Backend : in out Webapp_Backend; Role : String; Name : String);
+   --  Restricts the lookups of the next step to the DOM subtree of the
+   --  named container (the `in the ``Treble`` region` clause)
+
+   overriding procedure Clear_Scope (The_Backend : in out Webapp_Backend);
+   --  Back to the whole page
 
    overriding procedure Type_Into
      (The_Backend : in out Webapp_Backend;
@@ -138,6 +156,20 @@ package BBT.Backends.Webapp is
    --  raises, confirmed by a read-back (a widget may clamp or reject
    --  what a scenario asked it to hold). Raises No_Backend_Available
    --  when no such widget is in the page.
+
+   overriding function Increment_Widget
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The G090 semantic stepping on the web: the widget's own
+   --  arithmetic (its stepUp, or the aria-valuenow move of an element
+   --  that carries one and no step method), with the input event a
+   --  real move raises. False when the widget is not in the page.
+
+   overriding function Decrement_Widget
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The symmetric step, same feature number (G090), symmetric
+   --  wording.
 
    overriding function Close_Window
      (The_Backend : Webapp_Backend; Title : String := "")

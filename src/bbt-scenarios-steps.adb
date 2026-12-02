@@ -71,6 +71,15 @@ package body BBT.Scenarios.Steps is
                     Set_V,
                     -- the verb of the GUI value set step ("I set the
                     -- `Volume` slider to `7`", cf. Initialize_GUI_Grammar)
+                    Increment_V,
+                    -- the verb of the G090 spinbutton step ("I
+                    -- increment the `Level` spinbutton"): one step of
+                    -- the widget's own arithmetic
+                    Decrement_V,
+                    --  the symmetric decrement, same feature number
+                    --  (G090), symmetric wording: the open question
+                    --  of the proposal, settled as one vocabulary
+                    --  entry with both forms
                     Appears,
                     Press,
                     Close,
@@ -153,18 +162,23 @@ package body BBT.Scenarios.Steps is
    --  action, they set the step polarity (Step_Data.Negated), and the
    --  action procedure inverts its comparison result. Any other action
    --  triggers a warning when the step line contains a negation word.
+   --  GUI_Window_Appears is not in the list on purpose: its check waits
+   --  bounded for the window to show up, and there is no symmetric wait
+   --  for a window's absence — a negated form would have to poll the
+   --  other way round, a check of its own (a negated line now warns
+   --  instead of silently checking the positive form)
    function Negatable (A : Actions) return Boolean is
      (case A is
-      when Check_File_Existence | Check_Dir_Existence | Set_Env_Var |
+      when Check_File_Existence  | Check_Dir_Existence | Set_Env_Var |
            Error_Return_Code     | Exit_Code_Is |
            Output_Is             | Output_Not_Empty |
            Output_Contains       | Output_Matches |
            File_Is               | File_Contains | File_Matches |
            Stderr_Is             | Stderr_Contains | Stderr_Not_Empty |
-           GUI_Window_Appears    | GUI_Window_Contains |
+           GUI_Window_Contains   |
            GUI_Widget_Exists     | GUI_Widget_State |
            GUI_Widget_Contains   | GUI_Widget_Empty |
-           GUI_Widget_Item_Count
+           GUI_Widget_Item_Count | GUI_Widget_Contains_Widget
         => True,
       when others => False);
 
@@ -324,6 +338,13 @@ package body BBT.Scenarios.Steps is
       GUI_Access_Name  : Unbounded_String         := Null_Unbounded_String;
       GUI_Widget_State : Model.Steps.GUI_Widget_States := Model.Steps.GUI_Any;
       GUI_Widget_Text  : Unbounded_String         := Null_Unbounded_String;
+      GUI_Scope_Role   : Unbounded_String         := Null_Unbounded_String;
+      GUI_Scope_Name   : Unbounded_String         := Null_Unbounded_String;
+      Scope_Expected   : Boolean                  := False;
+      --  Set by the "in" of a scope clause, while the code span that
+      --  names the container and the role word that types it are read
+      GUI_Contains_Role : Unbounded_String        := Null_Unbounded_String;
+      GUI_Contains_Name : Unbounded_String        := Null_Unbounded_String;
       GUI_Entry_Text   : Unbounded_String         := Null_Unbounded_String;
       -- The GUI payload, only meaningful on the GUI actions (cf.
       -- docs/proposed/gui_vocabulary.md)
@@ -639,10 +660,23 @@ package body BBT.Scenarios.Steps is
          State.Object_String   := Null_Unbounded_String;
          State.Subject_String  := Null_Unbounded_String;
 
+      elsif State.Action = GUI_Widget_Contains_Widget then
+         --  "the `Bass` region contains the `Volume` slider": the
+         --  container comes from the subject phrase and the role word
+         --  before the verb (stashed by Process_Keyword), the
+         --  contained widget from the object phrase
+         Some_Gui_Steps := True;
+         if State.Object_String /= Null_Unbounded_String then
+            State.GUI_Access_Name := State.Object_String;
+         end if;
+         State.Object_String  := Null_Unbounded_String;
+         State.Subject_String := Null_Unbounded_String;
+
       elsif State.Action in GUI_Window_Appears | GUI_Window_Contains |
                           GUI_Widget_Exists | GUI_Widget_State |
                           GUI_Widget_Empty | GUI_Type_Into |
                           GUI_Widget_Item_Count | GUI_Press_Widget |
+                          GUI_Increment_Widget | GUI_Decrement_Widget |
                           GUI_Enter_Into | GUI_Close_Window
       then
          --  Remember the document GUI vocabulary usage, so that BBT.Main
@@ -662,28 +696,32 @@ package body BBT.Scenarios.Steps is
          State.Subject_String  := Null_Unbounded_String;
       end if;
 
-      return (Cat              => State.Cat,
-              Action           => State.Action,
-              Negated          => State.Negated,
-              Src_Code         => Src_Code,
-              Subject_String   => State.Subject_String,
-              Object_String    => State.Object_String,
-              Object_File_Name => State.Object_File_Name,
-              File_Type        => State.File_Type,
-              Commands         => State.Cmd_List,
-              Code_Span_First  => State.Code_Span_First,
-              Code_Span_Last   => State.Code_Span_Last,
-              Executable_File  => State.Executable,
-              Ignore_Order     => State.Ignore_Order,
-              Ignore_Patterns  => State.Ignore_Patterns,
-              Ignore_Regexps   => State.Ignore_Regexps,
-              File_Content     => Empty_Text,
-              Syntax_Error     => IO.Some_Error,
-              GUI_Role         => State.GUI_Role,
-              GUI_Access_Name  => State.GUI_Access_Name,
-              GUI_Widget_State => State.GUI_Widget_State,
-              GUI_Widget_Text  => State.GUI_Widget_Text,
-              GUI_Entry_Text   => State.GUI_Entry_Text);
+      return (Cat               => State.Cat,
+              Action            => State.Action,
+              Negated           => State.Negated,
+              Src_Code          => Src_Code,
+              Subject_String    => State.Subject_String,
+              Object_String     => State.Object_String,
+              Object_File_Name  => State.Object_File_Name,
+              File_Type         => State.File_Type,
+              Commands          => State.Cmd_List,
+              Code_Span_First   => State.Code_Span_First,
+              Code_Span_Last    => State.Code_Span_Last,
+              Executable_File   => State.Executable,
+              Ignore_Order      => State.Ignore_Order,
+              Ignore_Patterns   => State.Ignore_Patterns,
+              Ignore_Regexps    => State.Ignore_Regexps,
+              File_Content      => Empty_Text,
+              Syntax_Error      => IO.Some_Error,
+              GUI_Role          => State.GUI_Role,
+              GUI_Access_Name   => State.GUI_Access_Name,
+              GUI_Widget_State  => State.GUI_Widget_State,
+              GUI_Widget_Text   => State.GUI_Widget_Text,
+              GUI_Scope_Role    => State.GUI_Scope_Role,
+              GUI_Scope_Name    => State.GUI_Scope_Name,
+              GUI_Contains_Role => State.GUI_Contains_Role,
+              GUI_Contains_Name => State.GUI_Contains_Name,
+              GUI_Entry_Text    => State.GUI_Entry_Text);
    end Parse;
 
 begin

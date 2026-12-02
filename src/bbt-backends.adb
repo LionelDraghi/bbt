@@ -118,6 +118,18 @@ package body BBT.Backends is
       end if;
    end Widget_Contains;
 
+   function Widget_Contains_Widget
+     (Role, Name, Inner_Role, Inner_Name : String) return Boolean
+   is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Widget_Contains_Widget
+           (Role, Name, Inner_Role, Inner_Name);
+      end if;
+   end Widget_Contains_Widget;
+
    function Widget_Is_Empty (Role : String; Name : String) return Boolean is
    begin
       if Selected = null then
@@ -135,6 +147,20 @@ package body BBT.Backends is
          return Selected.Widget_Item_Count (Role, Name);
       end if;
    end Widget_Item_Count;
+
+   procedure Set_Scope (Role : String; Name : String) is
+   begin
+      if Selected /= null then
+         Selected.Set_Scope (Role, Name);
+      end if;
+   end Set_Scope;
+
+   procedure Clear_Scope is
+   begin
+      if Selected /= null then
+         Selected.Clear_Scope;
+      end if;
+   end Clear_Scope;
 
    function Type_Into
      (Role : String; Name : String; Text : String) return Boolean
@@ -171,6 +197,28 @@ package body BBT.Backends is
          Selected.Set_Value (Role, Name, Value);
       end if;
    end Set_Value;
+
+   function Increment_Widget
+     (Role : String; Name : String) return Boolean
+   is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Increment_Widget (Role, Name);
+      end if;
+   end Increment_Widget;
+
+   function Decrement_Widget
+     (Role : String; Name : String) return Boolean
+   is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Decrement_Widget (Role, Name);
+      end if;
+   end Decrement_Widget;
 
    function Close_Window (Title : String := "") return Boolean is
    begin

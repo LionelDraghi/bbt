@@ -245,6 +245,15 @@ package body BBT.Tests.Runner is
          return;
       end if;
 
+      --  A scope clause restricts every lookup of the step: the
+      --  backend resolves the container, and the step reads or drives
+      --  the widget found inside it
+      if Step.Data.GUI_Scope_Name /= Null_Unbounded_String then
+         BBT.Backends.Set_Scope
+           (To_String (Step.Data.GUI_Scope_Role),
+            To_String (Step.Data.GUI_Scope_Name));
+      end if;
+
       case Step.Data.Action is
          when Run_Cmd | Run_Shell_Cmd =>
             Created_File_List.Add (Output);
@@ -383,9 +392,13 @@ package body BBT.Tests.Runner is
             end if;
 
          when GUI_Widget_Exists =>
+            --  The check inverts with the step polarity: "there is no
+            --  `role` named `name`" is the absence check, what a
+            --  scenario states once a dialog is dismissed
             if BBT.Backends.Widget_Named
                  (To_String (Step.Data.GUI_Role),
                   To_String (Step.Data.GUI_Access_Name))
+                 xor Step.Data.Negated
             then
                Put_Step_Result (Step      => Step,
                                 Success   => True,
@@ -396,9 +409,17 @@ package body BBT.Tests.Runner is
                Put_Step_Result
                  (Step      => Step,
                   Success   => False,
-                  Fail_Msg  => "no " & To_String (Step.Data.GUI_Role)
-                            & " named """
-                            & To_String (Step.Data.GUI_Access_Name) & """",
+                  Fail_Msg  => (if Step.Data.Negated
+                                then "the "
+                                  & To_String (Step.Data.GUI_Role)
+                                  & " """
+                                  & To_String (Step.Data.GUI_Access_Name)
+                                  & """ is still there"
+                                else "no "
+                                  & To_String (Step.Data.GUI_Role)
+                                  & " named """
+                                  & To_String (Step.Data.GUI_Access_Name)
+                                  & """"),
                   Loc       => Step.Location,
                   Verbosity => Verbosity);
                Run_Error := True;
@@ -480,6 +501,43 @@ package body BBT.Tests.Runner is
                                then "contains"
                                else "does not contain")
                             & " """ & To_String (Step.Data.GUI_Widget_Text)
+                            & """",
+                  Loc       => Step.Location,
+                  Verbosity => Verbosity);
+               Run_Error := True;
+            end if;
+
+         when GUI_Widget_Contains_Widget =>
+            --  The named container holds the named widget: the
+            --  composition step's region-scoped lookup, which is what
+            --  tells two channels' same-named controls apart. The
+            --  check inverts with the step polarity
+            if BBT.Backends.Widget_Contains_Widget
+                 (To_String (Step.Data.GUI_Contains_Role),
+                  To_String (Step.Data.GUI_Contains_Name),
+                  To_String (Step.Data.GUI_Role),
+                  To_String (Step.Data.GUI_Access_Name))
+                 xor Step.Data.Negated
+            then
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            else
+               Put_Step_Result
+                 (Step      => Step,
+                  Success   => False,
+                  Fail_Msg  => "the "
+                            & To_String (Step.Data.GUI_Contains_Role)
+                            & " """ & To_String (Step.Data.GUI_Contains_Name)
+                            & """ "
+                            & (if Step.Data.Negated
+                               then "holds"
+                               else "does not hold")
+                            & " the "
+                            & To_String (Step.Data.GUI_Role)
+                            & " """ & To_String (Step.Data.GUI_Access_Name)
                             & """",
                   Loc       => Step.Location,
                   Verbosity => Verbosity);
@@ -652,6 +710,57 @@ package body BBT.Tests.Runner is
                   Run_Error := True;
             end;
 
+         when GUI_Increment_Widget =>
+            --  The G090 spinbutton step: one step of the widget's own
+            --  arithmetic, the intent stated, the widget owning the
+            --  value
+            if BBT.Backends.Increment_Widget
+                 (To_String (Step.Data.GUI_Role),
+                  To_String (Step.Data.GUI_Access_Name))
+            then
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            else
+               Put_Step_Result
+                 (Step      => Step,
+                  Success   => False,
+                  Fail_Msg  => "cannot increment "
+                             & To_String (Step.Data.GUI_Role) & " """
+                             & To_String (Step.Data.GUI_Access_Name) & """"
+                             & " (no valued widget of that name, cf. G090)",
+                  Loc       => Step.Location,
+                  Verbosity => Verbosity);
+               Run_Error := True;
+            end if;
+
+         when GUI_Decrement_Widget =>
+            --  The symmetric decrement of G090: same feature number,
+            --  symmetric wording, one step backward
+            if BBT.Backends.Decrement_Widget
+                 (To_String (Step.Data.GUI_Role),
+                  To_String (Step.Data.GUI_Access_Name))
+            then
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            else
+               Put_Step_Result
+                 (Step      => Step,
+                  Success   => False,
+                  Fail_Msg  => "cannot decrement "
+                             & To_String (Step.Data.GUI_Role) & " """
+                             & To_String (Step.Data.GUI_Access_Name) & """"
+                             & " (no valued widget of that name, cf. G090)",
+                  Loc       => Step.Location,
+                  Verbosity => Verbosity);
+               Run_Error := True;
+            end if;
+
          when GUI_Press_Widget =>
             if BBT.Backends.Press_Widget
                  (To_String (Step.Data.GUI_Role),
@@ -777,6 +886,11 @@ package body BBT.Tests.Runner is
                           Step.Location);
 
       end case;
+
+      if Step.Data.GUI_Scope_Name /= Null_Unbounded_String then
+         BBT.Backends.Clear_Scope;
+      end if;
+
       Set_End_Time (Step);
 
    exception

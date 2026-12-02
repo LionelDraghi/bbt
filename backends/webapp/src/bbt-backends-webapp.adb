@@ -423,6 +423,24 @@ package body BBT.Backends.Webapp is
          return False;
    end Widget_Is_Empty;
 
+   overriding function Widget_Contains_Widget
+     (The_Backend : Webapp_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Settled
+               (Dom.Contains_Widget_Script (Role, Name, Inner_Role, Inner_Name))
+             = "true";
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         return False;
+   end Widget_Contains_Widget;
+
    overriding function Widget_Item_Count
      (The_Backend : Webapp_Backend; Role : String; Name : String)
       return Natural
@@ -441,6 +459,20 @@ package body BBT.Backends.Webapp is
       when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
          return 0;
    end Widget_Item_Count;
+
+   overriding procedure Set_Scope
+     (The_Backend : in out Webapp_Backend; Role : String; Name : String)
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      Dom.Set_Scope (Role, Name);
+   end Set_Scope;
+
+   overriding procedure Clear_Scope (The_Backend : in out Webapp_Backend) is
+      pragma Unreferenced (The_Backend);
+   begin
+      Dom.Clear_Scope;
+   end Clear_Scope;
 
    overriding procedure Type_Into
      (The_Backend : in out Webapp_Backend;
@@ -539,6 +571,56 @@ package body BBT.Backends.Webapp is
          raise No_Backend_Available
            with "cannot set the value of the " & Role & " """ & Name & """";
    end Set_Value;
+
+   function Step_Widget
+     (Role : String; Name : String; Up : Boolean) return Boolean
+   is
+      --  The step changes the value, so the widget's presence is what
+      --  is polled and the step itself runs once (Eventually_Get): a
+      --  re-read of the step would step the widget as many times as it
+      --  takes for two reads to agree. A page rendering again drops the
+      --  node the presence check saw, and the step then finds nothing.
+      function Present return Boolean is
+      begin
+         return Driver.Execute_String (Dom.Exists_Script (Role, Name))
+                = "true";
+      exception
+         when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+            return False;
+      end Present;
+
+      function Step return Boolean is
+      begin
+         return Driver.Execute_String (Dom.Step_Script (Role, Name, Up))
+                = "true";
+      exception
+         when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+            return False;
+      end Step;
+
+      function Poll is new BBT_Backends.Polling.Eventually_Get
+        (Present => Present, Observed => Step);
+   begin
+      return Poll;
+   end Step_Widget;
+
+   overriding function Increment_Widget
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Step_Widget (Role, Name, Up => True);
+   end Increment_Widget;
+
+   overriding function Decrement_Widget
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Step_Widget (Role, Name, Up => False);
+   end Decrement_Widget;
 
    overriding function Close_Window
      (The_Backend : Webapp_Backend; Title : String := "")

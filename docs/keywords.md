@@ -51,6 +51,11 @@
 - listbox
 - option
 - slider
+- region
+- in
+- spinbutton
+- increment
+- decrement
 - set
 - to
 - selected

@@ -91,6 +91,11 @@ package body BBT.Backends.Gtk4 is
    --  ENABLED = 8; GTK 4 never emits it, see the .ads mapping note;
    --  SENSITIVE = 24 is GTK 4's user-visible "enabled" state.
 
+   Scope_Role : Unbounded_String := Null_Unbounded_String;
+   Scope_Name : Unbounded_String := Null_Unbounded_String;
+   --  The container of the scope clause of the step being run (cf.
+   --  Find_Scoped)
+
    Role_Push_Button : constant int := 43;
    Role_Dialog      : constant int := 16;
    Role_Text        : constant int := 61;
@@ -98,7 +103,16 @@ package body BBT.Backends.Gtk4 is
    Role_List_Item   : constant int := 32;
    Role_List_Box    : constant int := 98;
    Role_Check_Box   : constant int := 7;
+   Role_Spin_Button : constant int := 52;
    Role_Slider      : constant int := 51;
+   Role_Grouping    : constant int := 99;
+   --  The section a designer draws — a named region holding a group of
+   --  controls. ARIA's `region` has no AT-SPI counterpart: the closest
+   --  role is GROUPING, which GTK 4 emits for a GtkFrame (a plain box
+   --  is GENERIC, exposed as a nameless PANEL, and keeps no accessible
+   --  name — measured). The webapp keeps the `role="region"`
+   --  attribute; GTK 4 answers GROUPING, named by the frame's
+   --  accessible name.
    --  The valued widget of G085: a GtkScale carries the SLIDER role
    --  and the Value interface, its current value the one the
    --  `Volume` slider step sets and reads (verified by introspection,
@@ -767,28 +781,33 @@ package body BBT.Backends.Gtk4 is
    --  an action group of the widget: the GTK 4 bridge then names it
    -- "<group>.submit" (cf. the witness app's "entry.submit"), so the
    -- match carries the group prefix or not.
-   function Atspi_Submit_Action (Obj : System.Address) return int is
-      Suffix : constant String := ".submit";
+   function Atspi_Action_Index_Of (Obj : System.Address; Name : String) return int is
    begin
       for A in 0 .. Atspi_Action_Get_N_Actions
                       (Obj, System.Null_Address) - 1
       loop
          declare
-            Name : constant String :=
+            Action_Name : constant String :=
               C_String_Of (Atspi_Action_Get_Action_Name
                              (Obj, A, System.Null_Address));
          begin
-            if Name = "submit"
+            if Action_Name = Name
               or else
-                (Name'Length >= Suffix'Length
-                 and then Name
-                   (Name'Last - Suffix'Length + 1 .. Name'Last) = Suffix)
+                (Action_Name'Length >= Name'Length + 1
+                 and then Action_Name
+                   (Action_Name'Last - Name'Length .. Action_Name'Last)
+                   = "." & Name)
             then
                return A;
             end if;
          end;
       end loop;
       return -1;
+   end Atspi_Action_Index_Of;
+
+   function Atspi_Submit_Action (Obj : System.Address) return int is
+   begin
+      return Atspi_Action_Index_Of (Obj, "submit");
    end Atspi_Submit_Action;
 
    --  The application's windows the user can see: the children of the
@@ -969,9 +988,43 @@ package body BBT.Backends.Gtk4 is
       elsif T = "option"   then return Role_List_Item;
       elsif T = "checkbox" then return Role_Check_Box;
       elsif T = "slider"  then return Role_Slider;
+      elsif T = "spinbutton" then return Role_Spin_Button;
+      elsif T = "region" then return Role_Grouping;
       else return -1;
       end if;
    end Atspi_Role_Of;
+
+   --  The scope clause of a widget step ("the `Volume` slider in the
+   --  `Treble` region"): the container the lookups of the step are
+   --  restricted to, empty for the whole application. Set by the
+   --  runner before the step runs, cleared after it.
+
+   function Find_Scoped
+     (Root : System.Address; Role : String; Name_Text : String)
+      return System.Address
+   is
+      Wanted : constant int := Atspi_Role_Of (Role);
+   begin
+      if Scope_Name = Null_Unbounded_String then
+         return Find_Role_Named (Root, Wanted, Name_Text);
+      end if;
+      declare
+         Container : System.Address;
+         Found     : System.Address;
+      begin
+         Container := Find_Role_Named
+                        (Root, Atspi_Role_Of (To_String (Scope_Role)),
+                         To_String (Scope_Name));
+         if Container = System.Null_Address then
+            --  No container, no widget: a scoped lookup never falls
+            --  back to the whole application
+            return System.Null_Address;
+         end if;
+         Found := Find_Role_Named (Container, Wanted, Name_Text);
+         G_Object_Unref (Container);
+         return Found;
+      end;
+   end Find_Scoped;
 
    --  Generic form of the role based searches, used by the parent
    --  dispatch for the whole MVP widget vocabulary.
@@ -984,7 +1037,7 @@ package body BBT.Backends.Gtk4 is
          if Frame = System.Null_Address then
             return False;
          end if;
-         Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+         Found := Find_Scoped (Frame, Role, Name);
          G_Object_Unref (Frame);
          if Found /= System.Null_Address then
             G_Object_Unref (Found);
@@ -1007,7 +1060,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1047,7 +1100,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1084,7 +1137,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1120,7 +1173,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1192,6 +1245,76 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Type_Into;
 
+   --  The G090 semantic stepping of a named valued widget: the
+   --  application exposes its increment (and its decrement) as an
+   --  action of its own — the same carrier as a submit (G035) — and
+   --  the backend presses it (DoAction, G020): the scenario states
+   --  the intent, the widget owns the arithmetic. No value set from
+   --  the backend: its step size, its clamp and its wrap stay the
+   --  widget's business, and a value-changed emission is the app's
+   --  own reaction, whatever tier moved the control.
+
+   function Atspi_Step_Widget
+     (Role : String; Name : String; Action_Name : String) return Boolean
+   is
+      Widget : System.Address := System.Null_Address;
+
+      function Present return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame /= System.Null_Address then
+            Found := Find_Scoped (Frame, Role, Name);
+            G_Object_Unref (Frame);
+            Widget := Found;
+         end if;
+         return Widget /= System.Null_Address;
+      end Present;
+
+      function Stepped return Boolean is
+         Current : System.Address := Widget;
+         Parent  : System.Address;
+         Depth   : Natural := 0;
+         Idx     : int;
+         Done    : Boolean := False;
+      begin
+         loop
+            Idx := Atspi_Action_Index_Of (Current, Action_Name);
+            exit when Idx >= 0;
+            exit when Depth = 4;
+            Depth := Depth + 1;
+            Parent := Atspi_Accessible_Get_Parent
+                        (Current, System.Null_Address);
+            if Current /= Widget then
+               G_Object_Unref (Current);
+            end if;
+            exit when Parent = System.Null_Address;
+            Current := Parent;
+         end loop;
+         if Idx < 0 then
+            if Current /= Widget then
+               G_Object_Unref (Current);
+            end if;
+            G_Object_Unref (Widget);
+            Widget := System.Null_Address;
+            return False;
+         end if;
+         Done := Atspi_Action_Do_Action
+                   (Current, Idx, System.Null_Address) /= 0;
+         if Current /= Widget then
+            G_Object_Unref (Current);
+         end if;
+         G_Object_Unref (Widget);
+         Widget := System.Null_Address;
+         return Done;
+      end Stepped;
+
+      function Poll is new Eventually_Get (Present   => Present,
+                                           Observed  => Stepped);
+   begin
+      return Poll;
+   end Atspi_Step_Widget;
+
    --  The G085 semantic value set on a named valued widget: find the
    --  widget of role Role named Name, then set its Value interface
    --  current value — what the toolkit's own reaction to a user
@@ -1210,7 +1333,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1407,7 +1530,7 @@ package body BBT.Backends.Gtk4 is
          if Frame = System.Null_Address then
             return False;
          end if;
-         Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+         Found := Find_Scoped (Frame, Role, Name);
          G_Object_Unref (Frame);
          if Found = System.Null_Address then
             return False;
@@ -1472,7 +1595,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1493,6 +1616,36 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Widget_Is_Empty;
 
+   function Atspi_Widget_Contains_Widget
+     (Role, Name, Inner_Role, Inner_Name : String) return Boolean
+   is
+      function Try return Boolean is
+         Root  : constant System.Address := Widget_Root;
+         Outer : System.Address;
+         Found : System.Address;
+      begin
+         if Root = System.Null_Address then
+            return False;
+         end if;
+         Outer := Find_Role_Named (Root, Atspi_Role_Of (Role), Name);
+         G_Object_Unref (Root);
+         if Outer = System.Null_Address then
+            return False;
+         end if;
+         Found := Find_Role_Named
+                    (Outer, Atspi_Role_Of (Inner_Role), Inner_Name);
+         G_Object_Unref (Outer);
+         if Found /= System.Null_Address then
+            G_Object_Unref (Found);
+            return True;
+         end if;
+         return False;
+      end Try;
+      function Poll is new Eventually (Try);
+   begin
+      return Poll;
+   end Atspi_Widget_Contains_Widget;
+
    function Atspi_Widget_Item_Count
      (Role, Name : String) return Natural
    is
@@ -1503,7 +1656,7 @@ package body BBT.Backends.Gtk4 is
          Found : System.Address;
       begin
          if Frame /= System.Null_Address then
-            Found := Find_Role_Named (Frame, Atspi_Role_Of (Role), Name);
+            Found := Find_Scoped (Frame, Role, Name);
             G_Object_Unref (Frame);
             Widget := Found;
          end if;
@@ -1645,6 +1798,36 @@ package body BBT.Backends.Gtk4 is
       return Atspi_Widget_Item_Count (Role, Name);
    end Widget_Item_Count;
 
+   function Widget_Contains_Widget
+     (The_Backend : Gtk4_Backend;
+      Role        : String;
+      Name        : String;
+      Inner_Role  : String;
+      Inner_Name  : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Widget_Contains_Widget
+               (Role, Name, Inner_Role, Inner_Name);
+   end Widget_Contains_Widget;
+
+   procedure Set_Scope
+     (The_Backend : in out Gtk4_Backend; Role : String; Name : String)
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      Scope_Role := To_Unbounded_String (Role);
+      Scope_Name := To_Unbounded_String (Name);
+   end Set_Scope;
+
+   procedure Clear_Scope (The_Backend : in out Gtk4_Backend) is
+      pragma Unreferenced (The_Backend);
+   begin
+      Scope_Role := Null_Unbounded_String;
+      Scope_Name := Null_Unbounded_String;
+   end Clear_Scope;
+
    procedure Type_Into
      (The_Backend : in out Gtk4_Backend;
       Role        : String;
@@ -1692,6 +1875,24 @@ package body BBT.Backends.Gtk4 is
               & " a number, cf. G085)";
       end if;
    end Set_Value;
+
+   overriding function Increment_Widget
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Step_Widget (Role, Name, "increment");
+   end Increment_Widget;
+
+   overriding function Decrement_Widget
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Step_Widget (Role, Name, "decrement");
+   end Decrement_Widget;
 
    function Close_Window
      (The_Backend : Gtk4_Backend; Title : String := "")

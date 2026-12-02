@@ -17,7 +17,14 @@ begin
    --                  State.Cmd_Expected'Image
    --                  & ", Tok = " & Tok, Loc);
 
-   if In_Subject_Part then
+   if State.Scope_Expected then
+      --  The container of a scope clause: its name, not the step's
+      --  subject or object — the role word that follows types it
+      --  (cf. Process_Keyword, Note_GUI_Role)
+      State.GUI_Scope_Name := To_Unbounded_String (Tok);
+      return;
+
+   elsif In_Subject_Part then
       State.Subject_String := To_Unbounded_String (Tok);
       --  Put_Debug_Line ("  Subject_String = " & Tok, Loc);
 
@@ -64,6 +71,8 @@ begin
               Type_Text        |
               Enter_Text       |
               Set_V            |
+              Increment_V      |
+              Decrement_V      |
               Press            |
               Close            |
               Get              |

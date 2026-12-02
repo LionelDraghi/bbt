@@ -86,6 +86,14 @@ package BBT.Model.Steps is
                     -- expected text
                     GUI_Widget_Empty,
                     -- negated: the widget holds at least one child
+                    GUI_Widget_Contains_Widget,
+                    --  the named container holds the named widget: the
+                    --  region-scoped lookup of the composition step
+                    --  ("the `Bass` region contains the `Volume` slider").
+                    --  The container is GUI_Contains_Role and
+                    --  GUI_Contains_Name, the contained widget GUI_Role
+                    --  and GUI_Access_Name; negated: the container does
+                    --  not hold it
                     GUI_Widget_Item_Count,
                     -- the named container holds the given number of
                     -- children (the "`To do` list has `3` items" step,
@@ -116,6 +124,16 @@ package BBT.Model.Steps is
                     --  injected drag: whatever the toolkit does when
                     --  its user moves the control is the toolkit's
                     --  own reaction to the value change
+                    GUI_Increment_Widget,
+                    --  semantic increment of a named spinbutton (the
+                    --  G090 step): one step of the widget's own
+                    --  arithmetic — its step size on its adjustment —
+                    --  never an absolute value set. The widget owns
+                    --  the stepping: the scenario states the intent,
+                    --  the value-changed emission is its reaction
+                    GUI_Decrement_Widget,
+                    --  the symmetric decrement of G090: same feature
+                    --  number, symmetric wording, one step backward
                     GUI_Close_Window);
                     --  close the named window, or the application's
                     --  only window when no name is given: the
@@ -209,6 +227,18 @@ package BBT.Model.Steps is
       GUI_Widget_Text  : Unbounded_String          := Null_Unbounded_String;
       --  The text expected inside the named widget subtree, for the
       --  GUI_Widget_Contains action
+      GUI_Scope_Role   : Unbounded_String          := Null_Unbounded_String;
+      GUI_Scope_Name   : Unbounded_String          := Null_Unbounded_String;
+      --  The scope clause of a widget step — "the `Volume` slider in
+      --  the `Treble` region contains `8`": the container (its role
+      --  word and accessible name) the lookup is restricted to, which
+      --  is how two regions carrying the same control names are told
+      --  apart. Empty when the step addresses the whole application.
+      GUI_Contains_Role : Unbounded_String         := Null_Unbounded_String;
+      GUI_Contains_Name : Unbounded_String         := Null_Unbounded_String;
+      --  The container of the GUI_Widget_Contains_Widget step: the
+      --  region (its role word) and its accessible name. The contained
+      --  widget stays in GUI_Role and GUI_Access_Name.
       GUI_Entry_Text   : Unbounded_String          := Null_Unbounded_String;
       --  The text to type, for the GUI_Type_Into action; the value to
       --  set, for the GUI_Set_Value action

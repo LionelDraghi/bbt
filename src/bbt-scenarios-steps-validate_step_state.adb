@@ -128,6 +128,28 @@ begin
       IO.Put_Error
         ("both the value and the widget name are expected in code spans, as"
          & " in: I set the `name` `role` to `value`", Loc);
+
+   elsif State.Action in GUI_Increment_Widget | GUI_Decrement_Widget
+     and then Is_Null (State.Object_String)
+   then
+      IO.Put_Error
+        ("the widget name and its role word are expected, as in: I"
+         & " increment the `name` spinbutton", Loc);
+
+   elsif State.Scope_Expected then
+      IO.Put_Error
+        ("the scope clause names a container but no role: as in"
+         & " `in the `Treble` region`", Loc);
+
+   elsif State.Action = GUI_Widget_Contains_Widget
+     and then (Is_Null (State.GUI_Contains_Name)
+                 or else Is_Null (State.GUI_Contains_Role)
+                 or else Is_Null (State.Object_String)
+                 or else Is_Null (State.GUI_Role))
+   then
+      IO.Put_Error
+        ("both the container and the contained widget are expected, as in:"
+         & " the `Bass` region contains the `Volume` slider", Loc);
    end if;
 
    if State.Ignoring_Clause
