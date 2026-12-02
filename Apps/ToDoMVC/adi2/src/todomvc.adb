@@ -50,7 +50,6 @@ with Adi.Widget.Text_Input;
 with Adi.Widget_Styles;      use Adi.Widget_Styles;
 with Adi.Window;             use Adi.Window;
 
-with TodoMVC_Fields;
 with TodoMVC_Model;
 with TodoMVC_Store;
 
@@ -59,7 +58,6 @@ procedure TodoMVC is
    package Label_List is new Adi.Widget.List_Box
      (Adi.Widget.Label.Label_Widget);
 
-   use type TodoMVC_Fields.Field_Handle;
    use TodoMVC_Model;
 
    Max_Todos : constant := 256;
@@ -91,7 +89,7 @@ procedure TodoMVC is
 
    Header_Row    : Adi.Widget.Box.Box_Handle;
    New_Label     : Label_Handle;
-   New_Task      : TodoMVC_Fields.Field_Handle;
+   New_Task      : Adi.Widget.Text_Input.Text_Input_Handle;
    Create_Btn    : Button_Handle;
    Show_Label    : Label_Handle;
    Show_Switch   : Adi.Widget.Button.Switch.Switch_Handle;
@@ -100,7 +98,7 @@ procedure TodoMVC is
 
    Edit_Row      : Adi.Widget.Box.Box_Handle;
    Edit_Label    : Label_Handle;
-   Edit_Task     : TodoMVC_Fields.Field_Handle;
+   Edit_Task     : Adi.Widget.Text_Input.Text_Input_Handle;
 
    Zones         : Adi.Widget.Box.Box_Handle;
    To_Do_Section : Adi.Widget.Box.Box_Handle;
@@ -288,8 +286,8 @@ procedure TodoMVC is
                  No_Title, Empty_Style, Empty_Style, Empty_Style);
    end Dress_Switch;
 
-   procedure Dress_Field (F : TodoMVC_Fields.Field_Handle) is
-      Field : constant Widget_Handle := TodoMVC_Fields."+" (F);
+   procedure Dress_Field (F : Adi.Widget.Text_Input.Text_Input_Handle) is
+      Field : constant Widget_Handle := Adi.Widget.Text_Input."+" (F);
       Base : constant Style_Rules :=
         (Empty_Style with Delta
            Background_Color => Opt_Bg_Color.Val (Field_Bg),
@@ -432,8 +430,7 @@ procedure TodoMVC is
    procedure Commit_Edition is
       Edited : constant Natural := Editing;
       Text   : constant String :=
-        Adi.Widget.Text_Input.Get_Text
-          (TodoMVC_Fields.As_Text_Input (Edit_Task));
+        Adi.Widget.Text_Input.Get_Text (Edit_Task);
    begin
       if Edited = 0 then
          return;
@@ -466,10 +463,9 @@ procedure TodoMVC is
    begin
       Editing := Selected;
       Adi.Widget.Text_Input.Set_Text
-        (TodoMVC_Fields.As_Text_Input (Edit_Task),
-         Ada.Strings.Unbounded.To_String (Item.Title));
+        (Edit_Task, Ada.Strings.Unbounded.To_String (Item.Title));
       Set_Visible (Widget_Handle'(+Edit_Row), True);
-      Set_Focused (Widget_Handle'(+Edit_Task));
+      Set_Focused (Adi.Widget.Text_Input."+" (Edit_Task));
       Request_Redraw (Live_Window);
    end Start_Edition;
 
@@ -513,33 +509,34 @@ procedure TodoMVC is
 
    --  Callbacks ------------------------------------------------------------
 
-   procedure Create_From (Text : String) is
+   procedure Create_Typed is
+      --  The creation line's one action: what its field holds is added,
+      --  then the field is cleared. The button and the Return key both
+      --  reach it, and neither can tell the other's press apart
    begin
-      if Add (Todos, Text) then
-         Adi.Widget.Text_Input.Set_Text
-           (TodoMVC_Fields.As_Text_Input (New_Task), "");
+      if Add (Todos, Adi.Widget.Text_Input.Get_Text (New_Task)) then
+         Adi.Widget.Text_Input.Set_Text (New_Task, "");
       end if;
       Changed;
-   end Create_From;
+   end Create_Typed;
 
    procedure On_Create (W : Widget_Handle) is
       pragma Unreferenced (W);
    begin
-      Create_From
-        (Adi.Widget.Text_Input.Get_Text
-           (TodoMVC_Fields.As_Text_Input (New_Task)));
+      Create_Typed;
    end On_Create;
 
-   procedure On_New_Task_Commit (Text : String) is
+   procedure On_New_Task_Activated (W : Widget_Handle) is
+      pragma Unreferenced (W);
    begin
-      Create_From (Text);
-   end On_New_Task_Commit;
+      Create_Typed;
+   end On_New_Task_Activated;
 
-   procedure On_Edit_Commit (Text : String) is
-      pragma Unreferenced (Text);
+   procedure On_Edit_Activated (W : Widget_Handle) is
+      pragma Unreferenced (W);
    begin
       Commit_Edition;
-   end On_Edit_Commit;
+   end On_Edit_Activated;
 
    procedure On_Complete (W : Widget_Handle) is
       pragma Unreferenced (W);
@@ -654,7 +651,7 @@ begin
                  Empty_Style, Empty_Style, Empty_Style);
       New_Label := Adi.Widget.Label.Create_Handle ("New task");
       Dress_Text (Widget_Handle'(+New_Label), Ink);
-      New_Task := TodoMVC_Fields.Create_Handle;
+      New_Task := Adi.Widget.Text_Input.Create_Handle;
       Dress_Field (New_Task);
       Create_Btn := Adi.Widget.Button.Create_Handle ("Create");
       Dress_Button (Create_Btn);
@@ -669,15 +666,15 @@ begin
          "Show Done List");
       Dress_Switch (Show_Switch);
       Add_Child (Header_Row, Widget_Handle'(+New_Label));
-      Add_Child (Header_Row, TodoMVC_Fields."+" (New_Task));
+      Add_Child (Header_Row, Adi.Widget.Text_Input."+" (New_Task));
       Add_Child (Header_Row, Widget_Handle'(+Create_Btn));
       Add_Child (Header_Row, Widget_Handle'(+Show_Label));
       Add_Child (Header_Row, Adi.Widget.Button.Switch."+" (Show_Switch));
       Connect_Clicked (Create_Btn, On_Create'Unrestricted_Access);
       Adi.Widget.Button.Switch.Connect_Clicked
         (Show_Switch, On_Show'Unrestricted_Access);
-      TodoMVC_Fields.Set_On_Commit
-        (New_Task, On_New_Task_Commit'Unrestricted_Access);
+      Adi.Widget.Text_Input.Connect_Activated
+        (New_Task, On_New_Task_Activated'Unrestricted_Access);
 
       --  Edition line: built once, shown while an edition is open
       Edit_Row := Adi.Widget.Box.Create_Handle;
@@ -685,12 +682,12 @@ begin
                  Empty_Style, Empty_Style, Empty_Style);
       Edit_Label := Adi.Widget.Label.Create_Handle ("Edit todo");
       Dress_Text (Widget_Handle'(+Edit_Label), Ink);
-      Edit_Task := TodoMVC_Fields.Create_Handle;
+      Edit_Task := Adi.Widget.Text_Input.Create_Handle;
       Dress_Field (Edit_Task);
       Add_Child (Edit_Row, Widget_Handle'(+Edit_Label));
-      Add_Child (Edit_Row, TodoMVC_Fields."+" (Edit_Task));
-      TodoMVC_Fields.Set_On_Commit
-        (Edit_Task, On_Edit_Commit'Unrestricted_Access);
+      Add_Child (Edit_Row, Adi.Widget.Text_Input."+" (Edit_Task));
+      Adi.Widget.Text_Input.Connect_Activated
+        (Edit_Task, On_Edit_Activated'Unrestricted_Access);
       Set_Visible (Widget_Handle'(+Edit_Row), False);
 
       --  The two zones, side by side: each holds its list and, under
@@ -790,7 +787,7 @@ begin
       App.Add_Window (W);
       --  The creation line holds the keyboard on a fresh app (spec):
       --  the window-level focus, not the widget's own state only
-      Adi.Window.Set_Focus (W, Widget_Handle'(+New_Task));
+      Adi.Window.Set_Focus (W, Adi.Widget.Text_Input."+" (New_Task));
       App.Run;
       Adi.MCP.Finalize;
    end;

@@ -24,9 +24,13 @@ gnat = ">=16"
 [[depends-on]]
 #  Adi2, the GUI toolkit (SDL3-based, Ada 2022). Not in the community
 #  index yet: pinned to its repository at a fixed commit, so the build
-#  stays reproducible until the crate lands there. Its own SDL3
-#  dependencies resolve to the system libraries through Alire's
-#  external definitions (libsdl3, libsdl3_ttf, libsdl3_image).
+#  stays reproducible until the crate lands there. The commit is the
+#  master head past 0.9.0, up to the three fixes the witness scenarios
+#  asked for: a text input that reports Return (adi2 #20), a derived
+#  widget born as its library parent is and a Set_Focus that moves the
+#  focus or fails (#21), a label reported apart from the text (#22).
+#  Its own SDL3 dependencies resolve to the system libraries through
+#  Alire's external definitions (libsdl3, libsdl3_ttf, libsdl3_image).
 adi2 = "*"
 
 #  The probe, i.e. Adi2's development bridge (Adi.MCP): the SAME source
@@ -38,4 +42,4 @@ adi2 = "*"
 adi2 = "development"
 
 [[pins]]
-adi2 = { url = "https://github.com/ovenpasta/adi2", commit = "71f4635a3fcab9d5293df8e0cd9b4d53df44c602" }
+adi2 = { url = "https://github.com/ovenpasta/adi2", commit = "5a5d22973a6e58163d78220025ca0c1c0a8c2d55" }

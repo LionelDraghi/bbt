@@ -50,9 +50,9 @@ is in the `PATH` (`make -C ../../../backends check-adi2` does both).
 
 ## Notes for the adi2 backend users
 
-The bridge serializes one text per widget and no accessible name, so
-the mapping conventions are (the backend documents them, and the probe
-audit grounds them):
+The bridge serializes a widget's own text and its `Set_Label` overlay
+apart (Adi2 #22), so the mapping conventions are (the backend documents
+them, and the probe audit grounds them):
 
 - **names**: a text bearing widget is named by its text — a button is
   what it displays — and a widget carrying none is named by the label
@@ -76,18 +76,18 @@ audit grounds them):
 
 Deviations from the reference projection, and why:
 
-- an `enter` step needs a field that sees its Return key: Adi2's text
-  input handles none, so the field type derives from it and reports
-  Return (`src/todomvc_fields.ads`); a field built through the
-  extension store is also born with neither the `Clickable` nor the
-  `Focusable` flag, so the field package raises both — without them
-  the widget takes no click and no key;
 - the two lists are titled by a label widget above them rather than by
   their own label: a container paints that one inside its clipped
   content box, where the frame cuts it and it covers the first row;
 - the switch's own text is declared for the bridge and painted
   transparent: the name is visible as the label beside it, and drawing
   it again inside the 44 px track would only smear the knob.
+
+The `enter` step needs no derivation of its own any more: Adi2's
+`Text_Input` fires an `Activated` signal on Return since its #20, the
+field connects it (`Connect_Activated`), and a derived widget is born
+as its library parent is since its #21 — the `Clickable` and
+`Focusable` flags the toolkit declares, no workaround of ours.
 
 ## Layout
 
