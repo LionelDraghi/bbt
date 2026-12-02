@@ -7,7 +7,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.1.0/), 
 Version numbering adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
 - **[0.7.0-dev] - 2026-??-??**
-  - [Added]   the Mixer witness exposes its `Volume` slider (the G085 value set): a GtkScale over the Bass channel level, named `Volume`, read and set through the backend's `Value` interface, its story [volume_slider.md](Apps/Mixer/docs/features/volume_slider.md) the executable form of the requirement (cf. docs/gui_features.md and docs/gui_matrix.md)
+
   - [Changed] the summary of a failed run names the failed scenarios between its title and the results table (cf. docs/cli_features/B100_Results_Output_In_MD_Format.md)
   - [Added] two showcase Apps (ToDoMVC and Mixer) and three backends (webapp/gtk4/adi2) to tests the new GUI oriented vocabulary
   - [Added]   the `--gui` option runs the scenarios under an interactive debugger window in the browser
