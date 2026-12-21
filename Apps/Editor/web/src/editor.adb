@@ -14,7 +14,10 @@
 --  rebuilds the elements, the browser's focus went with them). The
 --  page reports its native focus changes back (onfocus on every
 --  focusable element), so that the model and the page never disagree
---  about where the next key goes.
+--  about where the next key goes. Such a report updates the model and
+--  renders nothing: no markup depends on the focus, and rebuilding
+--  the page under the pointer would break the very click that moved
+--  it.
 --
 --  The keys the application owns (the accelerators, the navigation
 --  keys, Escape and Enter) are preventDefault'ed and reported by the
@@ -26,11 +29,20 @@
 --  Widget naming contract (cf. the spec's widget table): role and
 --  accessible name are in the markup:
 --
---    menubar        "Main menu"  the menu bar, F10's target
+--    menubar        "Main menu"  the menu bar, holding the entries
+--    menuitem       "File", "Navigate", "Help"
+--                                the bar entries: the ARIA menu bar
+--                                pattern's, always present, F10's
+--                                destination (the focus lives on an
+--                                entry, never on the bar itself)
 --    menu           "File", "Navigate", "Help"
+--                                the popups, one per entry and its
+--                                child, in the DOM only while that
+--                                menu is open
 --    menuitem       "New", "Open...", "Save", "Quit", "Go to Line...",
---                   "About"      in the DOM only while their menu is
---                                open, like the Mixer's dialog
+--                   "About"      the items, in the DOM only while
+--                                their menu is open, like the Mixer's
+--                                dialog
 --    textbox        "Text"       the document, multiline
 --    status         "Status"     the buffer's file name, the caret
 --                                position, "modified"
@@ -60,6 +72,7 @@
 with Ada.Characters.Latin_1;
 with Ada.Command_Line;
 with Ada.Directories;
+with Ada.Exceptions;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded;
 with Ada.Text_IO;
@@ -96,8 +109,9 @@ procedure Editor is
    --  The caret position, one-based (the spec's The document)
 
    Menu_Open : SU.Unbounded_String := SU.Null_Unbounded_String;
-   --  The dropped menu: "File", "Navigate" or "Help", empty when no
-   --  menu is open
+   --  The open menu: "File", "Navigate" or "Help", empty when no menu
+   --  is open. Its popup, and the popup's items, are in the DOM only
+   --  while it is set.
 
    Focus_Id : SU.Unbounded_String := SU.To_Unbounded_String ("text");
    --  The id of the element that owns the focus: the model's answer to
@@ -109,6 +123,11 @@ procedure Editor is
    Open_Text  : SU.Unbounded_String := SU.Null_Unbounded_String;
    About_Open : Boolean := False;
    Quit_Asked : Boolean := False;
+   Focus_Before_Dialog : SU.Unbounded_String :=
+                           SU.To_Unbounded_String ("text");
+   --  The element that owned the focus when the open dialog was
+   --  presented: a dialog returns the focus to it when it closes (the
+   --  toolkit's native restore, the spec's Keyboard navigation)
    --  The dialogs, and the one state a closed page needs
 
    type Menu_Kind is (File_Menu, Navigate_Menu, Help_Menu);
@@ -259,6 +278,19 @@ procedure Editor is
       return S;
    end Img;
 
+   function Entry_Id (M : Menu_Kind) return String is
+     ("entry-" & Menu_Name (M));
+   --  The bar entry of a menu, the focusable menuitem that opens it
+
+   function Popup_Id (M : Menu_Kind) return String is
+     ("popup-" & Menu_Name (M));
+   --  The popup of a menu: the menu role element, in the DOM only
+   --  while that menu is open
+
+   function Item_Id (M : Menu_Kind; Index : Positive) return String is
+     ("mi-" & Menu_Name (M) & "-" & Img (Index));
+   --  An item of a menu's popup, named after its position in Items
+
    function UTF (Text : String) return UX.UXString is (UX.From_UTF_8 (Text));
    function Raw (Text : UX.UXString) return String is (UX.To_UTF_8 (Text));
    --  The gnoga API speaks UXString, the model speaks plain String
@@ -370,43 +402,56 @@ procedure Editor is
 
       Put ("<div id=""page"" class=""page"">");
 
-      --  The menu bar: the three menus, F10's destination. A menu's
-      --  items are in the DOM only while the menu is open, like the
-      --  Mixer's dialog: what a scenario reads is what the page shows.
+      --  The menu bar: a composite of three entries, F10's destination
+      --  (the spec's The menus). Each entry is a menuitem carrying the
+      --  name of the menu it opens, and the popup — of role menu, the
+      --  same name — is its child, in the DOM only while that menu is
+      --  open, like the Mixer's dialog: what a scenario reads is what
+      --  the page shows.
       Put ("<div id=""menubar"" class=""menubar"" role=""menubar"""
-           & " aria-label=""Main menu"" tabindex=""-1"""
-           & On ("onfocus", Call ("focus|menubar")) & ">");
+           & " aria-label=""Main menu"">");
       for M in Menu_Kind loop
          declare
-            Name : constant String := Menu_Name (M);
+            Name    : constant String := Menu_Name (M);
+            Is_Open : constant Boolean := SU.To_String (Menu_Open) = Name;
          begin
-            Put ("<div id=""menu-" & Name & """ class=""menu"" role=""menu"""
-                 & " aria-label=""" & Name & """ tabindex=""-1"""
-                 & On ("onfocus", Call ("focus|menu-" & Name))
+            Put ("<div id=""" & Entry_Id (M) & """ class=""entry"""
+                 & " role=""menuitem"" tabindex=""-1"""
+                 & " aria-label=""" & Name & """"
+                 & " aria-haspopup=""true"" aria-expanded="""
+                 & (if Is_Open then "true" else "false") & """"
+                 & On ("onfocus", Call ("focus|" & Entry_Id (M)))
                  & On ("onclick",
-                       Call ("menu", "encodeURIComponent('" & Name & "')"))
+                       Call ("entry", "encodeURIComponent('" & Name & "')"))
                  & ">");
-            Put ("<span class=""menu-title"">" & Name & "</span>");
-            if SU.To_String (Menu_Open) = Name then
+            Put ("<span class=""entry-title"">" & Name & "</span>");
+            if Is_Open then
+               Put ("<div id=""" & Popup_Id (M) & """ class=""popup"""
+                    & " role=""menu"" aria-label=""" & Name & """"
+                    & On ("onclick", "event.stopPropagation()") & ">");
                for I in Items'Range loop
                   if Items (I).Menu = M then
                      declare
                         Label : constant String :=
                                   SU.To_String (Items (I).Label);
-                        Id    : constant String :=
-                                  "mi-" & Name & "-" & Img (I);
                      begin
-                        Put ("<div id=""" & Id & """ class=""menuitem"""
-                             & " role=""menuitem"" tabindex=""-1"""
-                             & On ("onfocus", Call ("focus|" & Id))
+                        Put ("<div id=""" & Item_Id (M, I)
+                             & """ class=""menuitem"" role=""menuitem"""
+                             & " tabindex=""-1"" aria-label="""
+                             & Escaped (Label) & """"
+                             & On ("onfocus",
+                                   Call ("focus|" & Item_Id (M, I)))
                              & On ("onclick",
                                    Call ("item",
-                                         "encodeURIComponent('" & Name
-                                         & "|" & Label & "')"))
+                                         "encodeURIComponent('" & Name & "')"
+                                         & "+'|'+encodeURIComponent('"
+                                         & Label & "')")
+                                   & "; event.stopPropagation()")
                              & ">" & Escaped (Label) & "</div>");
                      end;
                   end if;
                end loop;
+               Put ("</div>");
             end if;
             Put ("</div>");
          end;
@@ -416,10 +461,13 @@ procedure Editor is
       --  The document: the spec's Text field, multiline. Its content
       --  reaches the model through the page's document-level input
       --  listener (cf. html/boot.html): no handler of its own, every
-      --  field reports itself the same way.
+      --  field reports itself the same way. Its focus is reported like
+      --  any other focusable element's, so that a click in the field
+      --  after leaving the menu bar returns the model's focus to it.
       Put ("<textarea id=""text"" class=""text"" role=""textbox"""
            & " aria-label=""Text"" aria-multiline=""true"""
            & " spellcheck=""false"""
+           & On ("onfocus", Call ("focus|text"))
            & ">" & Escaped (SU.To_String (Buffer)) & "</textarea>");
 
       --  The status bar: the last row of the window, the spec's Status
@@ -542,7 +590,6 @@ procedure Editor is
       Caret_Col   := 1;
       Menu_Open   := SU.Null_Unbounded_String;
       Close_Dialogs;
-      Focus_Id    := SU.To_Unbounded_String ("text");
       Changed;
    end Cmd_New;
 
@@ -573,6 +620,7 @@ procedure Editor is
       Open_Open := True;
       Open_Text := SU.Null_Unbounded_String;
       Menu_Open := SU.Null_Unbounded_String;
+      Focus_Before_Dialog := Focus_Id;
       Focus_Id  := SU.To_Unbounded_String ("open-name");
       Changed;
    end Cmd_Open_Dialog;
@@ -583,6 +631,7 @@ procedure Editor is
       GoTo_Open := True;
       GoTo_Text := SU.Null_Unbounded_String;
       Menu_Open := SU.Null_Unbounded_String;
+      Focus_Before_Dialog := Focus_Id;
       Focus_Id  := SU.To_Unbounded_String ("goto-value");
       Changed;
    end Cmd_Goto_Dialog;
@@ -592,6 +641,7 @@ procedure Editor is
       Close_Dialogs;
       About_Open := True;
       Menu_Open  := SU.Null_Unbounded_String;
+      Focus_Before_Dialog := Focus_Id;
       Focus_Id   := SU.To_Unbounded_String ("about-close");
       Changed;
    end Cmd_About;
@@ -618,7 +668,7 @@ procedure Editor is
          Caret_Line := Line;
          Caret_Col  := 1;
          GoTo_Open  := False;
-         Focus_Id   := SU.To_Unbounded_String ("text");
+         Focus_Id   := Focus_Before_Dialog;
          Changed;
       exception
          when Constraint_Error =>
@@ -661,7 +711,7 @@ procedure Editor is
       Caret_Line  := 1;
       Caret_Col   := 1;
       Open_Open   := False;
-      Focus_Id    := SU.To_Unbounded_String ("text");
+      Focus_Id    := Focus_Before_Dialog;
       Changed;
    exception
       when others =>
@@ -680,90 +730,130 @@ procedure Editor is
    --  open menu, the focused element.
 
    procedure Focus_Is (Id : String) is
+      function Is_Item_Id return Boolean is
+        (Id'Length > 3 and then Id (Id'First .. Id'First + 2) = "mi-");
    begin
-      if SU.To_String (Focus_Id) /= Id then
-         Focus_Id := SU.To_Unbounded_String (Id);
-         Changed;
+      --  A stale report: the page names an element it no longer
+      --  renders — a closed menu's item, or any element behind an
+      --  open dialog, which holds the focus (cf. the spec's
+      --  Accelerators). The focus the model holds stands.
+      if Is_Item_Id and then SU.Length (Menu_Open) = 0 then
+         return;
+      end if;
+      if GoTo_Open or else Open_Open or else About_Open then
+         return;
       end if;
       --  A focus the model already holds changes nothing: this is
       --  what keeps the restore-then-report cycle from looping
+      if SU.To_String (Focus_Id) /= Id then
+         --  No rendering: the focus is the only thing that moved, and
+         --  no markup depends on it. Rendering here would rebuild the
+         --  page under the pointer, in the middle of the click that
+         --  moved the focus.
+         Focus_Id := SU.To_Unbounded_String (Id);
+      end if;
    end Focus_Is;
 
-   function Menu_Index return Natural is
-      --  The position of the focused menu in the menu bar: 0 when the
-      --  focus is on the bar itself, 1 .. 3 on a menu, 0 for anything
-      --  else (the focus in the text field, say)
+   function Entry_Index (Id : String) return Natural is
+      --  The position in the menu bar of an entry id: 1 .. 3 for the
+      --  File, Navigate and Help menuitems, 0 for any other id (the
+      --  text field, a menu's item)
    begin
-      if SU.To_String (Focus_Id) = "menubar" then
-         return 0;
-      end if;
       for M in Menu_Kind loop
-         if SU.To_String (Focus_Id) = "menu-" & Menu_Name (M) then
+         if Id = Entry_Id (M) then
             return Menu_Kind'Pos (M) + 1;
          end if;
       end loop;
       return 0;
-   end Menu_Index;
+   end Entry_Index;
 
    Menu_Count : constant Positive := Menu_Kind'Pos (Menu_Kind'Last) + 1;
 
+   function Menu_Position (Name : String) return Natural is
+      --  The position of a menu in the bar, 0 when no menu is named
+   begin
+      for M in Menu_Kind loop
+         if Name = Menu_Name (M) then
+            return Menu_Kind'Pos (M) + 1;
+         end if;
+      end loop;
+      return 0;
+   end Menu_Position;
+
+   procedure Open_Menu (M : Menu_Kind; Focus_First_Item : Boolean) is
+      --  Opens a menu; when Focus_First_Item, the focus moves into it,
+      --  on its first item (the spec's Keyboard navigation, Down on an
+      --  entry). A press on the entry opens the menu but leaves the
+      --  focus on that entry, as the click left it: moving the focus
+      --  twice for one press would have two renderings race for it.
+   begin
+      Menu_Open := SU.To_Unbounded_String (Menu_Name (M));
+      if Focus_First_Item then
+         for I in Items'Range loop
+            if Items (I).Menu = M then
+               Focus_Id := SU.To_Unbounded_String (Item_Id (M, I));
+               exit;
+            end if;
+         end loop;
+      else
+         Focus_Id := SU.To_Unbounded_String (Entry_Id (M));
+      end if;
+      Changed;
+   end Open_Menu;
+
    procedure Move_Menu (Right : Boolean) is
-      --  Right and Left move between the menus, wrapping around (the
-      --  spec's Keyboard navigation); from the bar itself, Right
-      --  enters at File and Left at Help
-      Current : constant Natural := Menu_Index;
+      --  Right and Left move between the bar entries, wrapping around
+      --  from Help back to File and from File back to Help (the spec's
+      --  Keyboard navigation). While a menu is open they switch menus
+      --  instead: the new one opens and the focus moves into it, on
+      --  its first item.
+      Current : Natural := Entry_Index (SU.To_String (Focus_Id));
       Target  : Positive;
    begin
       if Current = 0 then
-         Target := (if Right then 1 else Menu_Count);
+         --  The focus is in an open menu's popup: the entries are
+         --  counted from the open menu, so that Right opens the next
+         --  one and Left the previous one
+         Current := Menu_Position (SU.To_String (Menu_Open));
+      end if;
+      if Current = 0 then
+         --  The focus is outside the menu bar: the arrows are the text
+         --  field's, and they move the caret there
+         return;
+      end if;
+      if Right then
+         Target := (Current mod Menu_Count) + 1;
       else
-         Target :=
-           ((if Right then Current else Current + 1) mod Menu_Count) + 1;
+         Target := ((Current + Menu_Count - 2) mod Menu_Count) + 1;
       end if;
       declare
          M : constant Menu_Kind := Menu_Kind'Val (Target - 1);
       begin
          if SU.Length (Menu_Open) > 0 then
-            Menu_Open := SU.To_Unbounded_String (Menu_Name (M));
+            Open_Menu (M, Focus_First_Item => True);
+         else
+            Focus_Id := SU.To_Unbounded_String (Entry_Id (M));
+            Changed;
          end if;
-         Focus_Id := SU.To_Unbounded_String ("menu-" & Menu_Name (M));
-         Changed;
       end;
    end Move_Menu;
 
    procedure Open_Focused_Menu is
-      --  Down opens the focused menu and moves the focus to its first
-      --  item; from the bar itself, it opens File
-      Focused : Menu_Kind := File_Menu;
-      Found   : Boolean := False;
+      --  Down on an entry opens its menu and moves the focus to the
+      --  menu's first item; from anywhere else, it does nothing
+      Current : constant Natural := Entry_Index (SU.To_String (Focus_Id));
    begin
-      for M in Menu_Kind loop
-         if SU.To_String (Focus_Id) = "menu-" & Menu_Name (M) then
-            Focused := M;
-            Found   := True;
-         end if;
-      end loop;
-      if not Found and then SU.To_String (Focus_Id) /= "menubar" then
-         return;
+      if Current > 0 then
+         Open_Menu (Menu_Kind'Val (Current - 1), Focus_First_Item => True);
       end if;
-
-      for I in Items'Range loop
-         if Items (I).Menu = Focused then
-            Menu_Open := SU.To_Unbounded_String (Menu_Name (Focused));
-            Focus_Id :=
-              SU.To_Unbounded_String ("mi-" & Menu_Name (Focused) & "-" & Img (I));
-            Changed;
-            return;
-         end if;
-      end loop;
    end Open_Focused_Menu;
 
    type Item_Indexes is array (Positive range <>) of Positive;
 
    procedure Move_Item (Down : Boolean) is
       --  Up and Down move between the items of the open menu,
-      --  wrapping around; from the bar or from a menu, Down opens the
-      --  focused menu and moves the focus to its first item
+      --  wrapping around; with no menu open, Down opens the focused
+      --  entry's menu and moves the focus to its first item
       Open_Name : constant String := SU.To_String (Menu_Open);
       Indices   : Item_Indexes (1 .. Items'Length);
       Count     : Natural := 0;
@@ -780,9 +870,7 @@ procedure Editor is
                if Items (I).Menu = M then
                   Count := Count + 1;
                   Indices (Count) := I;
-                  if SU.To_String (Focus_Id)
-                       = "mi-" & Open_Name & "-" & Img (I)
-                  then
+                  if SU.To_String (Focus_Id) = Item_Id (M, I) then
                      Current := Count;
                   end if;
                end if;
@@ -797,9 +885,8 @@ procedure Editor is
                                   then (Current mod Count) + 1
                                   else ((Current + Count - 2) mod Count) + 1));
                begin
-                  Focus_Id :=
-                    SU.To_Unbounded_String
-                      ("mi-" & Open_Name & "-" & Img (Indices (Next)));
+                  Focus_Id := SU.To_Unbounded_String
+                                (Item_Id (M, Indices (Next)));
                   Changed;
                end;
             end if;
@@ -813,7 +900,7 @@ procedure Editor is
       if GoTo_Open then
          if Key = "Escape" then
             GoTo_Open := False;
-            Focus_Id  := SU.To_Unbounded_String ("text");
+            Focus_Id  := Focus_Before_Dialog;
             Changed;
          elsif Key = "Enter" then
             Validate_Goto;
@@ -824,7 +911,7 @@ procedure Editor is
       elsif Open_Open then
          if Key = "Escape" then
             Open_Open := False;
-            Focus_Id  := SU.To_Unbounded_String ("text");
+            Focus_Id  := Focus_Before_Dialog;
             Changed;
          elsif Key = "Enter" then
             Validate_Open;
@@ -832,22 +919,37 @@ procedure Editor is
       elsif About_Open then
          if Key = "Escape" then
             About_Open := False;
-            Focus_Id   := SU.To_Unbounded_String ("text");
+            Focus_Id   := Focus_Before_Dialog;
             Changed;
          end if;
       else
          --  The main window: the accelerators and the menu navigation
          if Key = "F10" then
-            Focus_Is ("menubar");
-         elsif Key = "F1" then
-            Menu_Open := SU.To_Unbounded_String ("Help");
-            Focus_Id  := SU.To_Unbounded_String ("menu-Help");
+            --  The focus moves to the menu bar, that is to its first
+            --  entry: a composite whose focus never sits on the bar
+            --  itself (the spec's Keyboard navigation)
+            Menu_Open := SU.Null_Unbounded_String;
+            Focus_Id  := SU.To_Unbounded_String (Entry_Id (File_Menu));
             Changed;
+         elsif Key = "F1" then
+            --  As if the Help entry had been pressed: the menu opens
+            --  and the focus moves to its first item (the spec's
+            --  Keyboard navigation)
+            Open_Menu (Help_Menu, Focus_First_Item => True);
          elsif Key = "Escape" then
+            --  Closes the open menu and returns the focus to the menu's
+            --  entry in the bar (the toolkit's own convention, the
+            --  spec's Keyboard navigation). With no menu open, Escape
+            --  leaves the focus where it is.
             if SU.Length (Menu_Open) > 0 then
-               Menu_Open := SU.Null_Unbounded_String;
-               Focus_Id  := SU.To_Unbounded_String ("text");
-               Changed;
+               declare
+                  Closed : constant Menu_Kind := Menu_Kind'Val
+                    (Menu_Position (SU.To_String (Menu_Open)) - 1);
+               begin
+                  Menu_Open := SU.Null_Unbounded_String;
+                  Focus_Id  := SU.To_Unbounded_String (Entry_Id (Closed));
+                  Changed;
+               end;
             end if;
          elsif Key = "Enter" then
             if SU.To_String (Focus_Id) = "text" then
@@ -881,7 +983,13 @@ procedure Editor is
 
    procedure Run_Item (Menu : String; Label : String) is
    begin
+      --  Pressing an item triggers its action and closes the menu; the
+      --  focus returns to the menu's entry in the bar, unless the
+      --  action opens a dialog, which takes the focus (the spec's
+      --  Keyboard navigation)
       Menu_Open := SU.Null_Unbounded_String;
+      Focus_Id  := SU.To_Unbounded_String
+        (Entry_Id (Menu_Kind'Val (Menu_Position (Menu) - 1)));
       if Menu = "File" then
          if Label = "New" then
             Cmd_New;
@@ -907,8 +1015,7 @@ procedure Editor is
             return;
          end if;
       end if;
-      --  An item that reached no command: back to the text field
-      Focus_Id := SU.To_Unbounded_String ("text");
+      --  An item that reached no command: back to the bar entry
       Changed;
    end Run_Item;
 
@@ -958,6 +1065,11 @@ procedure Editor is
       D   : constant View_Data_Access := View_Of (Object);
       Act : constant String := Raw (Event);
       Arg : constant String := Raw (Message);
+
+      --  debug trace
+
+      use Ada.Text_IO;
+      Log : File_Type;
    begin
       --  The page's own protocol: the markup carries, on each control,
       --  the message that control sends — nothing else reaches here.
@@ -968,18 +1080,31 @@ procedure Editor is
       Lock.Seize;
       begin
          if Act = "key" then
-            On_Key (Arg);
+            On_Key (Unescaped (Arg));
          elsif Act = "focus" then
             Focus_Is (Arg);
          elsif Act = "field" then
             On_Field (Field (Arg, 1), Field (Arg, 2));
-         elsif Act = "menu" then
+         elsif Act = "entry" then
             declare
                Name : constant String := Field (Arg, 1);
             begin
-               Menu_Open := SU.To_Unbounded_String (Name);
-               Focus_Id  := SU.To_Unbounded_String ("menu-" & Name);
-               Changed;
+               for M in Menu_Kind loop
+                  if Name = Menu_Name (M) then
+                     if SU.To_String (Menu_Open) = Name then
+                        --  Pressing the entry of the open menu closes it
+                        --  and keeps the focus on the entry
+                        Menu_Open := SU.Null_Unbounded_String;
+                        Focus_Id  :=
+                          SU.To_Unbounded_String (Entry_Id (M));
+                        Changed;
+                     else
+                        --  Opening a menu moves the focus to its
+                        --  first item, as a press on the entry does
+                        Open_Menu (M, Focus_First_Item => True);
+                     end if;
+                  end if;
+               end loop;
             end;
          elsif Act = "item" then
             Run_Item (Field (Arg, 1), Field (Arg, 2));
@@ -987,17 +1112,17 @@ procedure Editor is
             Validate_Goto;
          elsif Act = "goto-cancel" then
             GoTo_Open := False;
-            Focus_Id  := SU.To_Unbounded_String ("text");
+            Focus_Id  := Focus_Before_Dialog;
             Changed;
          elsif Act = "open-go" then
             Validate_Open;
          elsif Act = "open-cancel" then
             Open_Open := False;
-            Focus_Id  := SU.To_Unbounded_String ("text");
+            Focus_Id  := Focus_Before_Dialog;
             Changed;
          elsif Act = "about-close" then
             About_Open := False;
-            Focus_Id   := SU.To_Unbounded_String ("text");
+            Focus_Id   := Focus_Before_Dialog;
             Changed;
          end if;
       exception

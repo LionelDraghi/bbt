@@ -11,17 +11,6 @@ third-party bridge — must satisfy it, and the scenarios of the
 [Features](#features) chapter are its executable form: an
 implementation is correct when those scenarios pass.
 
-The scenarios use GUI steps that bbt does not implement yet: the
-proposed entries [G025](../../docs/proposed/G025_dialog_eventually.md),
-[G030](../../docs/proposed/G030_text_fields_focus.md) and
-[G060](../../docs/proposed/G060_focus_navigation.md), and two entries
-this witness introduces, G100 (menus) and G105 (accelerators), not yet
-specified in `docs/proposed/`. The
-[Vocabulary status](#vocabulary-status) chapter says, step form by step
-form, what runs today and what does not; the document is the
-specification the implementations and the vocabulary work must satisfy,
-not a runnable suite yet.
-
 This document is organized by what can be checked while reading, then
 by what can be checked by running:
 
@@ -30,9 +19,8 @@ by what can be checked by running:
 | [Layout](#layout) | structural; diagrammatic, not asserted by a scenario |
 | [Appearance](#appearance) | styling; deliberately left to the implementation |
 | [Widget naming contract](#widget-naming-contract) | normative: the names scenarios address |
-| [Behaviour](#behaviour) | normative prose, the intent behind the features |
+| [Behavior](#behavior) | normative prose, the intent behind the features |
 | [Features](#features) | normative and executable: the scenarios |
-| [Vocabulary status](#vocabulary-status) | which step forms are implemented, proposed or new |
 | [Traceability](#traceability) | which capability each feature exercises |
 
 ## Layout
@@ -99,9 +87,12 @@ must expose exactly these:
 |---|---|---|
 | Window | window | `Editor` |
 | Menu bar | menubar | `Main menu` |
-| File menu | menu | `File` |
-| Navigate menu | menu | `Navigate` |
-| Help menu | menu | `Help` |
+| File entry | menuitem | `File`, opening the `File` menu |
+| Navigate entry | menuitem | `Navigate`, opening the `Navigate` menu |
+| Help entry | menuitem | `Help`, opening the `Help` menu |
+| File menu | menu | `File`, the popup, while it is open |
+| Navigate menu | menu | `Navigate`, the popup, while it is open |
+| Help menu | menu | `Help`, the popup, while it is open |
 | New item | menuitem | `New` |
 | Open item | menuitem | `Open...` |
 | Save item | menuitem | `Save` |
@@ -123,7 +114,7 @@ must expose exactly these:
 pressing `Escape` while the dialog has the focus, closes the dialog
 without any effect on the document.
 
-## Behaviour
+## Behavior
 
 ### The document
 
@@ -145,9 +136,19 @@ change until the buffer is saved; saving, opening or `New` clears it.
 
 ### The menus
 
-Pressing a menu in the menu bar opens it and shows its items;
-pressing an item triggers its action and closes the menu. The menu
-actions are:
+The menu bar is a composite: each of its entries is a `menuitem`
+(the ARIA menu bar pattern), carrying the name of the menu it opens,
+and pressing such an entry opens that menu. The menu itself — the
+popup, of role `menu`, carrying the same name — exists only while it
+is open, and is what holds the items at that moment. Pressing an item
+triggers its action and closes the menu.
+
+An implementation whose toolkit declares its menu bar entries another
+way, or keeps the popup in the tree while it is closed, is free to do
+so: the scenarios below are what a run reads, and they read the
+entries at rest and the popup once opened.
+
+The menu actions are:
 
 - `File`: `New`, `Open...`, `Save`, `Quit`;
 - `Navigate`: `Go to Line...`;
@@ -159,30 +160,37 @@ carries the application name and closes on its dismissal control or on
 
 ### Keyboard navigation and the focus
 
-The `Text` field has the focus when the application starts, and the
-focus returns to it whenever a menu or a dialog closes without an
-action that moves it elsewhere.
+The `Text` field has the focus when the application starts. The menus
+and the dialogs follow the toolkit's own conventions: closing a menu
+returns the focus to its entry in the bar, activating an item leaves
+the focus there, and a dialog returns the focus to where it was
+before it opened when it closes.
 
-- `F10` moves the focus to the menu bar (the toolkit convention this
-  witness pins; the webapp projection may map it to its own
-  convention, as long as the focus lands on `Main menu`);
-- with the focus on the menu bar, `Right` and `Left` move between the
-  menus, wrapping around from `Help` back to `File` and from `File`
+- `F10` moves the focus to the menu bar, that is to its first entry,
+  the `File` menuitem: a menu bar is a composite, whose focus lives on
+  one of its entries, never on the bar itself;
+- with the focus on a bar entry, `Right` and `Left` move between the
+  entries, wrapping around from `Help` back to `File` and from `File`
   back to `Help`;
-- `Down` on a menu opens it and moves the focus to its first item;
-  `Up` and `Down` then move between the items;
-- `Escape` closes an open menu and returns the focus to the `Text`
-  field.
+- `Down` on an entry opens its menu and moves the focus to the menu's
+  first item; `Up` and `Down` then move between the items;
+- a press on an entry opens its menu the same way, with the focus on
+  the menu's first item;
+- `Escape` closes an open menu and returns the focus to the menu's
+  entry in the bar; with no menu open, `Escape` leaves the focus where
+  it is.
 
-While a menu is open, `Right` and `Left` also switch menus, closing the
-open one: the navigation does not require closing a menu first.
+While a menu is open, `Right` and `Left` also switch to the adjacent
+menu: the open one closes, the other opens with its first item
+focused — the navigation does not require closing a menu first.
 
 ### Accelerators
 
 Five accelerators are bound to the menus: `Ctrl+N` (New), `Ctrl+O`
 (Open), `Ctrl+S` (Save) and `Ctrl+G` (Go to Line) fire their `File` or
-`Navigate` action, and `F1` opens the `Help` menu, with the focus on
-it, as if the menu had been pressed. An accelerator fires when the
+`Navigate` action, and `F1` opens the `Help` menu, as if the `Help`
+entry had been pressed: the menu opens and the focus moves to its
+first item, `About`. An accelerator fires when the
 focus is anywhere in the
 main window — the text field, the menu bar — and never fires while a
 dialog has the focus: a key pressed inside a dialog is dialog-scoped,
@@ -201,7 +209,8 @@ validation button does), and `Escape` cancels it.
 than the number of lines goes to the last line, not refused. The
 dialog validates on `Go` and on `Enter` in the `Line number` field,
 and cancels on `Escape` and on `Cancel`, in both cases returning the
-focus to the `Text` field with the caret where it was.
+focus to where it was before the dialog opened, with the caret where
+it was.
 
 ## Features
 
@@ -210,9 +219,6 @@ on the same instance, and the last scenario of the document closes the
 window. A scenario that needs a pristine buffer resets it with `New`
 (`Ctrl+N`) instead of relaunching. The steps are normative; the prose
 above says why they are what they are.
-
-The scenarios use step forms that bbt does not implement yet; see
-[Vocabulary status](#vocabulary-status).
 
 ### Feature: Launching the editor
 
@@ -223,9 +229,9 @@ The scenarios use step forms that bbt does not implement yet; see
 - When I run `./editor`
 
 - Then a window named `Editor` appears
-- And there is a menu named `File`
-- And there is a menu named `Navigate`
-- And there is a menu named `Help`
+- And there is a menuitem named `File`
+- And there is a menuitem named `Navigate`
+- And there is a menuitem named `Help`
 - And there is a textbox named `Text`
 - And the `Text` textbox is empty
 - And the focus is on the `Text` textbox
@@ -236,50 +242,53 @@ The scenarios use step forms that bbt does not implement yet; see
 - Given the focus is on the `Text` textbox
   (left there by the launch scenario)
 
-- When I press the `File` menu
+- When I press the `File` menuitem
 
 - Then the `File` menu contains a `New` menuitem
 - And the `File` menu contains an `Open...` menuitem
 - And the `File` menu contains a `Save` menuitem
 - And the `File` menu contains a `Quit` menuitem
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `File` menuitem
 
 #### Scenario: the Navigate menu holds its items, and F1 opens the Help menu
 
-- Given the focus is on the `Text` textbox
+- Given the focus is on the `File` menuitem
+  (left there by the previous scenario)
 
-- When I press the `Navigate` menu
+- When I press the `Navigate` menuitem
 
 - Then the `Navigate` menu contains a `Go to Line...` menuitem
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `Navigate` menuitem
 - When I press the key `F1`
-- Then the focus is on the `Help` menu
+- Then the focus is on the `About` menuitem
+  (F1 opens the Help menu and moves the focus to its first item)
 - And the `Help` menu contains an `About` menuitem
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `Help` menuitem
 
 ### Feature: Editing and saving
 
 #### Scenario: typing marks the document modified
-
-- Given the focus is on the `Text` textbox
 
 - When I type `Hello, world!` into the `Text` textbox
 - Then the `Status` status contains `modified`
 
 #### Scenario: Save from the menu writes the buffer and clears the state
 
-- When I press the `File` menu
+- When I press the `File` menuitem
 - And I press the `Save` menuitem
 
 - Then the file `document.txt` contains `Hello, world!`
 - And the `Status` status does not contain `modified`
 
-#### Scenario: the Ctrl+S accelerator saves from the text field
+#### Scenario: the Ctrl+S accelerator saves from the menu bar
 
 - When I type `Second line` into the `Text` textbox
+  (the semantics set does not move the focus: it stays on the `File`
+  entry left by the previous scenario, so the accelerator fires from
+  the bar)
 - And I press the key combination `Ctrl+S`
 
 - Then the file `document.txt` contains `Second line`
@@ -289,14 +298,15 @@ The scenarios use step forms that bbt does not implement yet; see
 
 - Given the file `other.txt` containing `Loaded content`
 
-- When I press the `File` menu
+- When I press the `File` menuitem
 - And I press the `Open...` menuitem
 
 - Then a `Open File` dialog eventually appears
 - And the focus is on the `File name` textbox
 - When I enter `other.txt` into the `File name` textbox
 - Then the `Text` textbox contains `Loaded content`
-- And the focus is on the `Text` textbox
+- And the focus is on the `File` menuitem
+  (the dialog opened from the bar and returns the focus there)
 - And the `Status` status contains `other.txt Ln 1, Col 1`
 - And the `Status` status does not contain `modified`
 
@@ -304,7 +314,8 @@ The scenarios use step forms that bbt does not implement yet; see
 
 #### Scenario: Ctrl+G opens the dialog with the focus in its field
 
-- Given the focus is on the `Text` textbox
+- Given the focus is on the `File` menuitem
+  (left there by the previous scenario)
 
 - When I press the key combination `Ctrl+N`
   (New resets the buffer instead of relaunching the editor)
@@ -327,7 +338,8 @@ line 3
 - When I enter `2` into the `Line number` textbox
 
 - Then the `Status` status contains `document.txt Ln 2, Col 1`
-- And the focus is on the `Text` textbox
+- And the focus is on the `File` menuitem
+  (the dialog opened from the bar and returns the focus there)
 
 #### Scenario: a line number beyond the end goes to the last line
 
@@ -335,14 +347,14 @@ line 3
 - And I enter `99` into the `Line number` textbox
 
 - Then the `Status` status contains `document.txt Ln 3, Col 1`
-- And the focus is on the `Text` textbox
+- And the focus is on the `File` menuitem
 
-#### Scenario: Escape cancels and returns the focus with the caret unchanged
+#### Scenario: Escape cancels and returns the focus where it was, with the caret unchanged
 
 - When I press the key combination `Ctrl+G`
 - And I press the key `Escape`
 
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `File` menuitem
 - And the `Status` status contains `document.txt Ln 3, Col 1`
 
 ### Feature: Accelerators depend on the focus
@@ -350,17 +362,18 @@ line 3
 #### Scenario: the Save accelerator does not fire while the dialog has the focus
 
 - Given there is no file `document.txt`
-- And the focus is on the `Text` textbox
-  (the three unsaved lines of the Go to Line feature are the
-  unsaved content; erasing the file makes the check below meaningful)
+- And the focus is on the `File` menuitem
+  (left there by the previous scenario; the three unsaved lines of
+  the Go to Line feature are the unsaved content, and erasing the
+  file makes the check below meaningful)
 
 - When I press the key combination `Ctrl+G`
 - And I press the key combination `Ctrl+S`
 
-- Then the file `document.txt` does not exist
+- Then there is no file `document.txt`
 - And the `Status` status contains `modified`
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `File` menuitem
 
 #### Scenario: the Save accelerator fires again once the dialog is closed
 
@@ -374,25 +387,28 @@ line 3
 
 #### Scenario: F10 moves the focus to the menu bar, and arrows move between menus
 
-- Given the focus is on the `Text` textbox
+- Given the focus is on the `File` menuitem
+  (left there by the previous scenarios)
 
 - When I press the key `F10`
-- Then the focus is on the `Main menu` menubar
+- Then the focus is on the `File` menuitem
 - When I press the key `Right`
-- Then the focus is on the `Navigate` menu
+- Then the focus is on the `Navigate` menuitem
 - When I press the key `Right`
-- Then the focus is on the `Help` menu
+- Then the focus is on the `Help` menuitem
 - When I press the key `Right`
-- Then the focus is on the `File` menu
+- Then the focus is on the `File` menuitem
   (wrap-around from Help to File)
 - When I press the key `Left`
-- Then the focus is on the `Help` menu
+- Then the focus is on the `Help` menuitem
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+  (no menu is open: Escape leaves the focus where it is)
+- Then the focus is on the `Help` menuitem
 
 #### Scenario: Down opens the focused menu and moves into its items
 
-- Given the focus is on the `Text` textbox
+- Given the focus is on the `Help` menuitem
+  (left there by the previous scenario)
 
 - When I press the key `F10`
 - And I press the key `Down`
@@ -406,31 +422,8 @@ line 3
 - Then the focus is on the `About` menuitem
   (Left switches menus while a menu is open, wrapping to Help)
 - When I press the key `Escape`
-- Then the focus is on the `Text` textbox
+- Then the focus is on the `Help` menuitem
 - Then I close the window
-
-## Vocabulary status
-
-The scenarios above use three tiers of step forms; this chapter is the
-reading key, not a specification.
-
-| Tier | Step forms | Where specified |
-|---|---|---|
-| implemented | `a window named <name> appears`; `there is a textbox named`; `I press the <name> <role>` (menus, menu items, buttons); `I type` / `I enter ... into the <name> textbox`; `the <name> textbox is empty`; `I close the window`; the file steps | `docs/gui_features.md` (G005, G015, G020, G035, G095) and the CLI grammar |
-| proposed | `a <name> dialog eventually appears` (G025); `the focus is on the <name> <role>` (G030); `I press the key <key>` and the focus-movement assertions (G060) | `docs/proposed/` |
-| new, this witness | `the <name> menu contains a <name> menuitem` (G100, menus); `I press the key combination <combo>` and the focus-dependence semantics (G105, accelerators); the `status` role and `the <name> status contains <value>` (widget-scoped content, the established slider-value form of G015); `the <name> textbox contains <text>` (field content assertion) | nowhere yet: to be proposed in `docs/proposed/` |
-
-G100 and G105 are introduced by this document, with the semantics the
-[Behaviour](#behaviour) chapter fixes: menu roles and containment
-(G100), accelerator key combinations and their focus scoping (G105).
-The field-content assertion (`the Text textbox contains`) may fall
-under a future generalization of G010; the wording is provisional.
-
-The document cannot run end-to-end today: the proposed and new forms
-fail at parse or execution time. It becomes runnable tier by tier, as
-the vocabulary lands and the backend columns of the
-[GUI capability matrix](../../docs/gui_matrix.md) move from `no` to
-`yes`.
 
 ## Traceability
 
@@ -441,8 +434,8 @@ features that exercise it.
 | Capability | Exercised by | Step forms |
 |---|---|---|
 | G005 launch and window observation | launching | `When I run`, `a window named Editor appears` |
-| G015 widget by role and name, and its content | launching, editing and saving, go to line | `there is a menu named`, `there is a textbox named`, `the Status status contains` |
-| G020 press an action on a control | launching, editing and saving | `I press the <name> menu`, `I press the <name> menuitem` |
+| G015 widget by role and name, and its content | launching, editing and saving, go to line | `there is a menuitem named`, `there is a textbox named`, `the Status status contains` |
+| G020 press an action on a control | launching, editing and saving | `I press the <name> menuitem`, `the <name> menu contains` |
 | G025 dialog appearance, with bounded waiting | editing and saving (Open), go to line, accelerators | `a <name> dialog eventually appears` |
 | G030 text fields and focus | launching, go to line, accelerators, keyboard navigation | `the focus is on the <name> <role>` |
 | G035 type text into a field, and enter it | editing and saving, go to line | `I type ... into the <name> textbox`, `I enter ... into the <name> textbox` |

@@ -23,8 +23,11 @@
    holds what a field shows, whatever sent it (a keystroke, the
    WebDriver set of a type step).
 
- The arrow keys are left native inside the text field: there, they
- move the caret, they do not navigate the menu bar.
+ The arrow keys are reported from wherever they are pressed, but
+ cancelled only inside the menu bar: in the text field they keep moving
+ the caret, and the model, which may be a move ahead of the page, still
+ sees them (a key pressed right after F10 reaches the element the focus
+ is leaving, not the bar entry the model has already chosen).
 -->
 <html lang="en">
   <head>
@@ -67,12 +70,22 @@
         if (e.ctrlKey) {
           key = 'Ctrl+' + key;
         }
-        if (e.target && e.target.id === 'text'
-            && (key === 'ArrowLeft' || key === 'ArrowRight'
-                || key === 'ArrowUp' || key === 'ArrowDown')) {
+        if (Owned_Keys.indexOf (key) < 0) {
           return;
         }
-        if (Owned_Keys.indexOf (key) < 0) {
+        if (key === 'ArrowLeft' || key === 'ArrowRight'
+            || key === 'ArrowUp' || key === 'ArrowDown') {
+          //  An arrow belongs to the menu bar when it is pressed
+          //  there, and to the text field otherwise: the model sees
+          //  every one of them (the focus it holds may already be on a
+          //  bar entry, while the key still reaches the field it is
+          //  leaving), and only the menu bar's are cancelled — in the
+          //  field, the caret keeps moving.
+          if (e.target && e.target.closest
+              && e.target.closest ('[role="menubar"]')) {
+            e.preventDefault ();
+          }
+          editor_send ('key|' + encodeURIComponent (key));
           return;
         }
         e.preventDefault ();

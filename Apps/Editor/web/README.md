@@ -38,36 +38,28 @@ from the gnoga crate (`components/basic/js/`).
 
 ## What the focus costs
 
-The Editor's subject matter is the focus, and a re-rendering rebuilds
-the elements: the browser's focus went with them. The model therefore
-holds the focused element's id, and every rendering restores it, caret
-included; the page reports its native focus changes back (`onfocus` on
-every focusable element), and a focus the model already holds changes
-nothing — that guard is what keeps the restore-then-report cycle from
-looping.
+A re-rendering rebuilds the elements, so the browser's focus went
+with them: the model holds the focused element's id, every rendering
+restores it, and the page reports its native focus changes back
+(`onfocus`), which update the model without rendering.
 
 The keys the application owns are `preventDefault`'ed and reported by
-the page's keydown listener: no browser save dialog on `Ctrl+S`, no
-menu bar on `F10`, no newline inserted behind the model's back in the
-text field — the model inserts it. The arrow keys stay native inside
-the text field, where they move the caret; everywhere else they
-navigate the menu bar. Plain typing stays native and reaches the model
-through the input event, one `field` message per field, the value URL
-encoded.
+the page's keydown listener. Arrow keys are cancelled only inside the
+menu bar; in the text field they keep moving the caret. The `I type`
+and `I enter` steps are semantic: they set the field's value and
+raise the `input` event, without moving the focus.
 
 ## Scenarios
 
 The suite is the specification itself: the
 [Features](../Editor.md#features) chapter holds the scenarios, one
-document for the three backends. `make check` runs them with
+document for the two backends. `make check` runs them with
 `--backend=webapp` (add `GUI=1` to follow the run in the interactive
 `--gui` debugger window).
 
-**The suite cannot run yet**: the scenarios use step forms bbt does
-not implement (the proposed G025/G030/G060, and the G100/G105 the
-spec introduces — menus, accelerators, focus). The application is the
-behavior those forms will exercise; until the vocabulary and the
-backend land, only a manual run (`make run`, then a browser) shows it.
+The webapp backend implements every step form the specification
+uses, and `make check` is green on all its scenarios. The other
+toolkit's projection runs the same scenarios with its own backend.
 
 The report lands next to the other witnesses', in
 `docs/tests_results/<Platform>/<profile>/`, named after the
@@ -82,8 +74,10 @@ application and the backend: `editor_webapp_gui_results.xml` and `.md`.
 - closing the page does not stop the application: it keeps serving
   until the runner ends the process (G095 leaves windowless
   applications out of the close step's scope);
-- a menu's items are in the DOM only while the menu is open, like the
-  Mixer's dialog: what a scenario reads is what the page shows;
+- a menu's popup, and its items, are in the DOM only while the menu is
+  open, like the Mixer's dialog: what a scenario reads is what the page
+  shows. The bar entries themselves are always there — they are what
+  the launch scenario reads, and what `F10` lands on;
 - the dialogs (`Go to Line`, `Open File`, `About`) open above the
   window; their field takes the focus, and `Escape` — not the window's
   accelerators — is what a key means there: `Ctrl+S` while the
@@ -111,8 +105,9 @@ explicitly (cf. the spec's
 |---|---|---|---|
 | window | the document | — (title) | `Editor` |
 | menu bar | `div` | `role="menubar"` | `aria-label`: `Main menu` |
-| a menu | `div` | `role="menu"` | `aria-label`: `File`, `Navigate`, `Help` |
-| a menu item | `div` | `role="menuitem"` | its text (`New`, `Open...`, `Save`, `Quit`, `Go to Line...`, `About`) |
+| a bar entry | `div` | `role="menuitem"`, `aria-haspopup`, `aria-expanded` | `aria-label`: `File`, `Navigate`, `Help` |
+| a menu's popup | `div`, child of its entry | `role="menu"` | `aria-label`: `File`, `Navigate`, `Help` |
+| a menu item | `div`, in the popup | `role="menuitem"` | its text (`New`, `Open...`, `Save`, `Quit`, `Go to Line...`, `About`) |
 | the document field | `textarea` | `role="textbox"`, `aria-multiline` | `aria-label`: `Text` |
 | a dialog | `div` | `role="dialog"` | `aria-label`: `Go to Line`, `Open File`, `About` |
 | a dialog field | `input type="text"` | `role="textbox"` | `aria-label`: `Line number`, `File name` |
@@ -124,17 +119,17 @@ Two notes:
 - `status`, not `statusbar`: there is no statusbar role in ARIA, and
   the Mixer's status line already uses `status`; the role attribute is
   what the webdriver backend reads, and what a reader gets;
-- the menu elements carry `tabindex="-1"`: they are not tab stops —
-  the focus reaches them through the application (F10, the arrows, a
-  click), never by tabbing past the text field, which is what the
-  spec's keyboard navigation describes.
+- the bar entries and the menu items carry `tabindex="-1"`: they are
+  not tab stops — the focus reaches them through the application
+  (F10, the arrows, a click), never by tabbing past the text field,
+  which is what the spec's keyboard navigation describes.
 
 ## Layout
 
 One page, three horizontal bands (`css/style.css`):
 
-1. the **menu bar**, at the top: the three menus side by side, a
-   menu's items dropping below it when the menu is open;
+1. the **menu bar**, at the top: the three entries side by side, an
+   open menu's popup dropping below its entry;
 2. the **document**: the multiline `Text` field, filling the remaining
    space;
 3. the **status bar**, the last row of the window: the buffer's file
