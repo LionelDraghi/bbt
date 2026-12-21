@@ -165,9 +165,9 @@ jobs:
           # warning on every link:
           # "was built for newer macOS version (26.0) than being
           # linked (15.0)". An image change must invalidate the cache.
-          key: ${{ matrix.os }}-alire-${{ hashFiles('alire.toml') }}
+          key: ${{ matrix.os }}-buildtest-alire-${{ hashFiles('alire.toml') }}
           restore-keys: |
-            ${{ matrix.os }}-alire-
+            ${{ matrix.os }}-buildtest-alire-
 
       - name: Refresh the community index and raise the solver timeout
         # The community index clone travels in the restored cache, and

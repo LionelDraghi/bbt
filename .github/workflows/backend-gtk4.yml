@@ -61,7 +61,7 @@ jobs:
             ~/.local/share/alire
           key: ${{ runner.os }}-backend-gtk4-alire-${{ hashFiles('alire.toml', 'backends/**/alire.toml') }}
           restore-keys: |
-            ${{ runner.os }}-alire-
+            ${{ runner.os }}-backend-gtk4-alire-
 
       - name: Setup the backend dev packages (Linux)
         # The gtk4 backend links -l:libatspi.so.0, -lgobject-2.0 and
