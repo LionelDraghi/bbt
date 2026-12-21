@@ -1,0 +1,16 @@
+name = "bbt_bin"
+description = "Black box test runner (prebuilt executable)"
+version = "0.7.0-dev"
+authors = ["Lionel Draghi"]
+maintainers = ["Lionel Draghi <lionel.draghi@free.fr>"]
+maintainers-logins = ["LionelDraghi"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = "https://github.com/LionelDraghi/bbt"
+
+[environment]
+PATH.prepend = "${CRATE_ROOT}/bin"
+
+[origin."case(os)".linux."case(host-arch)".x86-64]
+url = "https://github.com/LionelDraghi/bbt/releases/download/0.7.0-dev/bbt-0.7.0-dev-x86_64-linux.tar.gz"
+hashes = ["sha256:7057f886558ee4eb5a0f3b0db24dc1067e7120562d3164350e0ba8c92ce2986a"]
+binary = true

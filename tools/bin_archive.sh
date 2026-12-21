@@ -19,11 +19,16 @@
 #                            run a scenario with the installed bbt
 #   bin_archive.sh fragment  write the (download URL, sha256) pair of
 #                            this platform, for the bbt_bin manifest
+#   bin_archive.sh manifest  assemble bbt_bin/alire.toml from the
+#                            origin records of the platforms packaged
+#                            so far
 #
 # The first two are driven by `make bin` and `make bin-check`; the CI
 # packaging job calls `package` on each runner, and a release calls
-# `fragment` on each platform. The archive goes to obj/bin/, which is
-# git-ignored and removed by make clean.
+# `fragment` on each platform, then `manifest` once, so the published
+# manifest carries exactly the archives attached to the release. The
+# archive goes to obj/bin/, which is git-ignored and removed by
+# make clean.
 
 set -eu
 
@@ -41,7 +46,7 @@ cleanup() {
 trap cleanup EXIT
 
 usage() {
-   echo "usage: $0 package|check|fragment" >&2
+   echo "usage: $0 package|check|fragment|manifest" >&2
    exit 2
 }
 
@@ -273,9 +278,89 @@ fragment() {
    cat "$BIN_DIR/$ARCH-$OS_TAG.origin"
 }
 
+# Assemble bbt_bin/alire.toml from the origin records of the platforms
+# packaged so far (obj/bin/<arch>-<os>.origin, written by `fragment` on
+# each runner). A release calls `fragment` on every platform, then
+# `manifest` once, so the published manifest carries exactly the
+# archives attached to the release — no hash transcribed by hand. The
+# case keys are the index syntax the AdaCore binary crates use (cf.
+# docs/proposed/bin_crate.md): os in linux/macos/windows, host-arch in
+# x86-64/aarch64. A platform whose archive is not attached has no
+# record and no case: the case list is the availability declaration.
+manifest() {
+   require_bbt
+   local version out fragment base arch os_tag os_key arch_key url hash
+   version=$(version_of "$BBT")
+   out="$ROOT/bbt_bin/alire.toml"
+   mkdir -p "$ROOT/bbt_bin"
+
+   os_key_of() {
+      case "$1" in
+         linux) echo linux ;;
+         darwin) echo macos ;;
+         windows64) echo windows ;;
+         *) echo "error: unknown OS tag $1" >&2; exit 1 ;;
+      esac
+   }
+   arch_key_of() {
+      case "$1" in
+         x86_64) echo x86-64 ;;
+         aarch64) echo aarch64 ;;
+         *) echo "error: unknown architecture $1" >&2; exit 1 ;;
+      esac
+   }
+
+   {
+      echo "name = \"bbt_bin\""
+      echo "description = \"Black box test runner (prebuilt executable)\""
+      echo "version = \"$version\""
+      echo "authors = [\"Lionel Draghi\"]"
+      echo "maintainers = [\"Lionel Draghi <lionel.draghi@free.fr>\"]"
+      echo "maintainers-logins = [\"LionelDraghi\"]"
+      echo "licenses = \"MIT OR Apache-2.0 WITH LLVM-exception\""
+      echo "website = \"https://github.com/LionelDraghi/bbt\""
+      echo
+      echo "[environment]"
+      echo "PATH.prepend = \"\${CRATE_ROOT}/bin\""
+   } > "$out"
+
+   local count=0
+   for fragment in "$BIN_DIR"/*.origin; do
+      [ -f "$fragment" ] || continue
+      # The record name is <arch>-<os>.origin: the architecture is what
+      # precedes the last dash, the OS tag what follows it.
+      base=$(basename "$fragment" .origin)
+      arch="${base%-*}"
+      os_tag="${base##*-}"
+      os_key=$(os_key_of "$os_tag")
+      arch_key=$(arch_key_of "$arch")
+      url=$(sed -n 's/^url *= *"\(.*\)"/\1/p' "$fragment")
+      hash=$(sed -n 's/^sha256 *= *"\(.*\)"/\1/p' "$fragment")
+      if [ -z "$url" ] || [ -z "$hash" ]; then
+         echo "error: $fragment does not carry a url and a sha256" >&2
+         exit 1
+      fi
+      {
+         echo
+         echo "[origin.\"case(os)\".$os_key.\"case(host-arch)\".$arch_key]"
+         echo "url = \"$url\""
+         echo "hashes = [\"sha256:$hash\"]"
+         echo "binary = true"
+      } >> "$out"
+      count=$((count + 1))
+   done
+
+   if [ "$count" -eq 0 ]; then
+      echo "error: no origin record in $BIN_DIR; run make bin then fragment first" >&2
+      exit 1
+   fi
+   echo "  $out: $count platform case(s) from $BIN_DIR/*.origin"
+}
+
 case "${1:-}" in
    package) package ;;
    check) check ;;
    fragment) fragment ;;
+   manifest) manifest ;;
    *) usage ;;
 esac
