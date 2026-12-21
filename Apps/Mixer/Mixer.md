@@ -17,36 +17,6 @@ The application is specified under `docs/proposed/mixer_witness_app.md`
 until its first increment is reviewed; that proposal also states which
 capability gates each control.
 
-## Widget naming contract
-
-The scenarios rely on semantic widgets only — role + accessible name —
-never on positions or pixels. Each implementation must expose:
-
-| Widget | Role | Accessible name |
-|---|---|---|
-| Window | window | `Mixer` |
-| Apply control | button | `Apply` |
-| Level field | spinbutton | `Level` |
-| Volume control | slider | `Volume` |
-| Mute control | toggle button | `Mute` |
-| Preset list | listbox | `Presets`, its options `Flat`, `Vocal`, `Loud` |
-| Solo options | radio | `Bass`, `Treble`, `None` |
-| Channel group | region | `Bass`, `Treble` |
-| Confirmation | dialog | `Confirm`, with `OK` and `Cancel` buttons |
-| Status line | status | the announced text (see below) |
-
-A control is addressed by its role and accessible name; when two
-regions carry the same name, the step adds the scope clause `in the
-`Bass` region` — `the `Volume` slider in the `Treble` region contains
-`8`` — so that no scenario depends on tree order.
-
-A slider carries no text of its own: it is named by the label that
-precedes it in tree order, which is also the convention the adi2
-bridge imposes. The level is exposed twice, as a slider and as a
-spinbutton, over the same model value: the slider is the pointer and
-arrow-key projection, the spinbutton the typed one. Exactly one solo
-option is active; `None` is the released state.
-
 ## Layout
 
 The layout is the same in every implementation:
@@ -91,7 +61,55 @@ flowchart TB
     linkStyle default stroke-width:0px
 ```
 
-## Functionality
+## Appearance
+
+Nothing here is asserted by a scenario, and nothing here may be used to
+recognize a widget: the layout and the styling are guidance, the
+[widget naming contract](#widget-naming-contract) is the interface.
+
+- the two channels are framed regions with a visible title, `Bass` and
+  `Treble`, side by side;
+- the sliders are vertical, as a mixing table's are, their graduations
+  marking the scale from 0 to 10 and the current value shown beside
+  the control;
+- the status line is the last row of the window, and the only place
+  where announcements are displayed;
+- the exact colors are a per-implementation choice, as long as the two
+  channels stay distinguishable in the default theme;
+- the `Confirm` dialog opens above the window and is the only surface
+  that appears and disappears.
+
+## Widget naming contract
+
+The scenarios rely on semantic widgets only — role + accessible name —
+never on positions or pixels. Each implementation must expose:
+
+| Widget | Role | Accessible name |
+|---|---|---|
+| Window | window | `Mixer` |
+| Apply control | button | `Apply` |
+| Level field | spinbutton | `Level` |
+| Volume control | slider | `Volume` |
+| Mute control | toggle button | `Mute` |
+| Preset list | listbox | `Presets`, its options `Flat`, `Vocal`, `Loud` |
+| Solo options | radio | `Bass`, `Treble`, `None` |
+| Channel group | region | `Bass`, `Treble` |
+| Confirmation | dialog | `Confirm`, with `OK` and `Cancel` buttons |
+| Status line | status | the announced text (see below) |
+
+A control is addressed by its role and accessible name; when two
+regions carry the same name, the step adds the scope clause `in the
+`Bass` region` — `the `Volume` slider in the `Treble` region contains
+`8`` — so that no scenario depends on tree order.
+
+A slider carries no text of its own: it is named by the label that
+precedes it in tree order, which is also the convention the adi2
+bridge imposes. The level is exposed twice, as a slider and as a
+spinbutton, over the same model value: the slider is the pointer and
+arrow-key projection, the spinbutton the typed one. Exactly one solo
+option is active; `None` is the released state.
+
+## Behavior
 
 A fresh app holds two channels, `Bass` and `Treble`, both at level 5,
 unmuted, with `None` soloed, and an empty status line. Nothing is
@@ -275,4 +293,23 @@ channels are independent, and the scope clause is what states it.
 
 - Then the `Volume` slider in the `Bass` region contains `7`
 
+## Traceability
 
+The other way round than the features: one row per capability of the
+GUI vocabulary, as defined in `docs/gui_features.md` and
+`docs/proposed/`, naming the features that exercise it. This is a
+record of what the application witnesses, not a requirement of this
+document: an implementation satisfies Mixer without knowing those
+identifiers.
+
+| Capability | Exercised by | Step forms |
+|---|---|---|
+| G005 launch and window observation | every feature | `When I run`, `a window appears` |
+| G015 widget by role and name, and its content | applying the levels | `there is a <role> named`, `the <name> region contains`, `there is no more a dialog named` |
+| G020 press an action on a control | applying, presets | `I press the <name> <role>`, `I select the <name> option` |
+| G025 dialog appearance, with bounded waiting | applying | `there is a dialog named`, waited for with a bounded deadline |
+| G045 widget states | presets, mute and solo | `the <name> option is selected`, `is not selected`, `is checked` |
+| G080 valued widget content | presets, setting one volume, spinbutton | `the <name> slider contains`, `the <name> spinbutton contains` |
+| G085 slider value set | setting one volume | `I set the <name> slider ... to <value>` |
+| G090 spinbutton stepping | the level updates with the spinbutton | `I increment` / `I decrement the <name> spinbutton` |
+| G095 close the window | the last scenario | `I close the window` |

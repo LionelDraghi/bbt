@@ -4,7 +4,7 @@ A two-list todo application: the tasks still to be done, the tasks
 done, one selection, one persisted model. Its subject matter is small
 on purpose — a real, everyday application, stateful enough (two lists,
 selection, edition, two-state controls, persistence) to pin down the
-whole behaviour of a user interface, whatever its toolkit. Every
+whole behavior of a user interface, whatever its toolkit. Every
 implementation of this document — one per toolkit, in this repository
 a GTK 4 one, a web one and one over a third-party bridge — must satisfy
 it, and the scenarios of the [Features](#features) chapter are its
@@ -24,7 +24,7 @@ by what can be checked by running:
 | [Layout](#layout) | structural; diagrammatic, not asserted by a scenario |
 | [Appearance](#appearance) | styling; deliberately left to the implementation |
 | [Widget naming contract](#widget-naming-contract) | normative: the names scenarios address |
-| [Behaviour](#behaviour) | normative prose, the intent behind the features |
+| [Behavior](#behavior) | normative prose, the intent behind the features |
 | [Features](#features) | normative and executable: the scenarios |
 | [Traceability](#traceability) | which capability each feature exercises |
 
@@ -120,7 +120,7 @@ selected todo, and never carry the item's title in their own name.
 Selection is expressed by activating the todo's title, in the list that
 holds it; the selected todo is highlighted.
 
-## Behaviour
+## Behavior
 
 ### Creation
 
