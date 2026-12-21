@@ -1,426 +1,426 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="features_results" tests="303" failures="0" errors="0" skipped="16" time="1.658949700">
-  <testsuite name="../docs/cli_features\A005_Given.md" tests="10" failures="0" errors="0" skipped="0" time="1.658949700">
-    <testcase name="Checking that there is no file or dir" classname="../docs/cli_features\A005_Given.md" time="0.000219400"/>
-    <testcase name="Checking that there is some dir" classname="../docs/cli_features\A005_Given.md" time="0.000302500"/>
-    <testcase name="An existing directory is kept as is" classname="../docs/cli_features\A005_Given.md" time="0.000480700"/>
-    <testcase name="Checking that there is a file with some content" classname="../docs/cli_features\A005_Given.md" time="0.000523200"/>
-    <testcase name="Creating a file with some content" classname="../docs/cli_features\A005_Given.md" time="0.000528000"/>
-    <testcase name="An existing file with the expected content is just a leftover" classname="../docs/cli_features\A005_Given.md" time="0.099353600"/>
-    <testcase name="An existing file with a different content is replaced with --yes" classname="../docs/cli_features\A005_Given.md" time="0.098963100"/>
-    <testcase name="Replacing confirmed by a typed key" classname="../docs/cli_features\A005_Given.md" time="0.461561700"/>
-    <testcase name="Replacing refused by a typed key" classname="../docs/cli_features\A005_Given.md" time="0.439328100"/>
-    <testcase name="The current match mode drives the comparison" classname="../docs/cli_features\A005_Given.md" time="0.554055200"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A006_Given_Executable_File.md" tests="2" failures="0" errors="0" skipped="2" time="0.001836300">
-  </testsuite>
-  <testsuite name="../docs/cli_features\A010_Then_Contains_Code_Span.md" tests="3" failures="0" errors="0" skipped="0" time="0.035547600">
-    <testcase name="test on a string output" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.017671800"/>
-    <testcase name="test on a multiline output" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.015555700"/>
-    <testcase name="test on a file" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.000419600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A020_Then_Contains_Code_Block.md" tests="2" failures="0" errors="0" skipped="0" time="0.120845100">
-    <testcase name="test the standard output" classname="../docs/cli_features\A020_Then_Contains_Code_Block.md" time="0.000806400"/>
-    <testcase name="compare with an existing file" classname="../docs/cli_features\A020_Then_Contains_Code_Block.md" time="0.117867600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A030_Then_Does_Not_Contain.md" tests="6" failures="0" errors="0" skipped="0" time="0.531083401">
-    <testcase name="Successful checks" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.009916800"/>
-    <testcase name="Failed &quot;output doesn&apos;t contain&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.116212400"/>
-    <testcase name="Failed &quot;file doesn&apos;t contain&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.134767300"/>
-    <testcase name="Successful &quot;output is not&quot; check" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.008463500"/>
-    <testcase name="Failed &quot;output is not&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.133227600"/>
-    <testcase name="a negation word on a non negatable step warns" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.124748800"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A040_Example_Keyword.md" tests="2" failures="0" errors="0" skipped="0" time="0.028551900">
-    <testcase name="NOK return code" classname="../docs/cli_features\A040_Example_Keyword.md" time="0.010523300"/>
-    <testcase name="NOK return code" classname="../docs/cli_features\A040_Example_Keyword.md" time="0.015880400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A050_Then_File_Is_Code_Block.md" tests="2" failures="0" errors="0" skipped="0" time="0.122597500">
-    <testcase name="file is as expected" classname="../docs/cli_features\A050_Then_File_Is_Code_Block.md" time="0.000459200"/>
-    <testcase name="file is not as expected" classname="../docs/cli_features\A050_Then_File_Is_Code_Block.md" time="0.120070500"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" tests="2" failures="0" errors="0" skipped="0" time="0.185909700">
-    <testcase name="test on a single line file" classname="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" time="0.027240000"/>
-    <testcase name="adding a second line to the file, so the same test should fail" classname="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" time="0.156531900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A065_Then_File_Equal_File.md" tests="3" failures="0" errors="0" skipped="0" time="0.108327500">
-    <testcase name="test `is equal to file` form" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.000744800"/>
-    <testcase name="test `is equal to file` when files are *not* equal" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.104741200"/>
-    <testcase name="test the negative form `is not equal to file`" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.000622100"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A070_Then_Get_Code_Span.md" tests="2" failures="0" errors="0" skipped="0" time="0.028234900">
-    <testcase name="asking for sut help" classname="../docs/cli_features\A070_Then_Get_Code_Span.md" time="0.016650800"/>
-    <testcase name="causing an sut error with a long explanation" classname="../docs/cli_features\A070_Then_Get_Code_Span.md" time="0.009470900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A080_Then_Output_Equal_To_File.md" tests="1" failures="0" errors="0" skipped="0" time="0.014394900">
-    <testcase name="test `output is equal` keyword" classname="../docs/cli_features\A080_Then_Output_Equal_To_File.md" time="0.012394600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A090_Then_Get_Error.md" tests="2" failures="0" errors="0" skipped="0" time="0.029223400">
-    <testcase name="NOK return code" classname="../docs/cli_features\A090_Then_Get_Error.md" time="0.010847300"/>
-    <testcase name="OK return code" classname="../docs/cli_features\A090_Then_Get_Error.md" time="0.016280200"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A100_Then_Get_Stderr.md" tests="1" failures="0" errors="0" skipped="0" time="0.013781500">
-    <testcase name="missing file name" classname="../docs/cli_features\A100_Then_Get_Stderr.md" time="0.011696000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A110_Then_No_Output.md" tests="2" failures="0" errors="0" skipped="0" time="0.139321600">
-    <testcase name="silent operation" classname="../docs/cli_features\A110_Then_No_Output.md" time="0.011346900"/>
-    <testcase name="silent operation expected, but there is an output" classname="../docs/cli_features\A110_Then_No_Output.md" time="0.125680000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A120_Then_Get_String.md" tests="1" failures="0" errors="0" skipped="0" time="0.029018000">
-    <testcase name="asking for sut version" classname="../docs/cli_features\A120_Then_Get_String.md" time="0.026943000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A130_Successfully_Keyword.md" tests="7" failures="0" errors="0" skipped="0" time="2.131020000">
-    <testcase name="*when I successfully run* a command with successful run" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.011461300"/>
-    <testcase name="*when I successfully run* a command with a wrong command line, returns an error status" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.115309900"/>
-    <testcase name="*when I run* a command with a wrong command line" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.010091800"/>
-    <testcase name="*when I successfully run* an interactive command that finally exits cleanly" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.406253700"/>
-    <testcase name="*when I successfully run* an interactive command that finally fails" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.592920600"/>
-    <testcase name="the deferred failure is reported before the next step" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.586276800"/>
-    <testcase name="successfully run, then an explicit no error check" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.405882400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A140_Unordered_Keyword.md" tests="7" failures="0" errors="0" skipped="0" time="0.305743100">
-    <testcase name="&quot;I get&quot; without the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.120886000"/>
-    <testcase name="same &quot;I get&quot; with the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.010475900"/>
-    <testcase name="same &quot;I get&quot; with the deprecated unordered adjective" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.013468700"/>
-    <testcase name="&quot;contains&quot; without the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.123765000"/>
-    <testcase name="same &quot;contains&quot; with the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.009389600"/>
-    <testcase name="same &quot;contains&quot; with the deprecated unordered adjective" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.021576300"/>
-    <testcase name="order combines with the masking patterns" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.000581100"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A150_Background_Keyword.md" tests="4" failures="0" errors="0" skipped="0" time="0.004314000">
-    <testcase name="lets erase what was created by previous background runs" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000254200"/>
-    <testcase name="Two Background executed" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000061500"/>
-    <testcase name="lets erase once more what was created by previous background runs" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000224200"/>
-    <testcase name="only first background should apply" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000059900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A160_Ignoring_Blank_Lines.md" tests="5" failures="0" errors="0" skipped="0" time="0.648270200">
-    <testcase name="some obvious tests" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.000281100"/>
-    <testcase name="default behavior, non sensible to blank lines" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.205857900"/>
-    <testcase name="with --exact_match, sensible to blank lines" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.220145800"/>
-    <testcase name="with --exact_match and --ignore_blank_lines, non sensible to blank lines 1/2" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.108193000"/>
-    <testcase name="with --exact_match and --ignore_blank_lines, non sensible to blank lines 2/2" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.108711300"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A170_File_vs_File_Name.md" tests="3" failures="0" errors="0" skipped="0" time="0.022288400">
-    <testcase name="&quot;Then I get file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.011669700"/>
-    <testcase name="&quot;Then output is | contains | does not contain file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.008334700"/>
-    <testcase name="&quot;Then file is | contains | does not contain file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.000229300"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A190_Run.md" tests="4" failures="0" errors="0" skipped="1" time="0.246148100">
-    <testcase name="the command relative path is given" classname="../docs/cli_features\A190_Run.md" time="0.113087100"/>
-    <testcase name="the command is in the PATH" classname="../docs/cli_features\A190_Run.md" time="0.031440600"/>
-    <testcase name="command not found" classname="../docs/cli_features\A190_Run.md" time="0.099490800"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A195_Run_Or.md" tests="5" failures="0" errors="0" skipped="0" time="0.698184300">
-    <testcase name="normal use case" classname="../docs/cli_features\A195_Run_Or.md" time="0.147434300"/>
-    <testcase name="The last command does not meet expectation (test should fail)" classname="../docs/cli_features\A195_Run_Or.md" time="0.147197200"/>
-    <testcase name="Missing command before &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.141038800"/>
-    <testcase name="Missing command after &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.118665900"/>
-    <testcase name="Two consecutive &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.141461300"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A200_Regexp.md" tests="5" failures="0" errors="0" skipped="0" time="0.270719400">
-    <testcase name="version number match" classname="../docs/cli_features\A200_Regexp.md" time="0.009125800"/>
-    <testcase name="version number mismatch" classname="../docs/cli_features\A200_Regexp.md" time="0.127252000"/>
-    <testcase name="Test of &quot;output does not match&quot;" classname="../docs/cli_features\A200_Regexp.md" time="0.008235700"/>
-    <testcase name="Test of &quot;output does not match&quot; that indeed matches" classname="../docs/cli_features\A200_Regexp.md" time="0.123355900"/>
-    <testcase name="test of &quot;file match&quot;" classname="../docs/cli_features\A200_Regexp.md" time="0.000510900"/>
-  </testsuite>
-  <testsuite name="" tests="8" failures="0" errors="0" skipped="0" time="1.136669100">
-    <testcase name="Human match" classname="" time="0.203963400"/>
-    <testcase name="exact match" classname="" time="0.125223700"/>
-    <testcase name="exact match except for casing" classname="" time="0.116941000"/>
-    <testcase name="exact match except for casing and blank lines" classname="" time="0.115665599"/>
-    <testcase name="human match ignores CR at line ends" classname="" time="0.114569301"/>
-    <testcase name="exact match is sensitive to CR at line ends" classname="" time="0.110741000"/>
-    <testcase name="an (ignoring casing) clause agreeing with the human match default" classname="" time="0.119004900"/>
-    <testcase name="an (ignoring casing) clause contradicting --exact_match is ignored and warns" classname="" time="0.109976100"/>
-  </testsuite>
-  <testsuite name="" tests="2" failures="0" errors="0" skipped="0" time="2.780601800">
-    <testcase name="gcc version?" classname="" time="0.168372800"/>
-    <testcase name="compiling and executing an hello word" classname="" time="2.610227600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A230_select_exclude_include.md" tests="9" failures="0" errors="0" skipped="0" time="1.165036000">
-    <testcase name="no filtering" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.141695400"/>
-    <testcase name="step filtering" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.125340200"/>
-    <testcase name="step selection" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.125278000"/>
-    <testcase name="Selecting a scenario" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.156387700"/>
-    <testcase name="selection is empty" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.109308800"/>
-    <testcase name="Selecting a Background only" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.109576100"/>
-    <testcase name="Select followed by an exclude" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.139459300"/>
-    <testcase name="scenario Excluded followed by an include of a step inside" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.141521400"/>
-    <testcase name="Exclude by file name" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.108786000"/>
-  </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.012770100">
-    <testcase name="Running something in postcondition" classname="" time="0.010839600"/>
-  </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.018099200">
-    <testcase name="Checking that a command fails" classname="" time="0.016315900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A260_Then_Exit_Code_Is.md" tests="5" failures="0" errors="0" skipped="0" time="0.275876200">
-    <testcase name="exit code of a successful command" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.007671400"/>
-    <testcase name="exit code of a failing command" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.015813000"/>
-    <testcase name="the exit code of the last command is checked" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.031271100"/>
-    <testcase name="wrong exit code" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.115144400"/>
-    <testcase name="the code must be an integer" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.103699000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A270_Then_Error_Output.md" tests="8" failures="0" errors="0" skipped="0" time="0.343238300">
-    <testcase name="error message on the error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.010444500"/>
-    <testcase name="nothing on the error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.016279700"/>
-    <testcase name="error output contains and does not contain" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.031706900"/>
-    <testcase name="error output in a code block" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.015476000"/>
-    <testcase name="without error output step, the outputs stay merged" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.015016500"/>
-    <testcase name="wrong error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.125121500"/>
-    <testcase name="the error output is not" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.015745200"/>
-    <testcase name="failed &quot;the error output is not&quot;" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.110529200"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A280_Given_Environment_Variable.md" tests="6" failures="0" errors="0" skipped="0" time="0.202503900">
-    <testcase name="set a variable" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.010938500"/>
-    <testcase name="the variable is back to its previous state" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.008294800"/>
-    <testcase name="unset a variable" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.007807000"/>
-    <testcase name="the unset variable is back" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.015083100"/>
-    <testcase name="set twice in the same scenario" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.015848700"/>
-    <testcase name="variable set in a background" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.142076000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A290_When_I_Type_Or_Enter.md" tests="5" failures="0" errors="0" skipped="0" time="1.579491800">
-    <testcase name="answering a key prompt with type" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.386542100"/>
-    <testcase name="refusing with type" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.266889300"/>
-    <testcase name="several inputs in a row" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.423292600"/>
-    <testcase name="answering a line prompt with enter" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.391651800"/>
-    <testcase name="enter without a running command" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.108668800"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A300_Ignoring.md" tests="23" failures="0" errors="0" skipped="0" time="0.986679799">
-    <testcase name="a time tag in the output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.010394900"/>
-    <testcase name="a time tag in the error output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.015228800"/>
-    <testcase name="the common clock, date and date-time formats are ignored" classname="../docs/cli_features\A300_Ignoring.md" time="0.000709500"/>
-    <testcase name="only the file name is checked, not the directory" classname="../docs/cli_features\A300_Ignoring.md" time="0.013584700"/>
-    <testcase name="a differing file name fails, differing directories do not" classname="../docs/cli_features\A300_Ignoring.md" time="0.114594900"/>
-    <testcase name="a Windows and a Unix print of the same path compare equal" classname="../docs/cli_features\A300_Ignoring.md" time="0.000762700"/>
-    <testcase name="mixed syntaxes of the same path compare equal" classname="../docs/cli_features\A300_Ignoring.md" time="0.000788600"/>
-    <testcase name="a differing path still fails" classname="../docs/cli_features\A300_Ignoring.md" time="0.115302000"/>
-    <testcase name="URL colons and clock times are not drive prefixes" classname="../docs/cli_features\A300_Ignoring.md" time="0.000693000"/>
-    <testcase name="a regexp combines with path syntax, and sees the rewritten text" classname="../docs/cli_features\A300_Ignoring.md" time="0.000622400"/>
-    <testcase name="a differing stable part still fails" classname="../docs/cli_features\A300_Ignoring.md" time="0.112608300"/>
-    <testcase name="time and dir combine on one step" classname="../docs/cli_features\A300_Ignoring.md" time="0.024648200"/>
-    <testcase name="a time tag does not fail a contains check" classname="../docs/cli_features\A300_Ignoring.md" time="0.009102500"/>
-    <testcase name="version number does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.099700000"/>
-    <testcase name="a time tag missing on the actual side fails and warns" classname="../docs/cli_features\A300_Ignoring.md" time="0.108098300"/>
-    <testcase name="the clause on a non comparison step is an error" classname="../docs/cli_features\A300_Ignoring.md" time="0.099762800"/>
-    <testcase name="a duration may vary" classname="../docs/cli_features\A300_Ignoring.md" time="0.008674100"/>
-    <testcase name="a source location in the output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.000630100"/>
-    <testcase name="a locator in the GNAT style is masked as well" classname="../docs/cli_features\A300_Ignoring.md" time="0.000596400"/>
-    <testcase name="a duration is not mistaken for a location" classname="../docs/cli_features\A300_Ignoring.md" time="0.000593000"/>
-    <testcase name="a regexp combines with a named pattern" classname="../docs/cli_features\A300_Ignoring.md" time="0.011265800"/>
-    <testcase name="a regexp matching nothing on the actual side fails and warns" classname="../docs/cli_features\A300_Ignoring.md" time="0.109710600"/>
-    <testcase name="an illegal regexp in the clause is an error" classname="../docs/cli_features\A300_Ignoring.md" time="0.108756000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A310_Run_Shell.md" tests="20" failures="0" errors="0" skipped="8" time="4.463450700">
-    <testcase name="successfully run shell" classname="../docs/cli_features\A310_Run_Shell.md" time="0.025797199"/>
-    <testcase name="shell redirections are interpreted by the shell" classname="../docs/cli_features\A310_Run_Shell.md" time="0.015584200"/>
-    <testcase name="shell redirections on Windows (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.015501600"/>
-    <testcase name="no warning on shell metacharacters in a shell step" classname="../docs/cli_features\A310_Run_Shell.md" time="0.109349600"/>
-    <testcase name="run shell with alternatives" classname="../docs/cli_features\A310_Run_Shell.md" time="0.141623100"/>
-    <testcase name="successfully run shell with alternatives" classname="../docs/cli_features\A310_Run_Shell.md" time="0.140352800"/>
-    <testcase name="the run qualifiers are position independent" classname="../docs/cli_features\A310_Run_Shell.md" time="0.124949299"/>
-    <testcase name="warning on an inapplicable qualifier" classname="../docs/cli_features\A310_Run_Shell.md" time="0.123916801"/>
-    <testcase name="invalid shell on the command line" classname="../docs/cli_features\A310_Run_Shell.md" time="0.046921501"/>
-    <testcase name="the cmd shell is set on the command line (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.125977501"/>
-    <testcase name="the powershell shell is set on the command line (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="3.209788301"/>
-    <testcase name="the pwsh shell is set on the command line (needs_pwsh)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.379449600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\A320_Backend_Selection.md" tests="3" failures="0" errors="0" skipped="0" time="0.285520200">
-    <testcase name="a GUI step without any backend aborts with a selection hint" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.120107900"/>
-    <testcase name="a missing backend executable gives an install hint" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.063285300"/>
-    <testcase name="explain rebuilds a GUI document with no backend" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.099925500"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B010_Deleting_created_files.md" tests="10" failures="0" errors="0" skipped="0" time="1.561025200">
-    <testcase name="run without --cleanup" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.105446700"/>
-    <testcase name="run with --cleanup" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.101957300"/>
-    <testcase name="run with --cleanup leaves what the tested command created" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.139734700"/>
-    <testcase name="run with --cleanup=full removes what the tested command created" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.155693500"/>
-    <testcase name="--cleanup=full keeps pre-existing files" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.162088000"/>
-    <testcase name="--cleanup=full removal refused on a non interactive stdin" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.119453600"/>
-    <testcase name="--cleanup=full removes a pre-existing file with the expected content" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.123419400"/>
-    <testcase name="--cleanup=full removes a file overwritten with --yes" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.109352400"/>
-    <testcase name="a refused overwrite keeps the pre-existing file" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.468777800"/>
-    <testcase name="a non interactive run refuses the overwrite and keeps the file" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.062138400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B020_Exec_dir.md" tests="2" failures="0" errors="0" skipped="0" time="0.232089700">
-    <testcase name="Lets run &quot;create_tree.md&quot; in the current dir" classname="../docs/cli_features\B020_Exec_dir.md" time="0.120161700"/>
-    <testcase name="Lets run &quot;create_tree.md&quot; in ./dir2" classname="../docs/cli_features\B020_Exec_dir.md" time="0.108901300"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B030_File_creation_in_Given_steps.md" tests="9" failures="0" errors="0" skipped="0" time="2.765499500">
-    <testcase name="a required file does not exist" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.017297600"/>
-    <testcase name="&quot;Given there is no&quot;, when there actually is, should erase the file" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.000418700"/>
-    <testcase name="erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.437210200"/>
-    <testcase name="erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.480206800"/>
-    <testcase name="erasing refused on a non interactive stdin" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.062404200"/>
-    <testcase name="directory tree erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.438025400"/>
-    <testcase name="directory tree erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.465930500"/>
-    <testcase name="new directory erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.450948700"/>
-    <testcase name="new directory erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.409805500"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B040_Find_scenarios.md" tests="6" failures="0" errors="0" skipped="0" time="0.715143400">
-    <testcase name="no file or dir on the command line" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.117499100"/>
-    <testcase name="running all scenarios in dir1" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.123356200"/>
-    <testcase name="running multiple scenarios given on command line" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.124090000"/>
-    <testcase name="running scenarios in a tree thanks to `-r`" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.113438100"/>
-    <testcase name="error msg when trying to run scenarios, but none found in given directories" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.117611500"/>
-    <testcase name="empty list file on list_files if there is no scenario in given directories" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.108563100"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B050_Strict_gherkin.md" tests="1" failures="0" errors="0" skipped="0" time="0.311526900">
-    <testcase name="Multiple When in a scenario" classname="../docs/cli_features\B050_Strict_gherkin.md" time="0.309250600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B060_Return_code_on_test_failure.md" tests="3" failures="0" errors="0" skipped="0" time="0.358025300">
-    <testcase name="return code on test success" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.105569000"/>
-    <testcase name="return code when the test fail" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.125710400"/>
-    <testcase name="return code when one fail and the other succeed" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.124563900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B080_Keep_Going.md" tests="6" failures="0" errors="0" skipped="0" time="0.757417500">
-    <testcase name="scenario_with_syntax_error run without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.121419700"/>
-    <testcase name="scenario_with_syntax_error run with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.132083000"/>
-    <testcase name="scenario_with_assertion_error run without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.134100800"/>
-    <testcase name="scenario_with_assertion_error run with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.155470600"/>
-    <testcase name="explain scenario_with_syntax_error without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.110264400"/>
-    <testcase name="explain scenario_with_syntax_error with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.099077500"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B090_tmp_dir.md" tests="4" failures="0" errors="0" skipped="0" time="0.531993900">
-    <testcase name="Current dir, no cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.131508800"/>
-    <testcase name="Current dir, with cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.139983100"/>
-    <testcase name="Within dir1, no cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.131259200"/>
-    <testcase name="Within dir1, with cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.124886600"/>
-  </testsuite>
-  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="0.383708600">
-    <testcase name="default mode run" classname="" time="0.129743200"/>
-    <testcase name="verbose mode run" classname="" time="0.125863400"/>
-    <testcase name="failing run names the failed scenarios" classname="" time="0.124433900"/>
-  </testsuite>
-  <testsuite name="" tests="4" failures="0" errors="0" skipped="0" time="0.437193900">
-    <testcase name="full comparison with no error" classname="" time="0.000158900"/>
-    <testcase name="full comparison with error in the middle of the file" classname="" time="0.105227500"/>
-    <testcase name="full comparison with blank lines on the left and on the right" classname="" time="0.218538500"/>
-    <testcase name="full comparison with an inserted line" classname="" time="0.109742600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B110_Spawn.md" tests="2" failures="0" errors="0" skipped="2" time="0.001847800">
-  </testsuite>
-  <testsuite name="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" tests="5" failures="0" errors="0" skipped="2" time="0.353927100">
-    <testcase name="warning when a command contains a pipe" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.132131100"/>
-    <testcase name="warning also displayed by bbt explain" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.109343300"/>
-    <testcase name="no warning on a quoted metacharacter in bbt explain" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.110437200"/>
-  </testsuite>
-  <testsuite name="" tests="5" failures="0" errors="0" skipped="0" time="0.767321300">
-    <testcase name="Quiet mode run" classname="" time="0.182886300"/>
-    <testcase name="Default mode run" classname="" time="0.157734600"/>
-    <testcase name="Verbose mode run" classname="" time="0.163014300"/>
-    <testcase name="Normal mode with an error" classname="" time="0.134041300"/>
-    <testcase name="Quiet mode with an error" classname="" time="0.125659400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B130_Cmd_Line_Help.md" tests="12" failures="0" errors="0" skipped="0" time="1.395101700">
-    <testcase name="filtering help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.121069400"/>
-    <testcase name="matching help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.099990400"/>
-    <testcase name="ignoring help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.118834600"/>
-    <testcase name="others help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.110820600"/>
-    <testcase name="On_All help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.142434400"/>
-    <testcase name="tutorial generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.123049900"/>
-    <testcase name="example generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.115966600"/>
-    <testcase name="grammar generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.135467900"/>
-    <testcase name="listing keywords" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.110133600"/>
-    <testcase name="calling bbt without parameter or with -h put the normal help 1/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.109742800"/>
-    <testcase name="calling bbt without parameter or with -h put the normal help 2/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.099501700"/>
-    <testcase name="calling bbt without parameter or with -h put the normal help 3/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.104314800"/>
-  </testsuite>
-  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="1.031544700">
-    <testcase name="Successful run index file" classname="" time="0.517709899"/>
-    <testcase name="Unsuccessful run index file" classname="" time="0.385993900"/>
-    <testcase name="index links use web separators" classname="" time="0.125039600"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B150_Deprecated_Options.md" tests="2" failures="0" errors="0" skipped="0" time="0.263888900">
-    <testcase name="--output option" classname="../docs/cli_features\B150_Deprecated_Options.md" time="0.136100000"/>
-    <testcase name="-sb and --status_bar options" classname="../docs/cli_features\B150_Deprecated_Options.md" time="0.125720700"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B160_JUnit_XML_Export.md" tests="5" failures="0" errors="0" skipped="1" time="0.516296499">
-    <testcase name="1 : Basic file with only a single scenario" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.121262200"/>
-    <testcase name="1: both scenario are run" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.131604900"/>
-    <testcase name="2 : one scenario is skipped" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.125512300"/>
-    <testcase name="Test XML escaping with special characters" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.134819900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B170_Explain.md" tests="19" failures="0" errors="0" skipped="0" time="2.254769500">
-    <testcase name="explain elements other than steps" classname="../docs/cli_features\B170_Explain.md" time="0.120959399"/>
-    <testcase name="explain action Setup_No_File" classname="../docs/cli_features\B170_Explain.md" time="0.109691399"/>
-    <testcase name="explain action Setup_No_Dir" classname="../docs/cli_features\B170_Explain.md" time="0.099514600"/>
-    <testcase name="explain action Check_File_Existence" classname="../docs/cli_features\B170_Explain.md" time="0.120142901"/>
-    <testcase name="explain action Check_Dir_Existence" classname="../docs/cli_features\B170_Explain.md" time="0.124239599"/>
-    <testcase name="explain action Erase_And_Create" classname="../docs/cli_features\B170_Explain.md" time="0.109071000"/>
-    <testcase name="explain action Create_If_None" classname="../docs/cli_features\B170_Explain.md" time="0.110268300"/>
-    <testcase name="explain action Run" classname="../docs/cli_features\B170_Explain.md" time="0.115237401"/>
-    <testcase name="explain action Run_Without_Error" classname="../docs/cli_features\B170_Explain.md" time="0.119124700"/>
-    <testcase name="explain action Check_No_File" classname="../docs/cli_features\B170_Explain.md" time="0.109384200"/>
-    <testcase name="explain action Check_No_Dir" classname="../docs/cli_features\B170_Explain.md" time="0.100191800"/>
-    <testcase name="explain action Error_Return_Code and No_Error_Return_Code" classname="../docs/cli_features\B170_Explain.md" time="0.119898300"/>
-    <testcase name="explain action Output_Is" classname="../docs/cli_features\B170_Explain.md" time="0.108555500"/>
-    <testcase name="explain action Output_Contains and Output_Does_Not_Contain" classname="../docs/cli_features\B170_Explain.md" time="0.109075300"/>
-    <testcase name="explain action Output|File_Matches and Output|File_Does_Not_Match" classname="../docs/cli_features\B170_Explain.md" time="0.109139400"/>
-    <testcase name="explain action File_Is and File_Is_Not" classname="../docs/cli_features\B170_Explain.md" time="0.109958600"/>
-    <testcase name="explain action File_Contains and File_Does_Not_Contain" classname="../docs/cli_features\B170_Explain.md" time="0.110138000"/>
-    <testcase name="explain action No_Output" classname="../docs/cli_features\B170_Explain.md" time="0.114995100"/>
-    <testcase name="explain Invalid Step" classname="../docs/cli_features\B170_Explain.md" time="0.229056000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B180_Ignored_Files.md" tests="1" failures="0" errors="0" skipped="0" time="0.122110500">
-    <testcase name="Checking that the index file is ignored" classname="../docs/cli_features\B180_Ignored_Files.md" time="0.119620100"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B190_Clean_Error_When_No_Output.md" tests="1" failures="0" errors="0" skipped="0" time="0.122671600">
-    <testcase name="check the output of a command that does not exist" classname="../docs/cli_features\B190_Clean_Error_When_No_Output.md" time="0.120778000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B200_Scenario_Timeout.md" tests="3" failures="0" errors="0" skipped="0" time="2.456075000">
-    <testcase name="a hanging command fails the scenario on timeout" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="1.138365300"/>
-    <testcase name="the deferred exit status check waits no more than the timeout" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="1.126334600"/>
-    <testcase name="the duration is a number of seconds, with an optional unit" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="0.189192700"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\B210_Status_Bar.md" tests="6" failures="0" errors="0" skipped="0" time="0.719542100">
-    <testcase name="backgrounds are not counted" classname="../docs/cli_features\B210_Status_Bar.md" time="0.136669200"/>
-    <testcase name="filtered scenarios are counted" classname="../docs/cli_features\B210_Status_Bar.md" time="0.110216600"/>
-    <testcase name="the normal output is preserved" classname="../docs/cli_features\B210_Status_Bar.md" time="0.125067100"/>
-    <testcase name="the bar is disabled when the standard output is not a terminal" classname="../docs/cli_features\B210_Status_Bar.md" time="0.116190700"/>
-    <testcase name="--no_tty disables the bar and wins over --force_status_bar" classname="../docs/cli_features\B210_Status_Bar.md" time="0.072343100"/>
-    <testcase name="the failure stays visible" classname="../docs/cli_features\B210_Status_Bar.md" time="0.156471200"/>
-  </testsuite>
-  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="0.358432800">
-    <testcase name="No step test A" classname="" time="0.110847800"/>
-    <testcase name="No step test B" classname="" time="0.119726600"/>
-    <testcase name="No scenario in Feature" classname="" time="0.125730900"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C030_Markdown_syntax.md" tests="3" failures="0" errors="0" skipped="0" time="1.172360000">
-    <testcase name="Heading variations" classname="../docs/cli_features\C030_Markdown_syntax.md" time="0.950393200"/>
-    <testcase name="Missing heading marker" classname="../docs/cli_features\C030_Markdown_syntax.md" time="0.109050700"/>
-    <testcase name="Steps using [Emphasis and strong emphasis](https://spec.commonmark.org/0.31.2/#emphasis-and-strong-emphasis)" classname="../docs/cli_features\C030_Markdown_syntax.md" time="0.110619300"/>
-  </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.152763200">
-    <testcase name="Missing tittle in scenario, background and feature" classname="" time="0.150860400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C050_Step_marker.md" tests="1" failures="0" errors="0" skipped="0" time="0.091711500">
-    <testcase name="Different markers within the scenario" classname="../docs/cli_features\C050_Step_marker.md" time="0.089801700"/>
-  </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.139826800">
-    <testcase name="Code fenced blocks" classname="" time="0.137923400"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C070_missing_code_block.md" tests="4" failures="0" errors="0" skipped="0" time="0.575650800">
-    <testcase name="Code block missing at the end of the file" classname="../docs/cli_features\C070_missing_code_block.md" time="0.120940700"/>
-    <testcase name="Code block missing while reaching next step" classname="../docs/cli_features\C070_missing_code_block.md" time="0.123958300"/>
-    <testcase name="Code block missing while reaching next scenario" classname="../docs/cli_features\C070_missing_code_block.md" time="0.110639900"/>
-    <testcase name="Closing code block mark missing" classname="../docs/cli_features\C070_missing_code_block.md" time="0.217830200"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C080_missing_scenario.md" tests="2" failures="0" errors="0" skipped="0" time="0.216566500">
-    <testcase name="Steps without scenario header" classname="../docs/cli_features\C080_missing_scenario.md" time="0.120467700"/>
-    <testcase name="Empty file" classname="../docs/cli_features\C080_missing_scenario.md" time="0.093948700"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C090_GNU_Error_Msg_Format.md" tests="1" failures="0" errors="0" skipped="0" time="0.171277500">
-    <testcase name="" classname="../docs/cli_features\C090_GNU_Error_Msg_Format.md" time="0.169512300"/>
-  </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.114389500">
-    <testcase name="Detection of ambiguous use of multiple recognized verbs in the same Step" classname="" time="0.112518200"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C120_Ill_Formated_Steps.md" tests="1" failures="0" errors="0" skipped="0" time="0.149173800">
-    <testcase name="" classname="../docs/cli_features\C120_Ill_Formated_Steps.md" time="0.147132000"/>
-  </testsuite>
-  <testsuite name="../docs/cli_features\C140_Special_Markdown_Constructs.md" tests="1" failures="0" errors="0" skipped="0" time="0.137483800">
-    <testcase name="tables and diagrams with Gherkin-like content" classname="../docs/cli_features\C140_Special_Markdown_Constructs.md" time="0.135658900"/>
+<testsuites name="features_results" tests="303" failures="0" errors="0" skipped="16" time="1.814739700">
+  <testsuite name="../docs/cli_features\A005_Given.md" tests="10" failures="0" errors="0" skipped="0" time="1.814739700">
+    <testcase name="Checking that there is no file or dir" classname="../docs/cli_features\A005_Given.md" time="0.000230800"/>
+    <testcase name="Checking that there is some dir" classname="../docs/cli_features\A005_Given.md" time="0.000247300"/>
+    <testcase name="An existing directory is kept as is" classname="../docs/cli_features\A005_Given.md" time="0.000356700"/>
+    <testcase name="Checking that there is a file with some content" classname="../docs/cli_features\A005_Given.md" time="0.000408900"/>
+    <testcase name="Creating a file with some content" classname="../docs/cli_features\A005_Given.md" time="0.000365000"/>
+    <testcase name="An existing file with the expected content is just a leftover" classname="../docs/cli_features\A005_Given.md" time="0.130808400"/>
+    <testcase name="An existing file with a different content is replaced with --yes" classname="../docs/cli_features\A005_Given.md" time="0.110943300"/>
+    <testcase name="Replacing confirmed by a typed key" classname="../docs/cli_features\A005_Given.md" time="0.479848900"/>
+    <testcase name="Replacing refused by a typed key" classname="../docs/cli_features\A005_Given.md" time="0.513644300"/>
+    <testcase name="The current match mode drives the comparison" classname="../docs/cli_features\A005_Given.md" time="0.574492700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A006_Given_Executable_File.md" tests="2" failures="0" errors="0" skipped="2" time="0.001766500">
+  </testsuite>
+  <testsuite name="../docs/cli_features\A010_Then_Contains_Code_Span.md" tests="3" failures="0" errors="0" skipped="0" time="0.028207600">
+    <testcase name="test on a string output" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.017233800"/>
+    <testcase name="test on a multiline output" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.008695101"/>
+    <testcase name="test on a file" classname="../docs/cli_features\A010_Then_Contains_Code_Span.md" time="0.000351500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A020_Then_Contains_Code_Block.md" tests="2" failures="0" errors="0" skipped="0" time="0.105450901">
+    <testcase name="test the standard output" classname="../docs/cli_features\A020_Then_Contains_Code_Block.md" time="0.000743201"/>
+    <testcase name="compare with an existing file" classname="../docs/cli_features\A020_Then_Contains_Code_Block.md" time="0.102698500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A030_Then_Does_Not_Contain.md" tests="6" failures="0" errors="0" skipped="0" time="0.562181600">
+    <testcase name="Successful checks" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.021190400"/>
+    <testcase name="Failed &quot;output doesn&apos;t contain&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.133824800"/>
+    <testcase name="Failed &quot;file doesn&apos;t contain&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.118938600"/>
+    <testcase name="Successful &quot;output is not&quot; check" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.010456600"/>
+    <testcase name="Failed &quot;output is not&quot;" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.131548400"/>
+    <testcase name="a negation word on a non negatable step warns" classname="../docs/cli_features\A030_Then_Does_Not_Contain.md" time="0.142533500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A040_Example_Keyword.md" tests="2" failures="0" errors="0" skipped="0" time="0.019020800">
+    <testcase name="NOK return code" classname="../docs/cli_features\A040_Example_Keyword.md" time="0.008260300"/>
+    <testcase name="NOK return code" classname="../docs/cli_features\A040_Example_Keyword.md" time="0.009018100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A050_Then_File_Is_Code_Block.md" tests="2" failures="0" errors="0" skipped="0" time="0.103082300">
+    <testcase name="file is as expected" classname="../docs/cli_features\A050_Then_File_Is_Code_Block.md" time="0.000379000"/>
+    <testcase name="file is not as expected" classname="../docs/cli_features\A050_Then_File_Is_Code_Block.md" time="0.100772100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" tests="2" failures="0" errors="0" skipped="0" time="0.171237700">
+    <testcase name="test on a single line file" classname="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" time="0.027670800"/>
+    <testcase name="adding a second line to the file, so the same test should fail" classname="../docs/cli_features\A060_Then_File_Equal_Code_Span.md" time="0.141581100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A065_Then_File_Equal_File.md" tests="3" failures="0" errors="0" skipped="0" time="0.123306800">
+    <testcase name="test `is equal to file` form" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.000719500"/>
+    <testcase name="test `is equal to file` when files are *not* equal" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.119721200"/>
+    <testcase name="test the negative form `is not equal to file`" classname="../docs/cli_features\A065_Then_File_Equal_File.md" time="0.000486000"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A070_Then_Get_Code_Span.md" tests="2" failures="0" errors="0" skipped="0" time="0.020371500">
+    <testcase name="asking for sut help" classname="../docs/cli_features\A070_Then_Get_Code_Span.md" time="0.009770300"/>
+    <testcase name="causing an sut error with a long explanation" classname="../docs/cli_features\A070_Then_Get_Code_Span.md" time="0.008931300"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A080_Then_Output_Equal_To_File.md" tests="1" failures="0" errors="0" skipped="0" time="0.010677800">
+    <testcase name="test `output is equal` keyword" classname="../docs/cli_features\A080_Then_Output_Equal_To_File.md" time="0.008802600"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A090_Then_Get_Error.md" tests="2" failures="0" errors="0" skipped="0" time="0.024882200">
+    <testcase name="NOK return code" classname="../docs/cli_features\A090_Then_Get_Error.md" time="0.008964800"/>
+    <testcase name="OK return code" classname="../docs/cli_features\A090_Then_Get_Error.md" time="0.013689900"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A100_Then_Get_Stderr.md" tests="1" failures="0" errors="0" skipped="0" time="0.010146500">
+    <testcase name="missing file name" classname="../docs/cli_features\A100_Then_Get_Stderr.md" time="0.008584600"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A110_Then_No_Output.md" tests="2" failures="0" errors="0" skipped="0" time="0.144383700">
+    <testcase name="silent operation" classname="../docs/cli_features\A110_Then_No_Output.md" time="0.008539300"/>
+    <testcase name="silent operation expected, but there is an output" classname="../docs/cli_features\A110_Then_No_Output.md" time="0.134092700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A120_Then_Get_String.md" tests="1" failures="0" errors="0" skipped="0" time="0.015731500">
+    <testcase name="asking for sut version" classname="../docs/cli_features\A120_Then_Get_String.md" time="0.014029900"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A130_Successfully_Keyword.md" tests="7" failures="0" errors="0" skipped="0" time="2.125769100">
+    <testcase name="*when I successfully run* a command with successful run" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.008880900"/>
+    <testcase name="*when I successfully run* a command with a wrong command line, returns an error status" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.132890700"/>
+    <testcase name="*when I run* a command with a wrong command line" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.009508800"/>
+    <testcase name="*when I successfully run* an interactive command that finally exits cleanly" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.463799500"/>
+    <testcase name="*when I successfully run* an interactive command that finally fails" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.562341100"/>
+    <testcase name="the deferred failure is reported before the next step" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.534830300"/>
+    <testcase name="successfully run, then an explicit no error check" classname="../docs/cli_features\A130_Successfully_Keyword.md" time="0.410447000"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A140_Unordered_Keyword.md" tests="7" failures="0" errors="0" skipped="0" time="0.320983700">
+    <testcase name="&quot;I get&quot; without the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.121067500"/>
+    <testcase name="same &quot;I get&quot; with the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.009638300"/>
+    <testcase name="same &quot;I get&quot; with the deprecated unordered adjective" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.020757500"/>
+    <testcase name="&quot;contains&quot; without the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.126544400"/>
+    <testcase name="same &quot;contains&quot; with the clause" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.015484200"/>
+    <testcase name="same &quot;contains&quot; with the deprecated unordered adjective" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.021525700"/>
+    <testcase name="order combines with the masking patterns" classname="../docs/cli_features\A140_Unordered_Keyword.md" time="0.000482600"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A150_Background_Keyword.md" tests="4" failures="0" errors="0" skipped="0" time="0.003901200">
+    <testcase name="lets erase what was created by previous background runs" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000232900"/>
+    <testcase name="Two Background executed" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000051600"/>
+    <testcase name="lets erase once more what was created by previous background runs" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000169800"/>
+    <testcase name="only first background should apply" classname="../docs/cli_features\A150_Background_Keyword.md" time="0.000054800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A160_Ignoring_Blank_Lines.md" tests="5" failures="0" errors="0" skipped="0" time="0.634874500">
+    <testcase name="some obvious tests" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.000332800"/>
+    <testcase name="default behavior, non sensible to blank lines" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.198812500"/>
+    <testcase name="with --exact_match, sensible to blank lines" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.235658000"/>
+    <testcase name="with --exact_match and --ignore_blank_lines, non sensible to blank lines 1/2" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.100667800"/>
+    <testcase name="with --exact_match and --ignore_blank_lines, non sensible to blank lines 2/2" classname="../docs/cli_features\A160_Ignoring_Blank_Lines.md" time="0.093424800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A170_File_vs_File_Name.md" tests="3" failures="0" errors="0" skipped="0" time="0.039938500">
+    <testcase name="&quot;Then I get file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.021856100"/>
+    <testcase name="&quot;Then output is | contains | does not contain file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.016088800"/>
+    <testcase name="&quot;Then file is | contains | does not contain file&quot; form" classname="../docs/cli_features\A170_File_vs_File_Name.md" time="0.000186100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A190_Run.md" tests="4" failures="0" errors="0" skipped="1" time="0.250565100">
+    <testcase name="the command relative path is given" classname="../docs/cli_features\A190_Run.md" time="0.111987800"/>
+    <testcase name="the command is in the PATH" classname="../docs/cli_features\A190_Run.md" time="0.025524600"/>
+    <testcase name="command not found" classname="../docs/cli_features\A190_Run.md" time="0.111101100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A195_Run_Or.md" tests="5" failures="0" errors="0" skipped="0" time="0.709003700">
+    <testcase name="normal use case" classname="../docs/cli_features\A195_Run_Or.md" time="0.144602800"/>
+    <testcase name="The last command does not meet expectation (test should fail)" classname="../docs/cli_features\A195_Run_Or.md" time="0.167304000"/>
+    <testcase name="Missing command before &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.157679100"/>
+    <testcase name="Missing command after &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.094649400"/>
+    <testcase name="Two consecutive &quot;or&quot;" classname="../docs/cli_features\A195_Run_Or.md" time="0.142334100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A200_Regexp.md" tests="5" failures="0" errors="0" skipped="0" time="0.281114700">
+    <testcase name="version number match" classname="../docs/cli_features\A200_Regexp.md" time="0.010421700"/>
+    <testcase name="version number mismatch" classname="../docs/cli_features\A200_Regexp.md" time="0.140888500"/>
+    <testcase name="Test of &quot;output does not match&quot;" classname="../docs/cli_features\A200_Regexp.md" time="0.008121300"/>
+    <testcase name="Test of &quot;output does not match&quot; that indeed matches" classname="../docs/cli_features\A200_Regexp.md" time="0.118389700"/>
+    <testcase name="test of &quot;file match&quot;" classname="../docs/cli_features\A200_Regexp.md" time="0.000542900"/>
+  </testsuite>
+  <testsuite name="" tests="8" failures="0" errors="0" skipped="0" time="1.159104700">
+    <testcase name="Human match" classname="" time="0.204728599"/>
+    <testcase name="exact match" classname="" time="0.111863600"/>
+    <testcase name="exact match except for casing" classname="" time="0.111425300"/>
+    <testcase name="exact match except for casing and blank lines" classname="" time="0.111321400"/>
+    <testcase name="human match ignores CR at line ends" classname="" time="0.118022800"/>
+    <testcase name="exact match is sensitive to CR at line ends" classname="" time="0.126943500"/>
+    <testcase name="an (ignoring casing) clause agreeing with the human match default" classname="" time="0.127280200"/>
+    <testcase name="an (ignoring casing) clause contradicting --exact_match is ignored and warns" classname="" time="0.117484700"/>
+  </testsuite>
+  <testsuite name="" tests="2" failures="0" errors="0" skipped="0" time="12.176421700">
+    <testcase name="gcc version?" classname="" time="4.763488100"/>
+    <testcase name="compiling and executing an hello word" classname="" time="7.410219100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A230_select_exclude_include.md" tests="9" failures="0" errors="0" skipped="0" time="1.211300700">
+    <testcase name="no filtering" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.154353600"/>
+    <testcase name="step filtering" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.146782700"/>
+    <testcase name="step selection" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.120436000"/>
+    <testcase name="Selecting a scenario" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.158014400"/>
+    <testcase name="selection is empty" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.108441300"/>
+    <testcase name="Selecting a Background only" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.110051800"/>
+    <testcase name="Select followed by an exclude" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.140752100"/>
+    <testcase name="scenario Excluded followed by an include of a step inside" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.145980500"/>
+    <testcase name="Exclude by file name" classname="../docs/cli_features\A230_select_exclude_include.md" time="0.119352300"/>
+  </testsuite>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.013653300">
+    <testcase name="Running something in postcondition" classname="" time="0.011919700"/>
+  </testsuite>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.030301300">
+    <testcase name="Checking that a command fails" classname="" time="0.028650700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A260_Then_Exit_Code_Is.md" tests="5" failures="0" errors="0" skipped="0" time="0.303541700">
+    <testcase name="exit code of a successful command" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.012027600"/>
+    <testcase name="exit code of a failing command" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.015835400"/>
+    <testcase name="the exit code of the last command is checked" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.047674600"/>
+    <testcase name="wrong exit code" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.125713600"/>
+    <testcase name="the code must be an integer" classname="../docs/cli_features\A260_Then_Exit_Code_Is.md" time="0.100327700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A270_Then_Error_Output.md" tests="8" failures="0" errors="0" skipped="0" time="0.370819200">
+    <testcase name="error message on the error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.021113700"/>
+    <testcase name="nothing on the error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.008186700"/>
+    <testcase name="error output contains and does not contain" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.022657900"/>
+    <testcase name="error output in a code block" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.015611000"/>
+    <testcase name="without error output step, the outputs stay merged" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.008656300"/>
+    <testcase name="wrong error output" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.133583700"/>
+    <testcase name="the error output is not" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.031895900"/>
+    <testcase name="failed &quot;the error output is not&quot;" classname="../docs/cli_features\A270_Then_Error_Output.md" time="0.125948000"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A280_Given_Environment_Variable.md" tests="6" failures="0" errors="0" skipped="0" time="0.233211800">
+    <testcase name="set a variable" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.011532900"/>
+    <testcase name="the variable is back to its previous state" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.008161000"/>
+    <testcase name="unset a variable" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.022767800"/>
+    <testcase name="the unset variable is back" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.015366000"/>
+    <testcase name="set twice in the same scenario" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.015722000"/>
+    <testcase name="variable set in a background" classname="../docs/cli_features\A280_Given_Environment_Variable.md" time="0.157386500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A290_When_I_Type_Or_Enter.md" tests="5" failures="0" errors="0" skipped="0" time="1.731185100">
+    <testcase name="answering a key prompt with type" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.436975000"/>
+    <testcase name="refusing with type" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.299663300"/>
+    <testcase name="several inputs in a row" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.474247400"/>
+    <testcase name="answering a line prompt with enter" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.398213100"/>
+    <testcase name="enter without a running command" classname="../docs/cli_features\A290_When_I_Type_Or_Enter.md" time="0.119860900"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A300_Ignoring.md" tests="23" failures="0" errors="0" skipped="0" time="1.071936200">
+    <testcase name="a time tag in the output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.009554000"/>
+    <testcase name="a time tag in the error output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.009489500"/>
+    <testcase name="the common clock, date and date-time formats are ignored" classname="../docs/cli_features\A300_Ignoring.md" time="0.000581700"/>
+    <testcase name="only the file name is checked, not the directory" classname="../docs/cli_features\A300_Ignoring.md" time="0.021575000"/>
+    <testcase name="a differing file name fails, differing directories do not" classname="../docs/cli_features\A300_Ignoring.md" time="0.125738400"/>
+    <testcase name="a Windows and a Unix print of the same path compare equal" classname="../docs/cli_features\A300_Ignoring.md" time="0.000547300"/>
+    <testcase name="mixed syntaxes of the same path compare equal" classname="../docs/cli_features\A300_Ignoring.md" time="0.000665500"/>
+    <testcase name="a differing path still fails" classname="../docs/cli_features\A300_Ignoring.md" time="0.107349600"/>
+    <testcase name="URL colons and clock times are not drive prefixes" classname="../docs/cli_features\A300_Ignoring.md" time="0.000553400"/>
+    <testcase name="a regexp combines with path syntax, and sees the rewritten text" classname="../docs/cli_features\A300_Ignoring.md" time="0.000456200"/>
+    <testcase name="a differing stable part still fails" classname="../docs/cli_features\A300_Ignoring.md" time="0.123314000"/>
+    <testcase name="time and dir combine on one step" classname="../docs/cli_features\A300_Ignoring.md" time="0.014891200"/>
+    <testcase name="a time tag does not fail a contains check" classname="../docs/cli_features\A300_Ignoring.md" time="0.015216500"/>
+    <testcase name="version number does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.124607500"/>
+    <testcase name="a time tag missing on the actual side fails and warns" classname="../docs/cli_features\A300_Ignoring.md" time="0.126382800"/>
+    <testcase name="the clause on a non comparison step is an error" classname="../docs/cli_features\A300_Ignoring.md" time="0.100651800"/>
+    <testcase name="a duration may vary" classname="../docs/cli_features\A300_Ignoring.md" time="0.025176000"/>
+    <testcase name="a source location in the output does not fail the comparison" classname="../docs/cli_features\A300_Ignoring.md" time="0.000493600"/>
+    <testcase name="a locator in the GNAT style is masked as well" classname="../docs/cli_features\A300_Ignoring.md" time="0.000440800"/>
+    <testcase name="a duration is not mistaken for a location" classname="../docs/cli_features\A300_Ignoring.md" time="0.000419300"/>
+    <testcase name="a regexp combines with a named pattern" classname="../docs/cli_features\A300_Ignoring.md" time="0.012361700"/>
+    <testcase name="a regexp matching nothing on the actual side fails and warns" classname="../docs/cli_features\A300_Ignoring.md" time="0.126684100"/>
+    <testcase name="an illegal regexp in the clause is an error" classname="../docs/cli_features\A300_Ignoring.md" time="0.108586800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A310_Run_Shell.md" tests="20" failures="0" errors="0" skipped="8" time="3.315331700">
+    <testcase name="successfully run shell" classname="../docs/cli_features\A310_Run_Shell.md" time="0.016634000"/>
+    <testcase name="shell redirections are interpreted by the shell" classname="../docs/cli_features\A310_Run_Shell.md" time="0.009690000"/>
+    <testcase name="shell redirections on Windows (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.031475700"/>
+    <testcase name="no warning on shell metacharacters in a shell step" classname="../docs/cli_features\A310_Run_Shell.md" time="0.126491800"/>
+    <testcase name="run shell with alternatives" classname="../docs/cli_features\A310_Run_Shell.md" time="0.142088200"/>
+    <testcase name="successfully run shell with alternatives" classname="../docs/cli_features\A310_Run_Shell.md" time="0.142092300"/>
+    <testcase name="the run qualifiers are position independent" classname="../docs/cli_features\A310_Run_Shell.md" time="0.141010100"/>
+    <testcase name="warning on an inapplicable qualifier" classname="../docs/cli_features\A310_Run_Shell.md" time="0.143103400"/>
+    <testcase name="invalid shell on the command line" classname="../docs/cli_features\A310_Run_Shell.md" time="0.047125800"/>
+    <testcase name="the cmd shell is set on the command line (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.132243500"/>
+    <testcase name="the powershell shell is set on the command line (Windows_Only)" classname="../docs/cli_features\A310_Run_Shell.md" time="1.967326800"/>
+    <testcase name="the pwsh shell is set on the command line (needs_pwsh)" classname="../docs/cli_features\A310_Run_Shell.md" time="0.412231900"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\A320_Backend_Selection.md" tests="3" failures="0" errors="0" skipped="0" time="0.281610100">
+    <testcase name="a GUI step without any backend aborts with a selection hint" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.106697800"/>
+    <testcase name="a missing backend executable gives an install hint" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.063518800"/>
+    <testcase name="explain rebuilds a GUI document with no backend" classname="../docs/cli_features\A320_Backend_Selection.md" time="0.109401500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B010_Deleting_created_files.md" tests="10" failures="0" errors="0" skipped="0" time="1.608680800">
+    <testcase name="run without --cleanup" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.104006200"/>
+    <testcase name="run with --cleanup" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.125634800"/>
+    <testcase name="run with --cleanup leaves what the tested command created" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.163050800"/>
+    <testcase name="run with --cleanup=full removes what the tested command created" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.157010100"/>
+    <testcase name="--cleanup=full keeps pre-existing files" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.166729100"/>
+    <testcase name="--cleanup=full removal refused on a non interactive stdin" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.093168800"/>
+    <testcase name="--cleanup=full removes a pre-existing file with the expected content" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.109699100"/>
+    <testcase name="--cleanup=full removes a file overwritten with --yes" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.126010600"/>
+    <testcase name="a refused overwrite keeps the pre-existing file" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.490231000"/>
+    <testcase name="a non interactive run refuses the overwrite and keeps the file" classname="../docs/cli_features\B010_Deleting_created_files.md" time="0.061745300"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B020_Exec_dir.md" tests="2" failures="0" errors="0" skipped="0" time="0.249032800">
+    <testcase name="Lets run &quot;create_tree.md&quot; in the current dir" classname="../docs/cli_features\B020_Exec_dir.md" time="0.120899700"/>
+    <testcase name="Lets run &quot;create_tree.md&quot; in ./dir2" classname="../docs/cli_features\B020_Exec_dir.md" time="0.125124200"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B030_File_creation_in_Given_steps.md" tests="9" failures="0" errors="0" skipped="0" time="2.942749700">
+    <testcase name="a required file does not exist" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.011016500"/>
+    <testcase name="&quot;Given there is no&quot;, when there actually is, should erase the file" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.000362500"/>
+    <testcase name="erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.491645900"/>
+    <testcase name="erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.491828800"/>
+    <testcase name="erasing refused on a non interactive stdin" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.062205600"/>
+    <testcase name="directory tree erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.491719901"/>
+    <testcase name="directory tree erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.458111400"/>
+    <testcase name="new directory erasing confirmed by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.458293599"/>
+    <testcase name="new directory erasing refused by a typed key" classname="../docs/cli_features\B030_File_creation_in_Given_steps.md" time="0.474465800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B040_Find_scenarios.md" tests="6" failures="0" errors="0" skipped="0" time="0.710392300">
+    <testcase name="no file or dir on the command line" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.122219700"/>
+    <testcase name="running all scenarios in dir1" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.126164000"/>
+    <testcase name="running multiple scenarios given on command line" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.115381800"/>
+    <testcase name="running scenarios in a tree thanks to `-r`" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.110468500"/>
+    <testcase name="error msg when trying to run scenarios, but none found in given directories" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.107106800"/>
+    <testcase name="empty list file on list_files if there is no scenario in given directories" classname="../docs/cli_features\B040_Find_scenarios.md" time="0.119993500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B050_Strict_gherkin.md" tests="1" failures="0" errors="0" skipped="0" time="0.319532300">
+    <testcase name="Multiple When in a scenario" classname="../docs/cli_features\B050_Strict_gherkin.md" time="0.317874100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B060_Return_code_on_test_failure.md" tests="3" failures="0" errors="0" skipped="0" time="0.388883200">
+    <testcase name="return code on test success" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.123490000"/>
+    <testcase name="return code when the test fail" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.127245800"/>
+    <testcase name="return code when one fail and the other succeed" classname="../docs/cli_features\B060_Return_code_on_test_failure.md" time="0.136118100"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B080_Keep_Going.md" tests="6" failures="0" errors="0" skipped="0" time="0.818446100">
+    <testcase name="scenario_with_syntax_error run without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.121848200"/>
+    <testcase name="scenario_with_syntax_error run with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.116920700"/>
+    <testcase name="scenario_with_assertion_error run without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.150930800"/>
+    <testcase name="scenario_with_assertion_error run with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.173544200"/>
+    <testcase name="explain scenario_with_syntax_error without `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.125315800"/>
+    <testcase name="explain scenario_with_syntax_error with `-k`" classname="../docs/cli_features\B080_Keep_Going.md" time="0.125392700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B090_tmp_dir.md" tests="4" failures="0" errors="0" skipped="0" time="0.567940000">
+    <testcase name="Current dir, no cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.127693600"/>
+    <testcase name="Current dir, with cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.143615900"/>
+    <testcase name="Within dir1, no cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.150651100"/>
+    <testcase name="Within dir1, with cleanup" classname="../docs/cli_features\B090_tmp_dir.md" time="0.141392500"/>
+  </testsuite>
+  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="0.376823300">
+    <testcase name="default mode run" classname="" time="0.122168000"/>
+    <testcase name="verbose mode run" classname="" time="0.125282200"/>
+    <testcase name="failing run names the failed scenarios" classname="" time="0.125820600"/>
+  </testsuite>
+  <testsuite name="" tests="4" failures="0" errors="0" skipped="0" time="0.472541600">
+    <testcase name="full comparison with no error" classname="" time="0.000150100"/>
+    <testcase name="full comparison with error in the middle of the file" classname="" time="0.121697000"/>
+    <testcase name="full comparison with blank lines on the left and on the right" classname="" time="0.221031200"/>
+    <testcase name="full comparison with an inserted line" classname="" time="0.126458700"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B110_Spawn.md" tests="2" failures="0" errors="0" skipped="2" time="0.001699200">
+  </testsuite>
+  <testsuite name="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" tests="5" failures="0" errors="0" skipped="2" time="0.386661800">
+    <testcase name="warning when a command contains a pipe" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.134693400"/>
+    <testcase name="warning also displayed by bbt explain" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.141105500"/>
+    <testcase name="no warning on a quoted metacharacter in bbt explain" classname="../docs/cli_features\B115_Warning_On_Shell_Metacharacters.md" time="0.108911900"/>
+  </testsuite>
+  <testsuite name="" tests="5" failures="0" errors="0" skipped="0" time="0.852364100">
+    <testcase name="Quiet mode run" classname="" time="0.175916600"/>
+    <testcase name="Default mode run" classname="" time="0.200203400"/>
+    <testcase name="Verbose mode run" classname="" time="0.172833400"/>
+    <testcase name="Normal mode with an error" classname="" time="0.157206200"/>
+    <testcase name="Quiet mode with an error" classname="" time="0.142287800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B130_Cmd_Line_Help.md" tests="12" failures="0" errors="0" skipped="0" time="1.481836700">
+    <testcase name="filtering help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.123097400"/>
+    <testcase name="matching help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.109531700"/>
+    <testcase name="ignoring help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.126341200"/>
+    <testcase name="others help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.126178200"/>
+    <testcase name="On_All help" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.144657000"/>
+    <testcase name="tutorial generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.126303500"/>
+    <testcase name="example generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.109803300"/>
+    <testcase name="grammar generation" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.140461200"/>
+    <testcase name="listing keywords" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.126071400"/>
+    <testcase name="calling bbt without parameter or with -h put the normal help 1/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.109714700"/>
+    <testcase name="calling bbt without parameter or with -h put the normal help 2/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.110185100"/>
+    <testcase name="calling bbt without parameter or with -h put the normal help 3/3" classname="../docs/cli_features\B130_Cmd_Line_Help.md" time="0.125840600"/>
+  </testsuite>
+  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="1.085669500">
+    <testcase name="Successful run index file" classname="" time="0.549973600"/>
+    <testcase name="Unsuccessful run index file" classname="" time="0.408116200"/>
+    <testcase name="index links use web separators" classname="" time="0.125557500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B150_Deprecated_Options.md" tests="2" failures="0" errors="0" skipped="0" time="0.264992000">
+    <testcase name="--output option" classname="../docs/cli_features\B150_Deprecated_Options.md" time="0.127963700"/>
+    <testcase name="-sb and --status_bar options" classname="../docs/cli_features\B150_Deprecated_Options.md" time="0.134997400"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B160_JUnit_XML_Export.md" tests="5" failures="0" errors="0" skipped="1" time="0.584478800">
+    <testcase name="1 : Basic file with only a single scenario" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.153882500"/>
+    <testcase name="1: both scenario are run" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.141900800"/>
+    <testcase name="2 : one scenario is skipped" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.142642300"/>
+    <testcase name="Test XML escaping with special characters" classname="../docs/cli_features\B160_JUnit_XML_Export.md" time="0.142760500"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B170_Explain.md" tests="19" failures="0" errors="0" skipped="0" time="2.411300800">
+    <testcase name="explain elements other than steps" classname="../docs/cli_features\B170_Explain.md" time="0.121575500"/>
+    <testcase name="explain action Setup_No_File" classname="../docs/cli_features\B170_Explain.md" time="0.124867400"/>
+    <testcase name="explain action Setup_No_Dir" classname="../docs/cli_features\B170_Explain.md" time="0.126323200"/>
+    <testcase name="explain action Check_File_Existence" classname="../docs/cli_features\B170_Explain.md" time="0.110999600"/>
+    <testcase name="explain action Check_Dir_Existence" classname="../docs/cli_features\B170_Explain.md" time="0.126932700"/>
+    <testcase name="explain action Erase_And_Create" classname="../docs/cli_features\B170_Explain.md" time="0.111170500"/>
+    <testcase name="explain action Create_If_None" classname="../docs/cli_features\B170_Explain.md" time="0.125999700"/>
+    <testcase name="explain action Run" classname="../docs/cli_features\B170_Explain.md" time="0.141594800"/>
+    <testcase name="explain action Run_Without_Error" classname="../docs/cli_features\B170_Explain.md" time="0.110355100"/>
+    <testcase name="explain action Check_No_File" classname="../docs/cli_features\B170_Explain.md" time="0.125566100"/>
+    <testcase name="explain action Check_No_Dir" classname="../docs/cli_features\B170_Explain.md" time="0.110953500"/>
+    <testcase name="explain action Error_Return_Code and No_Error_Return_Code" classname="../docs/cli_features\B170_Explain.md" time="0.117511300"/>
+    <testcase name="explain action Output_Is" classname="../docs/cli_features\B170_Explain.md" time="0.117769500"/>
+    <testcase name="explain action Output_Contains and Output_Does_Not_Contain" classname="../docs/cli_features\B170_Explain.md" time="0.101279100"/>
+    <testcase name="explain action Output|File_Matches and Output|File_Does_Not_Match" classname="../docs/cli_features\B170_Explain.md" time="0.120166600"/>
+    <testcase name="explain action File_Is and File_Is_Not" classname="../docs/cli_features\B170_Explain.md" time="0.124515700"/>
+    <testcase name="explain action File_Contains and File_Does_Not_Contain" classname="../docs/cli_features\B170_Explain.md" time="0.125363000"/>
+    <testcase name="explain action No_Output" classname="../docs/cli_features\B170_Explain.md" time="0.117063200"/>
+    <testcase name="explain Invalid Step" classname="../docs/cli_features\B170_Explain.md" time="0.245482400"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B180_Ignored_Files.md" tests="1" failures="0" errors="0" skipped="0" time="0.139641500">
+    <testcase name="Checking that the index file is ignored" classname="../docs/cli_features\B180_Ignored_Files.md" time="0.137943300"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B190_Clean_Error_When_No_Output.md" tests="1" failures="0" errors="0" skipped="0" time="0.122836300">
+    <testcase name="check the output of a command that does not exist" classname="../docs/cli_features\B190_Clean_Error_When_No_Output.md" time="0.120880800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B200_Scenario_Timeout.md" tests="3" failures="0" errors="0" skipped="0" time="2.424224000">
+    <testcase name="a hanging command fails the scenario on timeout" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="1.123263200"/>
+    <testcase name="the deferred exit status check waits no more than the timeout" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="1.126763700"/>
+    <testcase name="the duration is a number of seconds, with an optional unit" classname="../docs/cli_features\B200_Scenario_Timeout.md" time="0.172179400"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\B210_Status_Bar.md" tests="6" failures="0" errors="0" skipped="0" time="0.835619200">
+    <testcase name="backgrounds are not counted" classname="../docs/cli_features\B210_Status_Bar.md" time="0.145041600"/>
+    <testcase name="filtered scenarios are counted" classname="../docs/cli_features\B210_Status_Bar.md" time="0.152564200"/>
+    <testcase name="the normal output is preserved" classname="../docs/cli_features\B210_Status_Bar.md" time="0.141432000"/>
+    <testcase name="the bar is disabled when the standard output is not a terminal" classname="../docs/cli_features\B210_Status_Bar.md" time="0.140547300"/>
+    <testcase name="--no_tty disables the bar and wins over --force_status_bar" classname="../docs/cli_features\B210_Status_Bar.md" time="0.079293700"/>
+    <testcase name="the failure stays visible" classname="../docs/cli_features\B210_Status_Bar.md" time="0.174242400"/>
+  </testsuite>
+  <testsuite name="" tests="3" failures="0" errors="0" skipped="0" time="0.334019800">
+    <testcase name="No step test A" classname="" time="0.106575200"/>
+    <testcase name="No step test B" classname="" time="0.125728800"/>
+    <testcase name="No scenario in Feature" classname="" time="0.099641400"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C030_Markdown_syntax.md" tests="3" failures="0" errors="0" skipped="0" time="1.301591300">
+    <testcase name="Heading variations" classname="../docs/cli_features\C030_Markdown_syntax.md" time="1.071289200"/>
+    <testcase name="Missing heading marker" classname="../docs/cli_features\C030_Markdown_syntax.md" time="0.108817600"/>
+    <testcase name="Steps using [Emphasis and strong emphasis](https://spec.commonmark.org/0.31.2/#emphasis-and-strong-emphasis)" classname="../docs/cli_features\C030_Markdown_syntax.md" time="0.119462200"/>
+  </testsuite>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.144634700">
+    <testcase name="Missing tittle in scenario, background and feature" classname="" time="0.142844800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C050_Step_marker.md" tests="1" failures="0" errors="0" skipped="0" time="0.107991300">
+    <testcase name="Different markers within the scenario" classname="../docs/cli_features\C050_Step_marker.md" time="0.106309900"/>
+  </testsuite>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.135187500">
+    <testcase name="Code fenced blocks" classname="" time="0.133441600"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C070_missing_code_block.md" tests="4" failures="0" errors="0" skipped="0" time="0.651861600">
+    <testcase name="Code block missing at the end of the file" classname="../docs/cli_features\C070_missing_code_block.md" time="0.144172600"/>
+    <testcase name="Code block missing while reaching next step" classname="../docs/cli_features\C070_missing_code_block.md" time="0.135666700"/>
+    <testcase name="Code block missing while reaching next scenario" classname="../docs/cli_features\C070_missing_code_block.md" time="0.127232900"/>
+    <testcase name="Closing code block mark missing" classname="../docs/cli_features\C070_missing_code_block.md" time="0.242674800"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C080_missing_scenario.md" tests="2" failures="0" errors="0" skipped="0" time="0.234952800">
+    <testcase name="Steps without scenario header" classname="../docs/cli_features\C080_missing_scenario.md" time="0.116649800"/>
+    <testcase name="Empty file" classname="../docs/cli_features\C080_missing_scenario.md" time="0.116425900"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C090_GNU_Error_Msg_Format.md" tests="1" failures="0" errors="0" skipped="0" time="0.182154400">
+    <testcase name="" classname="../docs/cli_features\C090_GNU_Error_Msg_Format.md" time="0.180517200"/>
+  </testsuite>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.124929600">
+    <testcase name="Detection of ambiguous use of multiple recognized verbs in the same Step" classname="" time="0.122708300"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C120_Ill_Formated_Steps.md" tests="1" failures="0" errors="0" skipped="0" time="0.188266500">
+    <testcase name="" classname="../docs/cli_features\C120_Ill_Formated_Steps.md" time="0.186520600"/>
+  </testsuite>
+  <testsuite name="../docs/cli_features\C140_Special_Markdown_Constructs.md" tests="1" failures="0" errors="0" skipped="0" time="0.129707000">
+    <testcase name="tables and diagrams with Gherkin-like content" classname="../docs/cli_features\C140_Special_Markdown_Constructs.md" time="0.127792500"/>
   </testsuite>
 </testsuites>
