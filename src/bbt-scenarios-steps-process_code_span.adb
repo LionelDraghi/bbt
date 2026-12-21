@@ -55,7 +55,9 @@ begin
       State.Cmd_Expected := False;
       --  Put_Debug_Line ("  Cmd_List.Append : " & Tok, Loc);
 
-   elsif In_Object_Part and then State.Object = No_Object then
+   elsif In_Object_Part and then State.Object = No_Object
+     and then not (State.Focus_Expected or State.Key_Expected)
+   then
       case Current_Verb is
          when No_Verb =>
             -- Always followed by a file/dir name

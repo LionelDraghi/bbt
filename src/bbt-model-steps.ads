@@ -77,6 +77,12 @@ package BBT.Model.Steps is
                     GUI_Window_Appears,
                     GUI_Window_Contains,
                     GUI_Widget_Exists,
+                    -- negated: no widget of that role and name
+                    GUI_Focus_On,
+                    --  the focus is on the named widget (G030): the
+                    --  widget named by GUI_Access_Name, of role
+                    --  GUI_Role, is the one that holds the keyboard
+                    --  focus
                     GUI_Widget_State,
                     -- the named widget is enabled, disabled or selected,
                     -- the expected state carried by GUI_Widget_State;
@@ -134,6 +140,17 @@ package BBT.Model.Steps is
                     GUI_Decrement_Widget,
                     --  the symmetric decrement of G090: same feature
                     --  number, symmetric wording, one step backward
+                    GUI_Press_Key,
+                    --  keyboard input on the focused widget (G060,
+                    --  G105): the key name or key combination carried
+                    --  by GUI_Widget_Text ("Escape", "F10",
+                    --  "Ctrl+S"). A system-input tier action: the
+                    --  backend sends real key events, the application
+                    --  reacts the way it reacts to its user
+                    GUI_Dialog_Appears,
+                    --  the named dialog eventually appears (G025): the
+                    --  dialog named by GUI_Access_Name, awaited within
+                    --  the bounded harness deadline
                     GUI_Close_Window);
                     --  close the named window, or the application's
                     --  only window when no name is given: the

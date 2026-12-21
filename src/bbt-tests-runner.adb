@@ -4,6 +4,8 @@
 -- SPDX-FileCopyrightText: 2024, Lionel Draghi
 -- -----------------------------------------------------------------------------
 
+with Ada.Characters.Latin_1;
+
 with BBT.Created_File_List,
      BBT.Execution_Control,
      BBT.Model,
@@ -60,6 +62,27 @@ package body BBT.Tests.Runner is
      (To_String (if Step.Data.Object_File_Name = Null_Unbounded_String then
            Step.Data.Subject_String else Step.Data.Object_File_Name));
    -- Fixme: Clearly not confortable with that function, it's magic.
+
+   -- --------------------------------------------------------------------------
+   function Entry_Text (Step : Step_Type'Class) return String is
+      --  What a GUI type or enter step carries into the field: the code
+      --  span, or, when the step states "the following", the fenced
+      --  block that follows it (cf. the GUI type step grammar)
+      Block : constant String :=
+                Text_Utilities.To_String (Step.Data.File_Content);
+   begin
+      if Step.Data.GUI_Entry_Text /= Null_Unbounded_String then
+         return To_String (Step.Data.GUI_Entry_Text);
+      end if;
+      --  The block's lines carry a line feed each: the entry keeps the
+      --  ones between them, not the one that ends the block
+      if Block'Length > 0
+        and then Block (Block'Last) = Ada.Characters.Latin_1.LF
+      then
+         return Block (Block'First .. Block'Last - 1);
+      end if;
+      return Block;
+   end Entry_Text;
 
 
    -- --------------------------------------------------------------------------
@@ -633,7 +656,7 @@ package body BBT.Tests.Runner is
                if BBT.Backends.Type_Into
                     (To_String (Step.Data.GUI_Role),
                      To_String (Step.Data.GUI_Access_Name),
-                     To_String (Step.Data.GUI_Entry_Text))
+                     Entry_Text (Step))
                then
                   Put_Step_Result (Step      => Step,
                                    Success   => True,
@@ -669,7 +692,7 @@ package body BBT.Tests.Runner is
                if BBT.Backends.Enter_Into
                     (To_String (Step.Data.GUI_Role),
                      To_String (Step.Data.GUI_Access_Name),
-                     To_String (Step.Data.GUI_Entry_Text))
+                     Entry_Text (Step))
                then
                   Put_Step_Result (Step      => Step,
                                    Success   => True,
@@ -822,6 +845,92 @@ package body BBT.Tests.Runner is
                   Verbosity => Verbosity);
                Run_Error := True;
             end if;
+         when GUI_Focus_On =>
+            --  The G030 focus assertion: the named widget is the one
+            --  that holds the keyboard focus; the check inverts
+            --  with the step polarity
+            begin
+               if BBT.Backends.Focused_Widget_Is
+                    (To_String (Step.Data.GUI_Role),
+                     To_String (Step.Data.GUI_Access_Name))
+                    xor Step.Data.Negated
+               then
+                  Put_Step_Result (Step      => Step,
+                                   Success   => True,
+                                   Fail_Msg  => "",
+                                   Loc       => Step.Location,
+                                   Verbosity => Verbosity);
+               else
+                  Put_Step_Result
+                    (Step      => Step,
+                     Success   => False,
+                     Fail_Msg  => "the focus is not on the "
+                                & To_String (Step.Data.GUI_Role)
+                                & " """ & To_String (Step.Data.GUI_Access_Name)
+                                & """",
+                     Loc       => Step.Location,
+                     Verbosity => Verbosity);
+                  Run_Error := True;
+               end if;
+            exception
+               when E : BBT.Backends.No_Backend_Available =>
+                  Put_Step_Result
+                    (Step      => Step,
+                     Success   => False,
+                     Fail_Msg  => Ada.Exceptions.Exception_Message (E),
+                     Loc       => Step.Location,
+                     Verbosity => Verbosity);
+                  Run_Error := True;
+            end;
+
+         when GUI_Press_Key =>
+            --  The G060/G105 keyboard input: the key name or
+            --  combination is the payload (GUI_Widget_Text); a
+            --  real key event, the application reacting the way it
+            --  reacts to its user's keys
+            begin
+               BBT.Backends.Press_Key
+                 (To_String (Step.Data.GUI_Widget_Text));
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            exception
+               when E : BBT.Backends.No_Backend_Available =>
+                  Put_Step_Result
+                    (Step      => Step,
+                     Success   => False,
+                     Fail_Msg  => Ada.Exceptions.Exception_Message (E),
+                     Loc       => Step.Location,
+                     Verbosity => Verbosity);
+                  Run_Error := True;
+            end;
+
+         when GUI_Dialog_Appears =>
+            --  The G025 bounded wait: Widget_Named already polls
+            --  within the backend's own deadline, so the dialog
+            --  name is the only payload
+            if BBT.Backends.Widget_Named
+                 ("dialog", To_String (Step.Data.GUI_Access_Name))
+            then
+               Put_Step_Result (Step      => Step,
+                                Success   => True,
+                                Fail_Msg  => "",
+                                Loc       => Step.Location,
+                                Verbosity => Verbosity);
+            else
+               Put_Step_Result
+                 (Step      => Step,
+                  Success   => False,
+                  Fail_Msg  => "no dialog named "
+                            & """" & To_String (Step.Data.GUI_Access_Name)
+                            & """ appears (within the deadline)",
+                  Loc       => Step.Location,
+                  Verbosity => Verbosity);
+               Run_Error := True;
+            end if;
+
          when File_Matches =>
             File_Matches (Step, Verbosity);
 

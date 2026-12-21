@@ -24,6 +24,15 @@ is
 begin
    Code_Block_Expected := Lookup (State.Prep, State.Subject_Attr, State.Subject, Verb, State.Object).Code_Block_Expected;
 
+   --  The GUI type step whose text is not a code span but the fenced
+   --  block that follows ("I type the following into the `Text`
+   --  textbox"): the block carries the entry text
+   if State.Action in GUI_Type_Into | GUI_Enter_Into
+     and then Is_Null (State.GUI_Entry_Text)
+   then
+      Code_Block_Expected := True;
+   end if;
+
    case State.Subject is
       when No_Subject | Output_Subj | Text_Subj | Stderr_Subj |
            Window_Subj =>
@@ -113,10 +122,33 @@ begin
 
    elsif State.Action in GUI_Type_Into | GUI_Enter_Into
      and then Is_Null (State.GUI_Entry_Text)
+     and then not Code_Block_Expected
    then
       IO.Put_Error
         ("both the text to type and the field name are expected in code"
          & " spans, as in: I type `text` into the `name` textbox", Loc);
+
+   elsif State.Action = GUI_Press_Key
+     and then Is_Null (State.Object_String)
+   then
+      IO.Put_Error
+        ("the key to press is expected in a code span, as in"
+         & " I press the key `Escape`", Loc);
+
+   elsif State.Action = GUI_Focus_On
+     and then (Is_Null (State.Object_String)
+               or else State.GUI_Role = Null_Unbounded_String)
+   then
+      IO.Put_Error
+        ("the focus step expects a widget name and a role word, as in"
+         & " the focus is on the `Text` textbox", Loc);
+
+   elsif State.Action = GUI_Dialog_Appears
+     and then Is_Null (State.Subject_String)
+   then
+      IO.Put_Error
+        ("the dialog name is expected in a code span, as in"
+         & " a `Go to Line` dialog eventually appears", Loc);
 
    elsif State.Action = GUI_Set_Value
      and then (Is_Null (State.Object_String)

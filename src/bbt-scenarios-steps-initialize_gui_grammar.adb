@@ -24,12 +24,16 @@ procedure Initialize_GUI_Grammar is
       Lexer.Register_Keyword ("textbox");
       Lexer.Register_Keyword ("checkbox");
       Lexer.Register_Keyword ("dialog");
+      Lexer.Register_Keyword ("menubar");
       Lexer.Register_Keyword ("menu");
       Lexer.Register_Keyword ("menuitem");
       Lexer.Register_Keyword ("status");
       Lexer.Register_Keyword ("press");
       Lexer.Register_Keyword ("close");
       Lexer.Register_Keyword ("select");
+      Lexer.Register_Keyword ("focus");
+      Lexer.Register_Keyword ("key");
+      Lexer.Register_Keyword ("eventually");
       Lexer.Register_Keyword ("enabled");
       Lexer.Register_Keyword ("disabled");
       Lexer.Register_Keyword ("into");
@@ -61,6 +65,12 @@ begin
         GUI_Window_Appears, "a window appears / a `title` window appears");
    Set ([Then_P], No_SA, No_Subject, Is_V, Obj_Window_Name,
         GUI_Window_Appears, "there is a window named `title`");
+
+   Set ([Then_P], No_SA, No_Subject, Appears, No_Object,
+        GUI_Dialog_Appears, "a `name` dialog eventually appears");
+   --  The G025 bounded wait: the dialog name comes from the code span
+   --  before the role word, the wait is the rule's semantics — the
+   --  harness deadline, not a fixed sleep.
    Set ([Then_P], No_SA, No_Subject, Is_V, Obj_Widget_Name,
         GUI_Widget_Exists, "there is a `role` named `name`");
 

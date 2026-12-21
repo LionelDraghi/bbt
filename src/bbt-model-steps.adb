@@ -401,6 +401,22 @@ package body BBT.Model.Steps is
                    & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
                    & " window");
 
+      when GUI_Focus_On =>
+         return Prefix & "that the focus is on the "
+           & (+Step.Data.GUI_Role) & " "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
+           & Scope_Suffix (Step.Data);
+
+      when GUI_Press_Key =>
+         return Prefix_Start & "Press the key "
+           & Wrap_In_Backticks (+Step.Data.GUI_Widget_Text)
+           & " (keyboard input on the focused widget, G060/G105)";
+
+      when GUI_Dialog_Appears =>
+         return Prefix & "that a dialog named "
+           & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)
+           & " eventually appears (bounded wait, G025)";
+
       when GUI_Press_Widget =>
          return Prefix & "that the " & (+Step.Data.GUI_Role) & " "
            & Wrap_In_Backticks (+Step.Data.GUI_Access_Name)

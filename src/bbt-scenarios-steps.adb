@@ -346,6 +346,17 @@ package body BBT.Scenarios.Steps is
       GUI_Contains_Role : Unbounded_String        := Null_Unbounded_String;
       GUI_Contains_Name : Unbounded_String        := Null_Unbounded_String;
       GUI_Entry_Text   : Unbounded_String         := Null_Unbounded_String;
+      Focus_Expected   : Boolean                  := False;
+      --  G030: set by the "focus" keyword of "the focus is on the
+      --  `name` `role`", while the code span and the role word that
+      --  follow name and type the focused widget. The code span of
+      --  the object part must then stay unclassified (no file name
+      --  default), and the action resolves to GUI_Focus_On.
+      Key_Expected     : Boolean                  := False;
+      --  G060/G105: set by the "key" marker of "I press the key
+      --  `X`", while the following code span carries the key or key
+      --  combination. Distinguishes the keyboard press (G060) from
+      --  the semantic widget press (G020) under the same verb.
       -- The GUI payload, only meaningful on the GUI actions (cf.
       -- docs/proposed/gui_vocabulary.md)
    end record;
@@ -583,6 +594,16 @@ package body BBT.Scenarios.Steps is
                                     CLI_Set).Action;
          end if;
 
+         --  The focus assertion (G030) and the keyboard press
+         --  (G060/G105) resolve through their marker keywords, not
+         --  through signatures: the shared widget signatures carry
+         --  them, the "focus" and "key" keywords decide
+         if State.Focus_Expected then
+            State.Action := GUI_Focus_On;
+         elsif State.Key_Expected then
+            State.Action := GUI_Press_Key;
+         end if;
+
          --  The run verb qualifiers ("shell", "successfully") are not
          --  grammar entries: like the negation words, they set flags,
          --  and the resulting action is derived here (cf. Step_Data.Negated).
@@ -672,8 +693,24 @@ package body BBT.Scenarios.Steps is
          State.Object_String  := Null_Unbounded_String;
          State.Subject_String := Null_Unbounded_String;
 
+      elsif State.Action = GUI_Press_Key then
+         --  "I press the key `X`" / "I press the key combination
+         --  `Ctrl+X`": the key or combination name is the payload,
+         --  there is no widget here
+         Some_Gui_Steps := True;
+         State.GUI_Widget_Text := State.Object_String;
+         State.Object_String   := Null_Unbounded_String;
+
+      elsif State.Action = GUI_Dialog_Appears then
+         --  "a `name` dialog eventually appears": the dialog name
+         --  comes from the code span before the role word (G025)
+         Some_Gui_Steps := True;
+         State.GUI_Access_Name := State.Subject_String;
+         State.Subject_String  := Null_Unbounded_String;
+
       elsif State.Action in GUI_Window_Appears | GUI_Window_Contains |
-                          GUI_Widget_Exists | GUI_Widget_State |
+                          GUI_Widget_Exists | GUI_Focus_On |
+                          GUI_Widget_State |
                           GUI_Widget_Empty | GUI_Type_Into |
                           GUI_Widget_Item_Count | GUI_Press_Widget |
                           GUI_Increment_Widget | GUI_Decrement_Widget |

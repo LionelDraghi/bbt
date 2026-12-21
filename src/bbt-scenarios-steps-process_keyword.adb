@@ -218,6 +218,7 @@ begin
    elsif Lower_Keyword = "button"
      or Lower_Keyword = "textbox"
      or Lower_Keyword = "dialog"
+     or Lower_Keyword = "menubar"
      or Lower_Keyword = "menu"
      or Lower_Keyword = "menuitem"
      or Lower_Keyword = "status"
@@ -234,6 +235,36 @@ begin
       --  choice-list pair (G050): the same lookup, on the widget that
       --  carries a selection.
       Note_GUI_Role;
+
+   elsif Lower_Keyword = "focus" then
+      --  G030: "the focus is on the `name` `role`". The keyword marks
+      --  the step as a focus assertion: the code span that follows
+      --  names the focused widget, the trailing role word types it
+      --  (cf. Process_Code_Span, where it keeps the span
+      --  unclassified). Elsewhere the word stays free text, like the
+      --  "in" of a CLI sentence.
+      if In_Subject_Part then
+         State.Focus_Expected := True;
+      end if;
+
+   elsif Lower_Keyword = "key" then
+      --  G060/G105: "I press the key `X`" and "I press the key
+      --  combination `Ctrl+X`" — keyboard input to the focused
+      --  widget, distinct from the semantic widget press (G020)
+      --  under the same "press" verb. The marker decides: the
+      --  following code span carries the key or combination name,
+      --  and stays unclassified.
+      if In_Object_Part and then Chunk.Verb = Press
+        and then State.Object = No_Object
+      then
+         State.Key_Expected := True;
+      end if;
+
+   elsif Lower_Keyword = "eventually" then
+      --  G025: the bounded wait marker ("a `name` dialog eventually
+      --  appears"). The bounded wait is the rule's semantics; the
+      --  keyword is only lexed so far, to keep the wording free.
+      null;
 
    elsif Lower_Keyword = "in" then
       --  The scope clause of a widget step: "the `Volume` slider in the
@@ -273,7 +304,7 @@ begin
       --  command standard input, cf. A290).
       if In_Object_Part
         and then Chunk.Verb in Type_Text | Enter_Text
-        and then State.Object = Obj_Text
+        and then State.Object in Obj_Text | No_Object
       then
          State.GUI_Entry_Text := State.Object_String;
          State.Object_String  := Null_Unbounded_String;

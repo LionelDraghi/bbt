@@ -165,13 +165,31 @@ package body BBT.Backends is
       end if;
    end Widget_Item_Count;
 
+   function Focused_Widget_Is (Role : String; Name : String) return Boolean is
+   begin
+      if Selected = null then
+         return False;
+      else
+         return Selected.Focused_Widget_Is (Role, Name);
+      end if;
+   end Focused_Widget_Is;
+
+   procedure Press_Key (Keys : String) is
+   begin
+      if Selected = null then
+         raise No_Backend_Available
+           with "no GUI backend available: select one with --backend=<kind>";
+      else
+         Selected.Press_Key (Keys);
+      end if;
+   end Press_Key;
+
    procedure Set_Scope (Role : String; Name : String) is
    begin
       if Selected /= null then
          Selected.Set_Scope (Role, Name);
       end if;
    end Set_Scope;
-
    procedure Clear_Scope is
    begin
       if Selected /= null then

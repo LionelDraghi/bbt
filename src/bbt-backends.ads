@@ -131,6 +131,22 @@ package BBT.Backends is
    --  The number of children of the named container widget (the
    --  "`To do` list has `3` items" step, G080)
 
+   function Focused_Widget_Is
+     (The_Backend : Backend; Role : String; Name : String)
+      return Boolean
+     is abstract;
+   --  G030: the widget of that role and accessible name is the one
+   --  that holds the keyboard focus. Raises No_Backend_Available
+   --  where the backend cannot observe the focus.
+
+   procedure Press_Key (The_Backend : in out Backend; Keys : String)
+     is abstract;
+   --  G060/G105: real keyboard input to the focused widget — a named
+   --  key ("Escape", "F10", "Right") or a modifier combination
+   --  ("Ctrl+S"). The application reacts the way it reacts to its
+   --  user's keys; nothing is asserted here. Raises
+   --  No_Backend_Available where the backend cannot inject key events.
+
    procedure Set_Scope
      (The_Backend : in out Backend; Role : String; Name : String) is null;
    --  Restricts the lookups of the next step to the subtree of the
@@ -241,6 +257,13 @@ package BBT.Backends is
 
    function Press_Widget (Role : String; Name : String) return Boolean;
    --  Dispatches to Selected.Press_Widget, False without backend
+
+   function Focused_Widget_Is (Role : String; Name : String) return Boolean;
+   --  Dispatches to Selected.Focused_Widget_Is, False without backend
+
+   procedure Press_Key (Keys : String);
+   --  Dispatches to Selected.Press_Key, raises No_Backend_Available
+   --  without backend
 
    function Widget_Contains
      (Role, Name, Expected : String) return Boolean;
