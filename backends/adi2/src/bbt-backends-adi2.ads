@@ -33,7 +33,13 @@
 --  - window title: the root widget's label, the one name-carrying
 --    channel the bridge exposes for a container;
 --  - enabled state: the serialized disabled state;
---  - selection: the serialized selected state of the row.
+--  - selection: the serialized selected state of the row;
+--  - dialog: an Adi2 dialog is an overlay, painted above the root
+--    widget tree and never a child of it, and the bridge serializes
+--    the overlay trees apart; the snapshot reads them with the root
+--    tree, so the `dialog` word resolves on the dialog widget kind,
+--    named by the title text it carries (cf. G015 and the Mixer
+--    witness, whose confirmation is one).
 --
 --  Injection levels, per the interface contract: Type_Into sets the
 --  field value through the bridge's set_text (a semantic value set);
@@ -197,6 +203,24 @@ package BBT.Backends.Adi2 is
    --  process-level close. The title is not used: the bridge exposes
    --  one window per application, so the named and unnamed forms mean
    --  the same
+
+   overriding function Focused_Widget_Is
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The G030 focus assertion: the bridge's get_focus names the
+   --  focused widget, whose path is then resolved in the widget tree
+   --  snapshot — so that the focused widget is named and roled exactly
+   --  as the other steps name it
+
+   overriding procedure Press_Key
+     (The_Backend : in out Adi2_Backend; Keys : String);
+   --  The G060/G105 key press: the named key through the bridge's
+   --  send_keys, injected into the widget holding the focus — a real
+   --  key event, the application reacting the way it reacts to its
+   --  user's keys. A single letter or digit goes through as text
+   --  input. Raises No_Backend_Available on a modifier combination
+   --  (the bridge injects no modifier) and on a key name it cannot
+   --  send
 
    Registered : aliased Adi2_Backend;
    --  The singleton backend instance: the bbt_adi2 main sets

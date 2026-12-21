@@ -96,8 +96,14 @@ package BBT.Backends.Adi2.Bridge is
    --  carrying the window title — is named by its label alone
 
    function Parse (Response : String) return Node_Vectors.Vector;
-   --  The nodes of a widget_tree answer, in tree order (the root
-   --  first), overlays excluded
+   --  The nodes of a widget_tree answer: the root tree in tree order
+   --  (the root first), then the overlay trees the answer carries
+   --  under "overlays" — which is where an Adi2 dialog lives, painted
+   --  above the root and never a child of it. Their root paths read
+   --  "overlay1", "overlay2"... and their children keep the dotted
+   --  form below them ("overlay1.1"), so the parent walk and the
+   --  prefix scoping need no special case, and a closed dialog is out
+   --  of the flat list as soon as the bridge stops sending it
 
    function Find_By_Path
      (Nodes : Node_Vectors.Vector; Path : String) return Natural;

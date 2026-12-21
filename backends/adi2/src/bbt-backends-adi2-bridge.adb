@@ -310,9 +310,14 @@ package body BBT.Backends.Adi2.Bridge is
    function Parse (Response : String) return Node_Vectors.Vector is
       Nodes : Node_Vectors.Vector;
       Tree_Open : constant Natural := Index (Response, '"' & "tree" & '"');
-      Overlays  : constant Natural := Index (Response, '"' & "overlays" & '"');
-      Stop : constant Natural :=
-        (if Overlays = 0 then Response'Last else Overlays - 1);
+      --  The scan covers the whole answer: the root tree first, then
+      --  the overlay trees the bridge sends under "overlays" — which
+      --  is where a dialog lives, painted above the root and never a
+      --  child of it. Their root paths read "overlay1", "overlay2"...
+      --  and their children keep the dotted form below them
+      --  ("overlay1.1"), so one flat list holds both and the parent
+      --  walk below needs no special case.
+      Stop : constant Natural := Response'Last;
 
       --  The last index of the object's own members: a widget object
       --  ends its own members at its "children" key, or at its closing

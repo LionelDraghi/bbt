@@ -145,6 +145,34 @@ package body BBT.Backends.Adi2 is
       return False;
    end Preceding_Label_Names;
 
+   function Title_Names
+     (Nodes : Node_Vectors.Vector; Index : Natural; Name : String)
+      return Boolean;
+   --  Whether the first text-carrying descendant of Nodes (Index)
+   --  carries Name. A dialog is named by its title, and the bridge
+   --  puts it on a child label, the dialog node itself holding
+   --  neither text nor label (measured on the Mixer's confirmation:
+   --  overlay1 carries nothing, overlay1.1.1 carries the title)
+
+   function Title_Names
+     (Nodes : Node_Vectors.Vector; Index : Natural; Name : String)
+      return Boolean
+   is
+      Under : constant String := To_String (Nodes.Element (Index).Path);
+   begin
+      --  The nodes come in tree order, the root first: the subtree of
+      --  Index follows it, so the first text-carrying descendant met
+      --  is the title, whatever the labels painted after it
+      for J in Index + 1 .. Nodes.Last_Index loop
+         exit when not Is_Descendant (To_String (Nodes.Element (J).Path),
+                                      Under);
+         if Name_Of (Nodes.Element (J)) /= "" then
+            return Name_Of (Nodes.Element (J)) = Name;
+         end if;
+      end loop;
+      return False;
+   end Title_Names;
+
    function Raw_Named_Node
      (Nodes      : Node_Vectors.Vector;
       Role, Name : String;
@@ -180,6 +208,12 @@ package body BBT.Backends.Adi2 is
                if Inside_A_List (Nodes, I)
                  and then Name_Of (Nodes.Element (I)) = Name
                then
+                  return I;
+               end if;
+            elsif Role_Matches (Kind_Of (Nodes, I), "dialog") then
+               --  A dialog carries no name of its own: it is named by
+               --  the title it paints (cf. Title_Names)
+               if Title_Names (Nodes, I, Name) then
                   return I;
                end if;
             elsif Name_Of (Nodes.Element (I)) = Name then
@@ -643,5 +677,118 @@ package body BBT.Backends.Adi2 is
       Bridge.Shutdown;
       return True;
    end Close_Window;
+
+   overriding function Focused_Widget_Is
+     (The_Backend : Adi2_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+      Answer : constant String := Run_Command ("get_focus", "");
+   begin
+      if not Ok (Answer) then
+         raise No_Backend_Available
+           with "the Adi2 bridge did not answer the focus read (cf. G030)";
+      end if;
+      --  The bridge answers the focused widget itself: its path names
+      --  the node to compare with. The name is read from the widget
+      --  tree snapshot, not from that answer, so that the focused
+      --  widget is named and roled exactly as the other steps name it
+      --  — a field carrying no text of its own is named by the label
+      --  preceding it, which the focus answer alone does not tell
+      declare
+         Focused : constant String := Member_Value (Answer, "path");
+         Nodes   : constant Node_Vectors.Vector := Snapshot;
+         Target  : constant Natural := Named_Node (Nodes, Role, Name);
+      begin
+         if Focused = "" or else Target = 0 then
+            return False;
+         end if;
+         return To_String (Nodes.Element (Target).Path) = Focused;
+      end;
+   end Focused_Widget_Is;
+
+   overriding procedure Press_Key
+     (The_Backend : in out Adi2_Backend; Keys : String)
+   is
+      pragma Unreferenced (The_Backend);
+
+      function Key_Token (Name : String) return String;
+      --  The bridge's token for the named key ("{Return}",
+      --  "{Escape}", "{F10}"), the character itself for a single
+      --  printable one, "" when the bridge cannot send it
+
+      function Key_Token (Name : String) return String is
+         use Ada.Characters.Handling;
+         N : constant String := To_Lower (Name);
+      begin
+         if    N = "return" or else N = "enter" then
+            return "{Return}";
+         elsif N = "escape" or else N = "esc" then
+            return "{Escape}";
+         elsif N = "backspace" then
+            return "{Backspace}";
+         elsif N = "tab" then
+            return "{Tab}";
+         elsif N = "space" then
+            return "{Space}";
+         elsif N = "delete" or else N = "del" then
+            return "{Delete}";
+         elsif N = "home" then
+            return "{Home}";
+         elsif N = "end" then
+            return "{End}";
+         elsif N = "pageup" or else N = "page up" then
+            return "{PageUp}";
+         elsif N = "pagedown" or else N = "page down" then
+            return "{PageDown}";
+         elsif N = "up" then
+            return "{Up}";
+         elsif N = "down" then
+            return "{Down}";
+         elsif N = "left" then
+            return "{Left}";
+         elsif N = "right" then
+            return "{Right}";
+         elsif N'Length in 2 .. 3
+           and then N (N'First) = 'f'
+           and then (for all C of N (N'First + 1 .. N'Last)
+                     => C in '0' .. '9')
+         then
+            --  The tokens F1 to F12 carry the name as written
+            return "{" & Name & "}";
+         elsif N'Length = 1
+           and then (N (N'First) in 'a' .. 'z' | '0' .. '9')
+         then
+            --  A printable character goes through as text input
+            return Name;
+         else
+            return "";
+         end if;
+      end Key_Token;
+
+      Name  : constant String :=
+                Ada.Strings.Fixed.Trim (Keys, Ada.Strings.Both);
+      Token : constant String := Key_Token (Name);
+   begin
+      if Ada.Strings.Fixed.Index (Name, "+") /= 0 then
+         raise No_Backend_Available
+           with "the Adi2 bridge injects no modifier combination: cannot"
+              & " press """ & Keys & """ (cf. G060)";
+      end if;
+      if Token = "" then
+         raise No_Backend_Available
+           with "unknown key name """ & Name & """ in """ & Keys
+              & """ (the Adi2 bridge sends the named keys and the single"
+              & " letters and digits, cf. G060)";
+      end if;
+      if not Ok (Run_Command
+                   ("send_keys",
+                    '"' & "keys" & '"' & ":" & '"' & Token & '"'))
+      then
+         raise No_Backend_Available
+           with "the Adi2 bridge refused to inject """ & Keys
+              & """ (cf. G060)";
+      end if;
+   end Press_Key;
 
 end BBT.Backends.Adi2;
