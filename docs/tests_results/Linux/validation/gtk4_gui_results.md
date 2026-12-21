@@ -3,8 +3,7 @@
   ## Feature: Adding a task  
    ### Scenario: [the creation line is ready for a new task](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
-   - **NOK** : Then a window appears (../ToDoMVC.md:210:)  
-../ToDoMVC.md:210: Error: no window appears (expected title: """)
+   - OK : Then a window appears  
    - OK : And there is a textbox named `New task`  
    - OK : And there is a button named `Create`  
    - OK : And the `Show Done List` checkbox is checked  
@@ -12,7 +11,7 @@
    - OK : And the `To do` list is empty  
    - OK : And there is a list named `Done`  
    - OK : And the `Done` list is empty  
-   - [ ] scenario   [the creation line is ready for a new task](../../../../Apps/ToDoMVC/ToDoMVC.md) **fails**  
+   - [X] scenario   [the creation line is ready for a new task](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
    ### Scenario: [the user adds a task](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : When I type `Buy milk` into the `New task` textbox  
@@ -179,13 +178,12 @@
    - [X] scenario   [the todos and the show state survive a restart](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
 
-## Summary : **Fail**
-   - [ ] scenario   [the creation line is ready for a new task](../../../../Apps/ToDoMVC/ToDoMVC.md) **fails**  
+## Summary : **Success**, 15 scenarios OK
 
 | Status     | Count |
 |------------|-------|
-| Failed     | 1     |
-| Successful | 14    |
+| Failed     | 0     |
+| Successful | 15    |
 | Empty      | 0     |
 | Not Run    | 0     |
 
