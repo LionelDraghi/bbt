@@ -12,4 +12,13 @@
     "editor.guides.bracketPairs": "active",
     "editor.bracketPairColorization.enabled": true,
     "sarif-viewer.connectToGithubCodeScanning": "off",
+    "cSpell.words": [
+        "aclida",
+        "appimage",
+        "backticked",
+        "GRBL",
+        "Heziode",
+        "Marp",
+        "topoproof"
+    ],
 }

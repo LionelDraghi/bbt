@@ -50,6 +50,8 @@ desktop.ini
 /Apps/Mixer/adi2/mixer.state
 /Apps/Editor/web/editor
 /Apps/Editor/web/editor.exe
+/Apps/Editor/gtk4/editor
+/Apps/Editor/gtk4/editor.exe
 /sut
 /sut.exe
 /rpl

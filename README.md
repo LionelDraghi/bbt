@@ -67,7 +67,7 @@ still experimental and unpublished (see
   agent that writes your documentation can make it executable and run
   it right away. The bbt skill teaches it everything — scenario
   authoring, runs, debugging, CI — and is one command away (see
-  [For AI coding agents](#for-ai-coding-agents)).
+  [the bbt skill](#the-bbt-skill)).
 
 ## Getting started
 
@@ -89,7 +89,7 @@ You can also simply add scenarios to your existing README: *bbt* only
 reads the `Scenario` and `Example` sections, and leaves everything
 else alone.
 
-## For AI coding agents
+## The bbt skill
 
 This repository provides an [agent skill](https://agentskills.io) that
 teaches AI coding agents (Claude Code, Vibe, Cursor, ...) to write,
@@ -103,7 +103,7 @@ npx skills add LionelDraghi/bbt --skill bbt-skill
 
 - Raffle, an Ada compiler with an LLVM backend (not yet public), by Paul Jarret — the first bbt adopter, kudos!
 - [CoAP-SPARK](https://github.com/mgrojo/coap_spark) and [alr2appimage](https://github.com/mgrojo/alr2appimage), by Manuel Gomez
-- [aclida](https://github.com/Heziode) (not yet public), by Heziode
+- [aclida](https://github.com/adarium-labs/aclida) by Heziode
 - [ada_caser](https://github.com/simonjwright/ada_caser) by Simon Wright
 - [GRBL parser](https://github.com/RREE/grbl_parser_ada) by Rolf Ebert
 - [ArchiCheck](https://github.com/LionelDraghi/ArchiCheck), [smk](https://github.com/LionelDraghi/smk) and [topoproof](https://github.com/LionelDraghi/topoproof), by Lionel Draghi

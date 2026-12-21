@@ -44,6 +44,26 @@ cannot run on a platform has no column there, so no cell ever means
 | `webapp` | a web page, not a widget tree: role, accessible name and content are computed on the DOM by injected scripts | W3C WebDriver: `chromedriver` steers a chromium/chrome | Linux, Windows, macOS (no `[available]` restriction) | `--backend=webapp`; `chromedriver` and a chromium/chrome binary in the `PATH`; the witness serves its page, the backend navigates to `BBT_WEBAPP_URL` |
 | `adi2`   | an Adi2 application (Ada 2022, SDL3), read through the toolkit's own development bridge: the widget tree, with each node's geometry, states and flags | `Adi.MCP`: a file IPC session, one directory per launched process, a sentinel saying it is up; no driver, no bus | Linux | `--backend=adi2`; a display; the witness built in the development profile, where the bridge is compiled — any other profile builds a plain application, which the backend reports as such |
 
+### Keyboard injection on gtk4
+
+Measured on at-spi2-core 2.62.2 (2026-12-20): `atspi_generate_keyboard_event`
+is accepted by the registryd but delivers no key on a native Wayland
+session (22 accepted calls in a recorded run, no key received by the
+application, against a positive control proving the observation), while
+the same call delivers keys under X11. The keyboard steps — `I press the
+key <key>`, the key combinations, and the `Return` synthesis of `I enter`
+when the field exposes no submit action — are therefore exercised under
+X11 (the headless run of `Apps/Editor/gtk4/run-headless.sh`, Xvfb with a
+window manager holding the X focus) and are not runnable on a native
+Wayland session with the standard AT-SPI daemon. The other steps, which
+go through semantic AT-SPI interfaces (`DoAction`, `EditableText`,
+`Value`), run on both. `Apps/Editor/gtk4/run-headless.sh` encapsulates
+the environment the headless run needs on a Wayland session: `GDK_BACKEND=x11`,
+a private session bus with the registryd launched manually (the
+`SystemdService=` of `org.a11y.Bus.service` would otherwise delegate
+activation to the graphical session), and a window manager for the X
+focus.
+
 The witness applications (GTK 4, web and Adi2) satisfy
 the same [widget naming contract](../Apps/ToDoMVC/ToDoMVC.md#widget-naming-contract):
 the scenarios target roles and accessible names only, never positions
@@ -102,7 +122,7 @@ nothing.
 | `checkbox` | yes | yes | yes | ? | yes | AT-SPI `CHECK_BOX` (7) on GTK 4, the `role="checkbox"` attribute or the native `input[type=checkbox]` on the web, the toolkit's switch family on adi2 — Adi2 has no distinct check box, its switch is the two-state control |
 | `slider` | yes | yes | yes | ? | yes — named by the preceding label, no value serialized | AT-SPI `SLIDER` (51) on GTK 4, the widget the `Value` interface is read and set on (G085); the Mixer witness carries the two of them, one per channel. Adi2's slider widget carries no text, so the backend names it by the label that precedes it in tree order; the bridge serializes no value, so a set there stays out of reach |
 | `region` | yes | yes | yes | ? | yes | the named section a designer groups controls in: ARIA `region` on the web (the witness writes `role="region"` with an `aria-label`), AT-SPI `GROUPING` (99) on GTK 4 — GTK has no ARIA REGION widget, and a plain box is a nameless `PANEL`, so the region is a `GtkFrame`, the widget whose role is GROUP; on adi2 the widget kind is a box, its accessible name the `Set_Label` the bridge reports apart from the widget's own text (adi2 #22) |
-| `dialog` | yes | yes | yes | ? | no — the word resolves on the dialog kind, but the bridge serializes the overlays outside the widget tree its answer holds, and the backend reads that tree | the generic `there is a <role> named <name>` form resolves the word, but the dedicated step waits for G025 ([proposed](proposed/G025_dialog_eventually.md)); the Mixer witness now opens one (its `Apply` story), and the adi2 run measures the gap above, the webapp having its own column yet to run |
+| `dialog` | yes | yes | yes | ? | yes — an Adi2 dialog is an overlay, and the backend reads the overlay trees the bridge serializes apart from the root tree, as it reads the root; the word resolves on the dialog widget kind, the name on the title the dialog paints | the generic `there is a <role> named <name>` form resolves the word, but the dedicated step waits for G025 ([proposed](proposed/G025_dialog_eventually.md)); the Mixer witness opens one (its `Apply` story): the positive step passes on the three backends, the dismissal assertion still races on adi2, whose click lands one frame after the command's answer |
 | any other ARIA role | no — unknown roles never match | yes — the DOM mapping | yes — the DOM mapping | ? | yes — a role word is matched against the widget kind, by substring, so any word resolves and the wrong one finds nothing | gtk4 maps a closed set on the AT-SPI role ids (`button`, `textbox`, `dialog`, `list`, `listbox`, `listitem`, `option`, `checkbox`, `slider`, `region`); webapp reads the explicit `role` attribute, else maps the native element, coarsely (`input` answers `textbox`, whatever its `type`) |
 
 ## Recorded runs

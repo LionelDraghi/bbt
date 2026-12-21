@@ -115,6 +115,7 @@ _Table of Contents:_
 | Then  |         | exit   | is          | `text`            | EXIT_CODE_IS               |            | - Then the exit code is `2` |  
 | Then  |         | window | appears     |                   | GUI_WINDOW_APPEARS         |            | - Then a window appears / a `title` window appears |  
 | Then  |         |        | is          | `window name`     | GUI_WINDOW_APPEARS         |            | - Then there is a window named `title` |  
+| Then  |         |        | appears     |                   | GUI_DIALOG_APPEARS         |            | - Then a `name` dialog eventually appears |  
 | Then  |         |        | is          | `widget name`     | GUI_WIDGET_EXISTS          |            | - Then there is a `role` named `name` |  
 | Then  |         |        | is          | enabled | disabled | selected
                                                              | GUI_WIDGET_STATE           |            | - Then the `name` `role` is enabled / disabled / selected / checked |  
@@ -184,12 +185,16 @@ _Table of Contents:_
 - textbox
 - checkbox
 - dialog
+- menubar
 - menu
 - menuitem
 - status
 - press
 - close
 - select
+- focus
+- key
+- eventually
 - enabled
 - disabled
 - into
