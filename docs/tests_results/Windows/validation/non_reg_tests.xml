@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="non_reg_tests" tests="5" failures="0" errors="0" skipped="0" time="0.106849600">
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.106849600">
-    <testcase name="Step analysis is interrupted when exiting the section ([Issue #37](https://github.com/LionelDraghi/bbt/issues/37))" classname="" time="0.103782300"/>
+<testsuites name="non_reg_tests" tests="5" failures="0" errors="0" skipped="0" time="0.098445400">
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.098445400">
+    <testcase name="Step analysis is interrupted when exiting the section ([Issue #37](https://github.com/LionelDraghi/bbt/issues/37))" classname="" time="0.095795600"/>
   </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.138773500">
-    <testcase name="comparing an empty actual output with a non empty expected content shall fail normally, not raise an exception, and the scenario shall be counted as failed (bug present in bbt 0.4.2-dev, found on 2026-10-03 while migrating the ArchiCheck test suite)" classname="" time="0.136825200"/>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.149732500">
+    <testcase name="comparing an empty actual output with a non empty expected content shall fail normally, not raise an exception, and the scenario shall be counted as failed (bug present in bbt 0.4.2-dev, found on 2026-10-03 while migrating the ArchiCheck test suite)" classname="" time="0.147442800"/>
   </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.108071100">
-    <testcase name="test that `is equal to file` no more raise an exception when files are of different sizes, check Issue: #7" classname="" time="0.106078300"/>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.123604000">
+    <testcase name="test that `is equal to file` no more raise an exception when files are of different sizes, check Issue: #7" classname="" time="0.121321700"/>
   </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.138000300">
-    <testcase name="" classname="" time="0.135919400"/>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.139346500">
+    <testcase name="" classname="" time="0.137140500"/>
   </testsuite>
-  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.250850600">
-    <testcase name="a step with a missing code block followed by a new Scenario header shall not crash the analysis (bug present in bbt 0.4.2-dev, found on 2026-10-03 while migrating the ArchiCheck test suite)" classname="" time="0.248865000"/>
+  <testsuite name="" tests="1" failures="0" errors="0" skipped="0" time="0.266053900">
+    <testcase name="a step with a missing code block followed by a new Scenario header shall not crash the analysis (bug present in bbt 0.4.2-dev, found on 2026-10-03 while migrating the ArchiCheck test suite)" classname="" time="0.263813700"/>
   </testsuite>
 </testsuites>
