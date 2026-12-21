@@ -171,9 +171,20 @@ package body BBT.Backends.Webapp is
       --  The driver reference of the element matching the lookup, its
       --  mark set: the way to reach its click and its key handling.
       --  "" when no such element is in the page.
+      Ref : Unbounded_String := Null_Unbounded_String;
       function Try return Boolean is
       begin
-         return Driver.Execute_String (Dom.Mark_Script (Role, Name)) = "found";
+         if Driver.Execute_String (Dom.Mark_Script (Role, Name)) /= "found"
+         then
+            return False;
+         end if;
+         --  The mark and the find are one attempt: the page is
+         --  rendered by the application's server, so the marked node
+         --  can be replaced by a rendering in flight before the find
+         --  reaches it — the find then answers nothing, and the
+         --  attempt is retried on the fresh page.
+         Ref := To_Unbounded_String (Driver.Find (Dom.Element_Marker));
+         return Ref /= Null_Unbounded_String;
       exception
          when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
             return False;
@@ -183,7 +194,7 @@ package body BBT.Backends.Webapp is
       if not Poll then
          return "";
       end if;
-      return Driver.Find (Dom.Element_Marker);
+      return To_String (Ref);
    end Mark_Target;
 
    --  Lifecycle ---------------------------------------------------------------
@@ -360,6 +371,98 @@ package body BBT.Backends.Webapp is
       when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
          return False;
    end Widget_Checked;
+
+   overriding
+   function Focused_Widget_Is (The_Backend : Webapp_Backend;
+                               Role        : String;
+                               Name        : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Settled (Dom.Focused_Is_Script (Role, Name)) = "true";
+   exception
+      when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+         return False;
+   end Focused_Widget_Is;
+
+   function Key_Escape (Combo : String) return String;
+   --  The WebDriver private use escape of a named key, of a
+   --  printable character, or of a key combination: the driver's
+   --  JSON decoder turns the "\uE00C" text into the private use
+   --  code point of the key
+
+   function Key_Escape (Combo : String) return String is
+      function F_Key (N : Positive) return String is
+        ("\uE03"
+         & (if N <= 9 then Character'Val (Character'Pos ('0') + N)
+            else Character'Val (Character'Pos ('A') + N - 10)));
+      --  F1 .. F12 are the WebDriver code points E031 .. E03C
+      function Starts_With (Prefix : String) return Boolean is
+        (Combo'Length > Prefix'Length
+           and then Combo (Combo'First .. Combo'First + Prefix'Length) = Prefix
+           & '+');
+   begin
+      if Starts_With ("Ctrl") then
+         return "\uE009"
+           & Key_Escape (Combo (Combo'First + 5 .. Combo'Last))
+           & "\uE000";
+      elsif Starts_With ("Alt") then
+         return "\uE00A"
+           & Key_Escape (Combo (Combo'First + 4 .. Combo'Last))
+           & "\uE000";
+      elsif Starts_With ("Shift") then
+         return "\uE008"
+           & Key_Escape (Combo (Combo'First + 6 .. Combo'Last))
+           & "\uE000";
+      elsif Combo = "Escape"    then return "\uE00C";
+      elsif Combo = "Enter"     then return "\uE007";
+      elsif Combo = "Up"        then return "\uE013";
+      elsif Combo = "Down"      then return "\uE015";
+      elsif Combo = "Left"      then return "\uE012";
+      elsif Combo = "Right"     then return "\uE014";
+      elsif Combo = "Backspace" then return "\uE003";
+      elsif Combo = "Tab"       then return "\uE004";
+      elsif Combo'Length in 2 .. 3
+        and then Combo (Combo'First) = 'F'
+        and then (for all C of Combo (Combo'First + 1 .. Combo'Last) =>
+                    C in '0' .. '9')
+      then
+         return F_Key (Natural'Value (Combo (Combo'First + 1 .. Combo'Last)));
+      else
+         return Combo;
+      end if;
+   end Key_Escape;
+
+   overriding procedure Press_Key (The_Backend : in out Webapp_Backend;
+                                   Keys        : String)
+   is
+      pragma Unreferenced (The_Backend);
+
+      function Send_Once return Boolean is
+         --  The focused element is read and the keys sent as one
+         --  attempt: a rendering in flight between the two would
+         --  replace the node, and the send would land nowhere. The
+         --  attempt is then retried on the fresh page.
+         Element : constant String := Driver.Active_Element;
+      begin
+         if Element = "" then
+            return False;
+         end if;
+         Driver.Send_Keys (Element, Key_Escape (Keys));
+         return True;
+      exception
+         when WebDriver.Connection_Error | WebDriver.Protocol_Error =>
+            return False;
+      end Send_Once;
+
+      function Poll is new BBT_Backends.Polling.Eventually (Send_Once);
+   begin
+      if not Poll then
+         raise BBT.Backends.No_Backend_Available
+           with "cannot reach the browser to send " & Keys;
+      end if;
+   end Press_Key;
 
    overriding function Press_Widget
      (The_Backend : Webapp_Backend; Role : String; Name : String)

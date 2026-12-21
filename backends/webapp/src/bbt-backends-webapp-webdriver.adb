@@ -610,4 +610,27 @@ package body BBT.Backends.Webapp.WebDriver is
       Check_OK (Reply, "sending the Return key");
    end Send_Return;
 
+   function Active_Element (S : in out Session) return String is
+      Reply : constant Http.Response := Call (S, "GET", "/element/active");
+   begin
+      if Reply.Status = 404 then
+         return "";
+      end if;
+      Check_OK (Reply, "looking up the focused element");
+      return Member (To_String (Reply.Payload), Element_Key);
+   end Active_Element;
+
+   procedure Send_Keys (S : in out Session; Element, Text : String) is
+      --  Text carries raw WebDriver escapes ("\ue00c"...), that the
+      --  driver's JSON decoder turns into the private use code
+      --  points; no JSON quoting beyond the delimiters, keys hold
+      --  no quote or backslash of their own
+      Reply : constant Http.Response :=
+        Call (S, "POST", "/element/" & Element & "/value",
+              "{""text"":""" & Text & """}");
+   begin
+      Check_OK (Reply, "sending the keys");
+   end Send_Keys;
+
 end BBT.Backends.Webapp.WebDriver;
+

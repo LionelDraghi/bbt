@@ -64,6 +64,10 @@ package BBT.Backends.Webapp.Dom is
    --  element of the inner role and accessible name: the composition
    --  step's region-scoped lookup
 
+   function Focused_Is_Script (Role, Name : String) return String;
+   --  True when the focused element is the one the role and name
+   --  resolve (the focus assertion of G030)
+
    function Value_Script (Role : String; Name : String) return String;
    --  The current value of the named field, "" when it is absent: the
    --  value a commit is about to read

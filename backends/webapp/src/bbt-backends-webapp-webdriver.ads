@@ -86,8 +86,16 @@ package BBT.Backends.Webapp.WebDriver is
    --  of G035, the driver being the only tier that reaches the
    --  browser's key handling
 
-private
+   function Active_Element (S : in out Session) return String;
+   --  The driver's reference of the focused element, "" when there
+   --  is none (no element holds the focus)
 
+   procedure Send_Keys (S : in out Session; Element, Text : String);
+   --  Sends Text as key events to the element: Text carries the
+   --  WebDriver private-use escapes of the named keys, and the
+   --  printable characters as is (the keyboard tier of G060/G105)
+
+private
    type Session is tagged limited record
       Open       : Boolean := False;
       Port       : Natural := 0;

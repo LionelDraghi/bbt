@@ -125,6 +125,18 @@ package BBT.Backends.Webapp is
    --  The number of shown children of the named container (G080);
    --  0 when the container is absent
 
+   overriding function Focused_Widget_Is
+     (The_Backend : Webapp_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The named element is the one that holds the keyboard focus
+   --  (G030)
+
+   overriding procedure Press_Key (The_Backend : in out Webapp_Backend;
+                                   Keys        : String);
+   --  Real keyboard input to the focused element: the key or key
+   --  combination Keys, the browser reacting the way it reacts to its
+   --  user's keys (G060, G105)
+
    overriding procedure Set_Scope
      (The_Backend : in out Webapp_Backend; Role : String; Name : String);
    --  Restricts the lookups of the next step to the DOM subtree of the

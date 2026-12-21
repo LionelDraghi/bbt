@@ -177,6 +177,16 @@ package body BBT.Backends.Webapp.Dom is
          & "){return true;}}"
          & "return false;"));
 
+   function Focused_Is_Script (Role : String; Name : String) return String is
+     (Script
+        ("var e=document.activeElement;"
+         & "if(!e||e===document.body){return false;}"
+         & "return role_of(e)===" & Js_Literal (BBT_Backends.Text.Normalized (Role))
+         & "&&name_of(e)===" & Js_Literal (BBT_Backends.Text.Normalized (Name)) & ";"));
+   --  The focus assertion of G030: the focused element, its role and
+   --  its accessible name, compared to the step's. The body element
+   --  (the no-focus case) is not a widget.
+
    function Value_Script (Role : String; Name : String) return String is
      (Script
         ("var e=" & Lookup (Role, Name) & ";"
@@ -189,7 +199,6 @@ package body BBT.Backends.Webapp.Dom is
      (Script
         ("var e=" & Lookup (Role, Name) & ";"
          & "if(e===null){return false;}"
-         & "e.focus();"
          & "e.value=" & Js_Literal (Value) & ";"
          & "e.dispatchEvent(new Event('input',{bubbles:true}));"
          & "return true;"));
