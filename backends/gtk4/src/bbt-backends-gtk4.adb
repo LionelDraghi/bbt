@@ -9,6 +9,7 @@
 --  id, with an application name fallback for wrapper processes.
 
 with Ada.Calendar;          use Ada.Calendar;
+with Ada.Characters.Handling;
 with Ada.Directories;
 with Ada.Strings.Fixed;
 with Ada.Strings.Unbounded; use Ada.Strings.Unbounded;
@@ -106,6 +107,21 @@ package body BBT.Backends.Gtk4 is
    Role_Spin_Button : constant int := 52;
    Role_Slider      : constant int := 51;
    Role_Grouping    : constant int := 99;
+   --  The menu family of the Editor witness (G100), measured on the
+   --  same enumeration: MENU = 33, MENU_BAR = 34, MENU_ITEM = 35
+   Role_Menu        : constant int := 33;
+   Role_Menu_Bar    : constant int := 34;
+   Role_Menu_Item   : constant int := 35;
+   --  GTK 4 keeps no widget for the status bar the ARIA `status`
+   --  region describes (GtkStatusbar still exists — deprecated since
+   --  4.10, to be removed in GTK 5 — and exposes three nameless
+   --  PANELs; ARIA's role maps to AT-SPI 54 there, which no GTK 4
+   --  widget emits). What GTK 4 does grant a status region is the
+   --  same projection `region` uses: a GtkFrame, exposed as GROUPING
+   --  and nameable through its accessible name — measured, where the
+   --  accessible LABEL property of a plain box is dropped. Both words
+   --  therefore answer that role, told apart by their names, the way
+   --  `list` and `listbox` already share one (cf. Same_Role).
    --  The section a designer draws — a named region holding a group of
    --  controls. ARIA's `region` has no AT-SPI counterpart: the closest
    --  role is GROUPING, which GTK 4 emits for a GtkFrame (a plain box
@@ -419,26 +435,50 @@ package body BBT.Backends.Gtk4 is
       return System.Null_Address;
    end Find_Role_Named;
 
+
+
    --  The window's rendered text content: the accessible names of the
    --  window subtree (GTK 4 labels carry their text as accessible
    --  name). The root reference belongs to the caller.
 
    function Gather_Text (Obj : System.Address) return String is
-      Text : Unbounded_String := To_Unbounded_String
-        (C_String_Of (Atspi_Accessible_Get_Name (Obj, System.Null_Address)));
+      --  The node's own text: its Text interface content when it
+      --  carries one (a text view, an entry — the Editor witness's
+      --  buffer is one, and its content is in no accessible name),
+      --  else its accessible name. Then its subtree, the labels of
+      --  the widgets it groups.
+      Own   : Unbounded_String := Null_Unbounded_String;
+      Iface : constant System.Address :=
+                Atspi_Accessible_Get_Text_Iface (Obj, System.Null_Address);
    begin
-      for C in 1 .. Atspi_Accessible_Get_Child_Count (Obj) loop
-         declare
-            Child : constant System.Address :=
-              Atspi_Accessible_Get_Child_At_Index (Obj, int (C - 1));
-         begin
-            if Child /= System.Null_Address then
-               Append (Text, " " & Gather_Text (Child));
-               G_Object_Unref (Child);
-            end if;
-         end;
-      end loop;
-      return To_String (Text);
+      if Iface /= System.Null_Address then
+         Own := To_Unbounded_String
+                  (C_String_Of
+                     (Atspi_Text_Get_Text
+                        (Iface, 0, -1, System.Null_Address)));
+         G_Object_Unref (Iface);
+      end if;
+      if Own = Null_Unbounded_String then
+         Own := To_Unbounded_String
+                  (C_String_Of
+                     (Atspi_Accessible_Get_Name (Obj, System.Null_Address)));
+      end if;
+      declare
+         Text : Unbounded_String := Own;
+      begin
+         for C in 1 .. Atspi_Accessible_Get_Child_Count (Obj) loop
+            declare
+               Child : constant System.Address :=
+                 Atspi_Accessible_Get_Child_At_Index (Obj, int (C - 1));
+            begin
+               if Child /= System.Null_Address then
+                  Append (Text, " " & Gather_Text (Child));
+                  G_Object_Unref (Child);
+               end if;
+            end;
+         end loop;
+         return To_String (Text);
+      end;
    end Gather_Text;
 
    function Scan_For_Window (Expected_Title : String) return Boolean is
@@ -1005,6 +1045,10 @@ package body BBT.Backends.Gtk4 is
       elsif T = "slider"  then return Role_Slider;
       elsif T = "spinbutton" then return Role_Spin_Button;
       elsif T = "region" then return Role_Grouping;
+      elsif T = "menubar"  then return Role_Menu_Bar;
+      elsif T = "menu"     then return Role_Menu;
+      elsif T = "menuitem" then return Role_Menu_Item;
+      elsif T = "status"   then return Role_Grouping;
       else return -1;
       end if;
    end Atspi_Role_Of;
@@ -1176,6 +1220,51 @@ package body BBT.Backends.Gtk4 is
       return Poll;
    end Atspi_Widget_Checked;
 
+   --  The focus assertion of "the focus is on the `name` role"
+   --  (G030): the named widget is the one that holds the keyboard
+   --  focus. Focus is platform state, not an accessibility property:
+   --  it is the STATE_FOCUSED bit the toolkit maintains on the
+   --  focused accessible, read the way the enabled and selected
+   --  states are. Unlike them, the bit cannot be read once the widget
+   --  is present: the widget shows up in the tree well before the
+   --  toolkit gives it the focus (the window activation, the initial
+   --  focus, and the focus coming back after Escape or a closed
+   --  dialog all land a frame or more later), so waiting for the
+   --  presence and reading the bit then reads it too early. Reading
+   --  the bit is idempotent — no action is replayed, unlike the press
+   --  steps Eventually_Get is meant for — so the bit itself is what
+   --  is polled.
+
+   function Atspi_Focused_Widget_Is
+     (Role : String; Name : String) return Boolean
+   is
+      function Attempt return Boolean is
+         Frame : constant System.Address := Widget_Root;
+         Found : System.Address;
+      begin
+         if Frame = System.Null_Address then
+            return False;
+         end if;
+         Found := Find_Scoped (Frame, Role, Name);
+         G_Object_Unref (Frame);
+         if Found = System.Null_Address then
+            return False;
+         end if;
+         declare
+            In_State : constant Boolean :=
+              Atspi_State_Set_Contains
+                (Atspi_Accessible_Get_State_Set (Found),
+                 State_Focused) /= 0;
+         begin
+            G_Object_Unref (Found);
+            return In_State;
+         end;
+      end Attempt;
+
+      function Poll is new Eventually (Attempt);
+   begin
+      return Poll;
+   end Atspi_Focused_Widget_Is;
 
    --  Semantic activation of the named widget: the first AT-SPI
    --  action of the first widget of role Role named Name.
@@ -1530,6 +1619,261 @@ package body BBT.Backends.Gtk4 is
    begin
       return Poll;
    end Atspi_Enter_Into;
+
+   --  The keyboard input of "I press the key `X`" (G060) and of the
+   --  key combination (G105): the named key, or the combination, is
+   --  synthesized by the accessibility device event controller into
+   --  whichever widget holds the focus, so the application reacts the
+   --  way it reacts to its user's keys, and nothing is asserted here.
+   --
+   --  The synthesis takes X keycodes, as the Return of G035 above
+   --  does: hardware positions on the evdev layout, never keysyms
+   --  (the daemon's on-the-fly keysym generation is documented as
+   --  unreliable, cf. the Return_Keycode note). A scenario naming a
+   --  character rather than a physical key therefore assumes that
+   --  layout, the assumption the Return synthesis already makes.
+
+   Atspi_Key_Press   : constant int := 0;
+   Atspi_Key_Release : constant int := 1;
+   --  The AtspiKeySynthType values around the PRESSRELEASE form the
+   --  Return synthesis uses: a modifier is pressed, then released,
+   --  the key itself pressed and released in between.
+
+   Key_Unknown : constant long := -1;
+
+   function Synthesized (Keycode : long; Synth : int) return Boolean is
+     (Atspi_Generate_Keyboard_Event
+        (Keycode   => Keycode,
+         Keystring => Interfaces.C.Strings.Null_Ptr,
+         Synth     => Synth,
+         Error     => System.Null_Address) /= 0);
+   --  One synthesis call, its answer as a Boolean
+
+   function Keycode_Of (Name : String) return long;
+   --  The X keycode of the named key, Key_Unknown when the name is
+   --  not one the vocabulary knows
+
+   function Keycode_Of (Name : String) return long is
+      use Ada.Characters.Handling;
+      N : constant String := To_Lower (Name);
+
+      --  The three letter rows of the layout, in keycode order: the
+      --  rows are physical, so alphabetical order would not do
+      Row_Top    : constant String := "qwertyuiop";
+      Row_Middle : constant String := "asdfghjkl";
+      Row_Bottom : constant String := "zxcvbnm";
+
+      function Position_In (Row : String; C : Character) return long;
+      --  The offset of C in Row, Key_Unknown when it is not there
+
+      function Position_In (Row : String; C : Character) return long is
+      begin
+         for I in Row'Range loop
+            if Row (I) = C then
+               return long (I - Row'First);
+            end if;
+         end loop;
+         return Key_Unknown;
+      end Position_In;
+
+   begin
+      if    N = "return" or else N = "enter" then
+         return 36;
+      elsif N = "escape" or else N = "esc" then
+         return 9;
+      elsif N = "tab" then
+         return 23;
+      elsif N = "backspace" then
+         return 22;
+      elsif N = "space" then
+         return 65;
+      elsif N = "delete" or else N = "del" then
+         return 119;
+      elsif N = "insert" then
+         return 118;
+      elsif N = "home" then
+         return 110;
+      elsif N = "end" then
+         return 115;
+      elsif N = "pageup" or else N = "page up" then
+         return 112;
+      elsif N = "pagedown" or else N = "page down" then
+         return 117;
+      elsif N = "up" then
+         return 111;
+      elsif N = "down" then
+         return 116;
+      elsif N = "left" then
+         return 113;
+      elsif N = "right" then
+         return 114;
+      elsif N'Length in 2 .. 3
+        and then N (N'First) = 'f'
+        and then (for all C of N (N'First + 1 .. N'Last)
+                  => C in '0' .. '9')
+      then
+         declare
+            Number : constant Integer :=
+                       Integer'Value (N (N'First + 1 .. N'Last));
+         begin
+            --  F1 to F10 are contiguous, F11 and F12 sit apart
+            if Number in 1 .. 10 then
+               return 67 + long (Number) - 1;
+            elsif Number = 11 then
+               return 95;
+            elsif Number = 12 then
+               return 96;
+            else
+               return Key_Unknown;
+            end if;
+         end;
+      elsif N'Length = 1 then
+         declare
+            C      : constant Character := N (N'First);
+            Offset : long;
+         begin
+            --  The three letter rows, then the digit row, where '0'
+            --  follows '9' instead of preceding '1'
+            Offset := Position_In (Row_Top, C);
+            if Offset /= Key_Unknown then
+               return 24 + Offset;
+            end if;
+            Offset := Position_In (Row_Middle, C);
+            if Offset /= Key_Unknown then
+               return 38 + Offset;
+            end if;
+            Offset := Position_In (Row_Bottom, C);
+            if Offset /= Key_Unknown then
+               return 52 + Offset;
+            end if;
+            if C in '1' .. '9' then
+               return 10 + long (Character'Pos (C)
+                                 - Character'Pos ('1'));
+            elsif C = '0' then
+               return 19;
+            else
+               return Key_Unknown;
+            end if;
+         end;
+      else
+         return Key_Unknown;
+      end if;
+   end Keycode_Of;
+
+   function Modifier_Code (Name : String) return long;
+   --  The X keycode of the named modifier, Key_Unknown when the name
+   --  is not one the vocabulary knows
+
+   function Modifier_Code (Name : String) return long is
+      use Ada.Characters.Handling;
+      N : constant String := To_Lower (Name);
+   begin
+      if    N = "ctrl" or else N = "control" then
+         return 37;
+      elsif N = "shift" then
+         return 50;
+      elsif N = "alt" then
+         return 64;
+      elsif N = "meta" or else N = "super" or else N = "win" then
+         return 133;
+      else
+         return Key_Unknown;
+      end if;
+   end Modifier_Code;
+
+   Max_Modifiers : constant := 4;
+   --  The most modifiers a combination may carry: no keyboard the
+   --  harness runs on holds more
+
+   function Atspi_Press_Key (Keys : String) return Boolean is
+      Plus     : constant Natural :=
+                   Ada.Strings.Fixed.Index (Keys, "+",
+                                            Ada.Strings.Backward);
+      Key_Name : constant String :=
+                   (if Plus = 0 then Keys
+                    else Keys (Plus + 1 .. Keys'Last));
+      Mods     : constant String :=
+                   (if Plus = 0 then ""
+                    else Keys (Keys'First .. Plus - 1));
+      Codes    : array (1 .. Max_Modifiers) of long :=
+                   [others => Key_Unknown];
+      Count    : Natural := 0;
+      Done     : Boolean := True;
+
+      procedure Send (Keycode : long; Synth : int) is
+         Sent : constant Boolean := Synthesized (Keycode, Synth);
+      begin
+         --  Every call is made, a failed one included: a modifier
+         --  left down would steer the steps that follow
+         Done := Done and Sent;
+      end Send;
+
+   begin
+      --  The modifiers first, left to right ("Ctrl+Shift+S" holds
+      --  Ctrl, then Shift), released in reverse order once the key
+      --  itself has been pressed and released
+      if Mods /= "" then
+         declare
+            From : Positive := Mods'First;
+         begin
+            loop
+               declare
+                  Next : constant Natural :=
+                           Ada.Strings.Fixed.Index
+                             (Mods (From .. Mods'Last), "+");
+                  Last : constant Natural :=
+                           (if Next = 0 then Mods'Last else Next - 1);
+                  Code : constant long :=
+                           Modifier_Code (Mods (From .. Last));
+               begin
+                  if Code = Key_Unknown then
+                     raise No_Backend_Available
+                       with "unknown key modifier """
+                          & Mods (From .. Last) & """ in """ & Keys
+                          & """ (gtk4 holds Ctrl, Shift, Alt and Meta,"
+                          & " cf. G060)";
+                  end if;
+                  Count := Count + 1;
+                  if Count > Max_Modifiers then
+                     raise No_Backend_Available
+                       with "too many modifiers in """ & Keys
+                          & """ (gtk4 holds at most"
+                          & Natural'Image (Max_Modifiers) & ", cf. G060)";
+                  end if;
+                  Codes (Count) := Code;
+                  exit when Next = 0;
+                  From := Next + 1;
+               end;
+            end loop;
+         end;
+      end if;
+      declare
+         Key : constant long := Keycode_Of (Key_Name);
+      begin
+         if Key = Key_Unknown then
+            raise No_Backend_Available
+              with "unknown key name """ & Key_Name & """ in """
+                 & Keys & """ (gtk4 injects the named keys and the"
+                 & " single printable characters, cf. G060)";
+         end if;
+         for M in 1 .. Count loop
+            Send (Codes (M), Atspi_Key_Press);
+         end loop;
+         Send (Key, Atspi_Key_Pressrelease);
+         for M in reverse 1 .. Count loop
+            Send (Codes (M), Atspi_Key_Release);
+         end loop;
+         if Count > 0 then
+            --  Let the release settle before the step that follows:
+            --  the daemon queues the events, so a key pressed while
+            --  the release is still in flight reads as a combination
+            --  (a Tab right after Ctrl+S arrives as Ctrl+Tab). Same
+            --  settle delay as the Return of G035 above.
+            delay 0.2;
+         end if;
+      end;
+      return Done;
+   end Atspi_Press_Key;
 
    --  The rendered text content of the named widget subtree: the
    --  same gathering as the window content, restricted to the
@@ -1967,5 +2311,27 @@ package body BBT.Backends.Gtk4 is
    begin
       return Atspi_Close_Window (Title);
    end Close_Window;
+
+   overriding function Focused_Widget_Is
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      return Atspi_Focused_Widget_Is (Role, Name);
+   end Focused_Widget_Is;
+
+   overriding procedure Press_Key
+     (The_Backend : in out Gtk4_Backend; Keys : String)
+   is
+      pragma Unreferenced (The_Backend);
+   begin
+      if not Atspi_Press_Key (Keys) then
+         raise No_Backend_Available
+           with "the accessibility daemon refused to inject """ & Keys
+              & """ (the synthesis needs an X display the XTest route"
+              & " reaches, cf. G060)";
+      end if;
+   end Press_Key;
 
 end BBT.Backends.Gtk4;

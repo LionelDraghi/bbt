@@ -177,6 +177,23 @@ package BBT.Backends.Gtk4 is
    --  process reaped (its main loop ended, or the process-level
    --  fallback close); False when no such window exists
 
+   overriding function Focused_Widget_Is
+     (The_Backend : Gtk4_Backend; Role : String; Name : String)
+      return Boolean;
+   --  The G030 focus assertion: the named widget is the one that
+   --  holds the keyboard focus, read from the STATE_FOCUSED bit the
+   --  toolkit maintains on the focused accessible
+
+   overriding procedure Press_Key
+     (The_Backend : in out Gtk4_Backend; Keys : String);
+   --  The G060/G105 key press: the named key ("Escape", "F10",
+   --  "Right") or the modifier combination ("Ctrl+S"), synthesized
+   --  by the accessibility device event controller into the focused
+   --  widget — a real key event, the application reacting the way it
+   --  reacts to its user's keys. Raises No_Backend_Available on a key
+   --  name or modifier the vocabulary does not know, and when the
+   --  daemon cannot inject (no X display on the XTest route)
+
    Registered : aliased Gtk4_Backend;
    --  The singleton backend instance: the bbt_gtk4 main sets
    --  BBT.Backends.Selected to Registered'Access at
