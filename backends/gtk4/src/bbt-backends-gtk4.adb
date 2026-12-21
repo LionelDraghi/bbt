@@ -516,13 +516,22 @@ package body BBT.Backends.Gtk4 is
       Target_Name_Set := True;
    end Atspi_Launch;
 
+   --  The window appearance step follows an application launch: the
+   --  fresh GTK 4 registration on the accessibility registry takes
+   --  whole seconds on a loaded session (the ToDoMVC witness notes),
+   --  so this step alone gets a longer deadline than Harness_Deadline.
+   --  The 12.0 value is the one that preceded 93c7e9e, which reduced
+   --  Harness_Deadline to 2.0 and broke the first scenario of the
+   --  shared suite on CI; 6.0 had been judged insufficient before that.
+   Window_Appears_Deadline : constant Duration := 12.0;
+
    function Atspi_Window_Appears (Expected_Title : String := "") return Boolean is
       function Try return Boolean is
         (Scan_For_Window (Expected_Title));
       function Poll is new Eventually (Try);
    begin
       Observed := Null_Unbounded_String;
-      return Poll;
+      return Poll (Timeout => Window_Appears_Deadline);
    end Atspi_Window_Appears;
 
    function Atspi_Observed_Title return String is
