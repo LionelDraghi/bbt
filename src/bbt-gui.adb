@@ -590,6 +590,10 @@ package body BBT.GUI is
                       & "window.bbt_alias_on = true;"
                       & "window.bbt_pos_node = n ? n.id : (d ? d.id : null);"
                       & "gnoga.pos_alias ();");
+      --  WholeRow's visible selection is maintained by changed.jstree.
+      --  The suppressed select_node calls do not emit it; emit it after
+      --  Expand so the plugin repaints the visible target without
+      --  replaying the select_node event.
    begin
       if UI_State.Wired
         and then Target'Length > 0
@@ -605,7 +609,10 @@ package body BBT.GUI is
                & "if (n && (!d || n.id !== d.id))"
                & " { inst.select_node (n, true, true); }"
                & Alias
-               & Expand));
+               & Expand
+               & "if (d || n) { inst.trigger('changed',"
+               & " {action:'select_node', node:(n || d),"
+               & "   selected:inst.get_selected()}); }"));
       end if;
    end Select_Tree_Node;
 
