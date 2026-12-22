@@ -15,7 +15,7 @@ Location | Text
 [src/bbt-scenarios-steps-validate_step_state.adb](../../src/bbt-scenarios-steps-validate_step_state.adb):15|   -- To move in Text_Utilities
 [src/bbt-scenarios.ads](../../src/bbt-scenarios.ads):57|   --  To be moved as dispatching in Writers
 [src/bbt-tests-actions-commands.adb](../../src/bbt-tests-actions-commands.adb):216|      --   a command producing its output in bursts separated by
-[src/bbt-tests-runner.adb](../../src/bbt-tests-runner.adb):120|      --  defensive code that should be replaced by
-[src/bbt-tests-runner.adb](../../src/bbt-tests-runner.adb):62|   --  Clearly not confortable with that function, it's magic.
+[src/bbt-tests-runner.adb](../../src/bbt-tests-runner.adb):143|      --  defensive code that should be replaced by
+[src/bbt-tests-runner.adb](../../src/bbt-tests-runner.adb):64|   --  Clearly not confortable with that function, it's magic.
 [src/bbt-writers-markdown_writers.adb](../../src/bbt-writers-markdown_writers.adb):160|      --  Path_To_Scen should be in Scenario_Type to avoid
 [src/bbt-writers-markdown_writers.adb](../../src/bbt-writers-markdown_writers.adb):219|      --  Path_To_Scen should be in Scenario_Type to avoid recomputing
