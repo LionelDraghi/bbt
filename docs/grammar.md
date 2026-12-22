@@ -1,25 +1,3 @@
-# Grammar
-
-*bbt* recognizes almost-plain-English sentences thanks to a
-[partial parser](https://devopedia.org/natural-language-parsing): it
-ignores everything that is not relevant to it, and only looks for a
-few keywords to recognize the skeleton of a sentence.
-
-When you write:
-
-> - Then I should get `version 15.0.0` (Fix #2398 and #2402)
-
-*bbt* only sees two keywords and one parameter:
-
-> - **Then** ~~I should~~ **get** `version 15.0.0` ~~(Fix #2398 and #2402)~~
-
-As a result, the writer enjoys a lot of flexibility, and is not
-constrained by a rigid grammar as in a scripting language: steps can
-be written in almost natural English.
-
-The table below lists all the skeletons *bbt* recognizes. It is also
-available with `bbt help grammar`.
-
 | Prep  |         |Subject |       Verb       | Object |         Action          | Code block expected | Use Example |  
 |-------|---------|--------|------------------|--------|-------------------------|---------------------|-------------|  
 | Given |         |        | is          | `file`            | CHECK_FILE_EXISTENCE       |            | - Given there is a `config.ini` file |  
@@ -76,6 +54,7 @@ available with `bbt help grammar`.
 | Then  |         | exit   | is          | `text`            | EXIT_CODE_IS               |            | - Then the exit code is `2` |  
 | Then  |         | window | appears     |                   | GUI_WINDOW_APPEARS         |            | - Then a window appears / a `title` window appears |  
 | Then  |         |        | is          | `window name`     | GUI_WINDOW_APPEARS         |            | - Then there is a window named `title` |  
+| Then  |         |        | appears     |                   | GUI_DIALOG_APPEARS         |            | - Then a `name` dialog eventually appears |  
 | Then  |         |        | is          | `widget name`     | GUI_WIDGET_EXISTS          |            | - Then there is a `role` named `name` |  
 | Then  |         |        | is          | enabled | disabled | selected
                                                              | GUI_WIDGET_STATE           |            | - Then the `name` `role` is enabled / disabled / selected / checked |  

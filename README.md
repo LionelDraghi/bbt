@@ -49,9 +49,9 @@ still experimental and unpublished (see
   tests live in the same Markdown files you already write — README,
   user guide, spec — not in a parallel test suite that silently rots.
 - **Plain English, forgiving grammar.** Steps are recognized by a
-  partial parser: *bbt* picks the keywords and backticked arguments it
-  needs, and ignores the rest of the sentence, comments included. No
-  rigid grammar, no scripting language — see the
+  [partial parser](docs/UG.md#partial-parsing): *bbt* picks the keywords
+  and backticked arguments it needs, and ignores the rest of the sentence,
+  comments included. No rigid grammar, no scripting language — see the
   [grammar reference](docs/grammar.md).
 - **No constraint on your documents.** *bbt* only reads the `Scenario`
   and `Example` sections; structure the rest as you want, and use every

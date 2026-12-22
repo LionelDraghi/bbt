@@ -40,9 +40,16 @@
 - textbox
 - checkbox
 - dialog
+- menubar
+- menu
+- menuitem
+- status
 - press
 - close
 - select
+- focus
+- key
+- eventually
 - enabled
 - disabled
 - into

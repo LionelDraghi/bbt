@@ -3,6 +3,7 @@ User Guide  <!-- omit from toc -->
 
 - [Where to start](#where-to-start)
 - [Anatomy of a scenario](#anatomy-of-a-scenario)
+  - [Partial parsing](#partial-parsing)
 - [Features](#features)
   - [Cleanup](#cleanup)
   - [Background](#background)
@@ -63,6 +64,25 @@ Everything else in the file is ignored: *bbt* stays out of your way, and you can
 ```
 bbt explain my_scenario.md
 ```
+
+### Partial parsing
+
+*bbt* recognizes almost-plain-English sentences thanks to a
+[partial parser](https://devopedia.org/natural-language-parsing): it
+ignores everything that is not relevant to it, and only looks for a
+few keywords to recognize the skeleton of a sentence.
+
+When you write:
+
+> - Then I should get `version 15.0.0` (Fix #2398 and #2402)
+
+*bbt* only sees two keywords and one parameter:
+
+> - **Then** ~~I should~~ **get** `version 15.0.0` ~~(Fix #2398 and #2402)~~
+
+As a result, the writer enjoys a lot of flexibility, and is not
+constrained by a rigid grammar as in a scripting language: steps can
+be written in almost natural English.
 
 The full list of recognized sentence skeletons is in the [grammar reference](grammar.md), also available with `bbt help grammar`.
 
