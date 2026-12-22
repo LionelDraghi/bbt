@@ -225,7 +225,7 @@ jobs:
         env:
           GNAT_FILE_NAME_CASE_SENSITIVE: ${{ startsWith(matrix.os, 'macos') && '1' || '' }}
           # cf. https://forum.ada-lang.io/t/name-file-casing-error-on-darwin/1795
-        run: make -k
+        run: make -k RESULTS_DIR=docs/tests_results/${OS_PLATFORM}/validation
 
       - name: Save summary
         if: always()

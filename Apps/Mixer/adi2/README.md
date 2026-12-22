@@ -46,8 +46,9 @@ The suite is the specification itself: the Features chapter of
 `../Mixer.md` holds the scenarios, one document for the three backends.
 `make check` runs it with `--backend=adi2` once the backend is in the
 `PATH` (`make -C ../../../backends check-adi2 APPLICATION=Mixer` does
-both), and records the run in
-`docs/tests_results/<Platform>/<profile>/mixer_adi2_gui_results.*`.
+both), and records the run in `tests/results/` locally (or in
+`docs/tests_results/<Platform>/<profile>/` for CI) as
+`mixer_adi2_gui_results.*`.
 
 ## What is implemented
 

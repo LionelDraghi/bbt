@@ -11,14 +11,16 @@ APP := editor
 # overrides it).
 PORT := 8080
 
-# The backend under test, and where its runs are recorded.
+# The backend under test, and where its runs are recorded. Local runs
+# use tests/results/; CI can override RESULTS_DIR with the published
+# docs/tests_results/<platform>/<profile>/ directory.
 BACKEND := webapp
 PROFILE ?= validation
 PLATFORM := $(shell uname -s)
 ifeq ($(OS), Windows_NT)
 	PLATFORM := Windows
 endif
-RESULTS_DIR ?= ../../../docs/tests_results/$(PLATFORM)/$(PROFILE)
+RESULTS_DIR ?= ../../../tests/results
 REPORT := $(APP)_$(BACKEND)_gui_results
 
 # The suite is the specification itself: its Features chapter holds the

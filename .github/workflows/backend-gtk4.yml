@@ -125,7 +125,7 @@ jobs:
           export PATH="$(pwd):$(pwd)/backends/gtk4:$PATH"
           xvfb-run -a dbus-run-session -- bash -c '
             cd Apps/ToDoMVC/gtk4
-            make -s check BBT_OPTIONS=--keep_going
+            make -s check BBT_OPTIONS=--keep_going RESULTS_DIR=../../../docs/tests_results/Linux/validation
           '
 
       - name: Publish the gtk4 results

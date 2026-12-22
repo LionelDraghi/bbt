@@ -37,6 +37,11 @@ IMPLEMENTED := gtk4 webapp adi2
 #   make check-gtk4 APPLICATION=Mixer        # Apps/Mixer
 APPLICATION ?= ToDoMVC
 
+# RESULTS_ROOT is repository-root-relative; RESULTS_DIR is relative to
+# this Makefile. The root and tests Makefiles pass both when delegating.
+RESULTS_ROOT ?= tests/results
+RESULTS_DIR ?= ../$(RESULTS_ROOT)
+
 # Per-backend parameters: the project file (each one withs the
 # common library project transitively), the witness application
 # directory, and the built executable path (Exec_Dir ./. in each
@@ -102,14 +107,12 @@ check: $(foreach b,$(IMPLEMENTED),check-$(b))
 all: check
 	@:
 
-# Each check-<b> records the run where the CLI suites do: the witness
-# Makefile writes the JUnit and Markdown reports in the platform results
-# directory, named after the backend
-# (docs/tests_results/<Platform>/<profile>/<backend>_gui_results.*, cf.
-# docs/gui_matrix.md), and the backend CI publishes them the way the
-# main workflow publishes the CLI results. This doc target keeps the doc
-# chain uniform (the root make doc calls it like the tests/ one) and is
-# the place holder for the future generated docs of the backend crates.
+# Each check-<b> records the run in the selected results directory:
+# tests/results locally, or docs/tests_results/<platform>/<profile>/
+# when CI overrides RESULTS_DIR. The witness Makefile names the reports
+# after the backend. This doc target keeps the doc chain uniform (the
+# root make doc calls it like the tests/ one) and is the place holder
+# for the future generated docs of the backend crates.
 doc:
 	echo === doc prod
 	echo OK
@@ -138,7 +141,8 @@ check-%: build-%
 	  fi
 	@ echo "=== checking the $* backend"
 	export PATH="$(ROOT):$(ROOT)/backends/$*:$$PATH"; \
-	$(MAKE) -s check --directory=$($*_WITNESS)
+	$(MAKE) -s check --directory=$($*_WITNESS) \
+	  RESULTS_DIR=../../../$(RESULTS_ROOT)
 
 witness-%:
 	@ if [ -z "$($*_WITNESS)" ]; then \

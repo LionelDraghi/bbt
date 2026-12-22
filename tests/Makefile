@@ -19,15 +19,12 @@ else
 	REFRESH := ln -fs
 endif
 
-# Local test results land in a profile-suffixed directory: validation
-# by default, release when replayed by the release chain (cf. the
-# root Makefile). The whole docs/tests_results level is git-ignored:
-# only CI runs are recorded, staged at the same paths by the CI
-# workflows with git add -f, so that a local run can be diffed, in
-# the editor, against the last committed run of the same profile
-# (outputs are comparable, run times are not).
+# Local test results are ephemeral development aids in results/, below
+# tests/. CI overrides RESULTS_DIR with the docs/tests_results path.
+# RESULTS_ROOT is repository-root-relative and is used for delegation.
 PROFILE ?= validation
-RESULTS_DIR ?= ../docs/tests_results/$(PLATFORM)/$(PROFILE)
+RESULTS_ROOT ?= tests/results
+RESULTS_DIR ?= results
 
 # The GUI assets used by the bbt --gui debugger, in tests/: junction
 # links to ../bbt_dbg on Windows, symlinks on the other platforms (recreated
@@ -99,9 +96,9 @@ help:
 	@ echo "                   and fetch the badge"
 	@ echo "  clean         : fallback removing the artifacts of direct"
 	@ echo "                   runs made without --cleanup=full, keeping"
-	@ echo "                   the built binaries and links usable"
+	@ echo "                   binaries, links and ignored local results"
 	@ echo "  distclean     : remove everything that can be rebuilt,"
-	@ echo "                   including binaries and links"
+	@ echo "                   including local results, binaries and links"
 	@ echo ""
 	@ echo "To run a single test: make <test id> (e.g. make A300) from the"
 	@ echo "root directory: it runs the scenario with the right options, and"
@@ -138,8 +135,9 @@ help:
 	    s=$${s# }; \
 	    echo "=== running: GUI feature $@, stories: $$s"; \
 	    $(MAKE) -s --directory=../backends witness-gtk4; \
-	    $(MAKE) -s --directory=../backends check-gtk4 \
-	            BBT_OPTIONS="--keep_going --cleanup=full" STORY="$$s"; \
+	    $(MAKE) -s --directory=../backends \
+	            RESULTS_ROOT=$(RESULTS_ROOT) RESULTS_DIR=../$(RESULTS_ROOT) \
+	            check-gtk4 BBT_OPTIONS="--keep_going --cleanup=full" STORY="$$s"; \
 	    exit 0; \
 	fi; \
 	echo "=== running: (cd tests && ./bbt $(COMMON_OPTIONS) $(EXCLUDE) $(NEEDS_SHELL_EXCLUDE) $(if $(GUI),--gui,) $$f)"; \
@@ -147,14 +145,9 @@ help:
 
 
 
-# To keep the trace of the run on each platform, the test results
-# are stored in a directory per platform (Linux, Windows, Darwin).
-# Note that we can't just append the platform to the file name and put all
-# the results in the same directory, because we need to separate what is 
-# submitted to mlc (the tools to check the links in md files), otherwise it 
-# will raise a lot of error on Windows files when run on Linux box, and vice
-# versa. (and mlc command line is not flexible enough to run  
-# "--ignore *_Windows.md")
+# CI records remain separated by platform and profile because mlc checks
+# the published Markdown files. Local reports in tests/results are ignored
+# by the mlc invocations in the root Makefile.
 
 build:
 	@ $(MAKE) -s build --directory=file_utilities_tests
@@ -258,8 +251,8 @@ check: setup bbt$(EXE_SUFFIX) sut$(EXE_SUFFIX) features examples non_reg unit_te
 	@ # =====================================================================
 	@ # WARNING : remember that bbt output file must be output directly in
 	@ # the right directory, and NOT in the current directory and then moved to 
-	@ # docs/test_results, otherwise relative path in the results file to the 
-	@ # scenario files will be wrong!
+	@ # the selected results directory, otherwise relative paths in the
+	@ # results file to the scenario files will be wrong!
 	@ # =====================================================================
 	
 	@ $(MAKE) -s clean --directory=file_utilities_tests
@@ -300,13 +293,13 @@ clean:
 	       verbose_output_NOK.md verbose_output_OK.md \
 	       time_attribute.md time_attribute.xml
 	@ - rm -f all_results.xml result.xml result2.xml windows_results.xml
-	# Same policy as the root clean: drop the ignored local results,
-	# keep the tracked CI records (diffable against new local runs).
-	@ - git clean -fqX $(RESULTS_DIR)
+	# Ignored local results in results/ are preserved by clean;
+	# distclean removes them below.
 	@ if [ -d ../bbt_dbg ]; then $(MAKE) -s gui_assets; fi
 
-# distclean also removes the binaries and the links
+# distclean also removes the ignored local results, binaries and links
 distclean: clean
+	@ - rm -rf results
 	@ - rm -f bbt bbt.exe sut sut.exe gcc rpl rpl.exe
 	@ $(MAKE) clean --directory=file_utilities_tests
 

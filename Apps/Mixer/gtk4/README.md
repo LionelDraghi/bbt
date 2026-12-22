@@ -40,10 +40,9 @@ specification itself, one bbt document for the three backends — with
 `--backend=gtk4` once the backend is in the `PATH`
 (`make -C ../../../backends check-gtk4 APPLICATION=Mixer` does both).
 
-The report lands next to the CLI suites' and ToDoMVC's, in
-`docs/tests_results/<Platform>/<profile>/`, named after the
-application and the backend:
-`mixer_gtk4_gui_results.xml` and `.md`.
+The report lands in `tests/results/` locally, or in
+`docs/tests_results/<Platform>/<profile>/` for CI, named after the
+application and the backend: `mixer_gtk4_gui_results.xml` and `.md`.
 
 ## What is implemented
 

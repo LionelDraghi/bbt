@@ -61,8 +61,10 @@ make check
 ```
 
 The run goes through the bbt launcher (`--backend=gtk4`), records its
-results in `docs/tests_results/<platform>/<profile>/editor_gtk4_gui_results.*`
-and prints the exact command line. It needs a display with the
-accessibility bus, and it injects real key events: a headless CI runs
+results in `tests/results/` locally (or in
+`docs/tests_results/<platform>/<profile>/` when CI overrides `RESULTS_DIR`)
+as `editor_gtk4_gui_results.*`, and prints the exact command line. It
+needs a display with the accessibility bus, and it injects real key events:
+a headless CI runs
 it under `xvfb-run` inside a `dbus-run-session`, on an idle desktop
 for the interactive case.

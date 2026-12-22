@@ -11,16 +11,17 @@ else
 	EXE_SUFFIX :=
 endif
 
-# Test results directories (cf. AGENTS.md, Test results, and the
-# template project): the local runs of the suites write to
-# docs/tests_results/<platform>/<profile>/, git-ignored; only CI runs
-# are recorded, staged at the same paths by the CI workflows (with
-# git add -f), so that a local run can be diffed, in the editor,
-# against the last committed run of the same profile. Outputs are
-# comparable; the run times are not (two machines never agree).
+# Test results have two distinct destinations. Local runs are ephemeral
+# development aids in tests/results/, which is git-ignored. CI runs
+# override RESULTS_DIR with docs/tests_results/<platform>/<profile>/;
+# only those records are staged by the workflows (with git add -f).
+# RESULTS_DIR is repository-root-relative here. SUBMAKE_RESULTS gives
+# sub-makes a path relative to their own directory plus the root-relative
+# value used for further delegation.
 PROFILE ?= validation
-RESULTS_ROOT := docs/tests_results/$(PLATFORM)
-RESULTS_DIR = $(RESULTS_ROOT)/$(PROFILE)
+RESULTS_DIR ?= tests/results
+RESULTS_ROOT = $(RESULTS_DIR)
+SUBMAKE_RESULTS = RESULTS_ROOT=$(RESULTS_ROOT) RESULTS_DIR=../$(RESULTS_ROOT)
 
 # Binary packaging (cf. docs/proposed/bin_crate.md, and
 # tools/bin_archive.sh): the archive of the current platform, in the
@@ -55,7 +56,7 @@ help:
 	echo "  release      : full release chain: complete clean (distclean),"
 	echo "                 release builds (bbt and tools), then a full"
 	echo "                 test replay on the release executable, with the"
-	echo "                 results under $(RESULTS_ROOT)/release"
+	echo "                 results under $(RESULTS_DIR)"
 	echo "  tools        : build the sut and rpl tools, and create the"
 	echo "                 sut, bbt and gcc links in tests/"
 	echo "  check [cli (default) | gtk4 | webapp | adi2 | webserver | all ]"
@@ -75,9 +76,8 @@ help:
 	echo "                 check it in a clean directory, print its sha256"
 	echo "  bin-check    : resolve, then install the bbt_bin crate of this"
 	echo "                 platform, from a local index, and run a scenario with it"
-	echo "  clean        : remove the test run artifacts and the backend"
-	echo "                 build residues only, keeping binaries and"
-	echo "                 links usable"
+	echo "  clean        : remove test run debris and backend build residues,"
+	echo "                 preserving binaries, links and ignored local results"
 	echo "  distclean    : remove everything that can be rebuilt,"
 	echo "                 including binaries and links"
 	echo ""
@@ -93,8 +93,8 @@ tools:
 	echo === building tools
 	cd tools && alr build --release
 
-	$(MAKE) -s setup --directory=tests
-	$(MAKE) -s build --directory=tests
+	$(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) setup
+	$(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) build
 
 build:
 	echo
@@ -151,7 +151,7 @@ build-release:
 # starts from a complete clean (distclean), rebuilds bbt in release
 # mode and the tools (which also recreates the tests/ links and the
 # unit test program), then replays the whole suite on the release
-# executable, writing the results under $(RESULTS_ROOT)/release.
+# executable, writing the results under $(RESULTS_DIR).
 # bbt is rebuilt before the tools: the tools target runs the tests/
 # setup, which refreshes the links from the binaries.
 release:
@@ -172,13 +172,13 @@ BACKEND ?= cli
 
 check: bbt$(EXE_SUFFIX)
 	@ if [ -n "$(filter-out cli all,$(BACKEND))" ]; then \
-	    $(MAKE) -s --directory=backends check-$(BACKEND); \
+	    $(MAKE) -s --directory=backends $(SUBMAKE_RESULTS) check-$(BACKEND); \
 	  elif [ -n "$(filter gtk4 webapp adi2 webserver,$(MAKECMDGOALS))" ] \
 	    && [ "$(BACKEND)" != "all" ]; then \
-	    $(MAKE) -s --directory=backends \
+	    $(MAKE) -s --directory=backends $(SUBMAKE_RESULTS) \
 	            check-$(filter gtk4 webapp adi2 webserver,$(MAKECMDGOALS)); \
 	  elif [ "$(BACKEND)" = "all" ]; then \
-	    $(MAKE) -s test-run; $(MAKE) -s --directory=backends all; \
+	    $(MAKE) -s test-run; $(MAKE) -s --directory=backends $(SUBMAKE_RESULTS) all; \
 	  else \
 	    $(MAKE) -s test-run; \
 	  fi
@@ -190,13 +190,13 @@ check: bbt$(EXE_SUFFIX)
 # that the release chain fully orders its own steps.
 test-run: sut$(EXE_SUFFIX) rpl$(EXE_SUFFIX)
 	echo '=== running the tests (profile: $(PROFILE))'
-	@ $(MAKE) -s check --directory=tests RESULTS_DIR=../$(RESULTS_DIR)
+	@ $(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) check
 
 features: bbt$(EXE_SUFFIX) sut$(EXE_SUFFIX)
-	$(MAKE) -s features --directory=tests
+	$(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) features
 
 examples: bbt$(EXE_SUFFIX) sut$(EXE_SUFFIX)
-	$(MAKE) -s examples --directory=tests
+	$(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) examples
 
 # Alias: the sanity alias must carry an explicit (empty) recipe, else
 # make would pick the catch-all single-test rule below to build it.
@@ -212,12 +212,12 @@ sanity: examples
 # otherwise replay the whole backend suite again.
 gtk4 webapp adi2:
 	@ if [ -z "$(filter check,$(MAKECMDGOALS))" ]; then \
-	    $(MAKE) -s --directory=backends check-$@; \
+	    $(MAKE) -s --directory=backends $(SUBMAKE_RESULTS) check-$@; \
 	  fi
 
 doc: ./bbt$(EXE_SUFFIX)
 	echo === doc prod
-	@ $(MAKE) -s doc --directory=tests
+	@ $(MAKE) -s --directory=tests $(SUBMAKE_RESULTS) doc
 	@ $(MAKE) -s doc --directory=backends
 
 	./bbt help grammar  > docs/grammar.md
@@ -236,11 +236,11 @@ doc: ./bbt$(EXE_SUFFIX)
 
 	echo Checking links in md files
 ifeq ($(OS), Windows_NT)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Linux --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
+	- mlc --ignore-path tests/results --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Linux --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK
 else ifeq ($(PLATFORM), Darwin)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Linux | grep '\[Err' && echo OK 
+	- mlc --ignore-path tests/results --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Linux | grep '\[Err' && echo OK
 else ifeq ($(PLATFORM), Linux)
-	- mlc --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK 
+	- mlc --ignore-path tests/results --ignore-path alire --ignore-path Apps/ToDoMVC/gtk4/alire --ignore-path Apps/ToDoMVC/web/alire --ignore-path Apps/ToDoMVC/adi2/alire --ignore-path Apps/Mixer/gtk4/alire --ignore-path docs/tests_results/Windows --ignore-path docs/tests_results/Darwin | grep '\[Err' && echo OK
 else
 	echo "Unknown platform $(PLATFORM)"
 	exit 1
@@ -291,11 +291,8 @@ clean:
 	@ - rm -rf $(BIN_DIR)
 	@ - rm -rf config.ini *.out dir* tmp.txt output2.txt \
 	  main main.c main$(EXE_SUFFIX) tmp html js css
-	# The local results (ignored files in the profile directories) go
-	# as well, but the tracked CI records at the same paths stay, so
-	# that a local run can still be diffed against the last committed
-	# one (cf. AGENTS.md, Test results).
-	@ - git clean -fqX $(RESULTS_ROOT)/validation $(RESULTS_ROOT)/release
+	# Ignored local results in tests/results are preserved by clean;
+	# tests/distclean removes them during a full clean.
 	echo OK
 	echo
 

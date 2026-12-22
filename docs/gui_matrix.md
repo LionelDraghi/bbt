@@ -127,16 +127,16 @@ nothing.
 
 ## Recorded runs
 
-Each check writes its JUnit report and its Markdown index where the CLI
-suites write theirs: `docs/tests_results/<platform>/<profile>/`, named
-after the backend (`<backend>_gui_results.xml`, `<backend>_gui_results.md`),
-by the witness Makefile of the backend (`make check` in
-`Apps/ToDoMVC/<kind>`, reached through `make -C backends check-<kind>`).
-One flat directory per platform keeps every result of a run — CLI and
-GUI — in a single listing. The records are git-ignored like the CLI
-ones, and a backend CI publishes them with `git add -f`, so that a
-column of this page can be diffed against the last recorded run of the
-same platform.
+Each check writes its JUnit report and its Markdown index in the selected
+results directory: `tests/results/` for local runs, or
+`docs/tests_results/<platform>/<profile>/` when CI overrides `RESULTS_DIR`.
+Reports are named after the backend (`<backend>_gui_results.xml` and
+`<backend>_gui_results.md`) by the witness Makefile of the backend
+(`make check` in `Apps/ToDoMVC/<kind>`, reached through
+`make -C backends check-<kind>`). Local reports are ephemeral development
+aids. CI keeps one flat directory per platform and profile, and publishes
+the records with `git add -f`, so that a column of this page can be diffed
+against the last recorded run of the same platform.
 
 | Column | Evidence |
 |--------|----------|

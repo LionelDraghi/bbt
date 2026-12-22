@@ -7,12 +7,10 @@
 
 APP := mixer
 
-# The backend under test, and where its runs are recorded: one flat
-# directory per platform and profile, the same as the CLI suites
-# (tests/Makefile). A backend names its report after itself and the
-# application it drove, so that the second witness app does not
-# overwrite the first one's record: <Platform>/<profile>/
-# <app>_<backend>_gui_results.*.
+# The backend under test, and where its runs are recorded. Local runs
+# use tests/results/; CI can override RESULTS_DIR with the published
+# docs/tests_results/<platform>/<profile>/ directory. Report names include
+# the application and backend to avoid overwriting other witnesses.
 BACKEND := gtk4
 PROFILE ?= validation
 PLATFORM := $(shell uname -s)
@@ -21,7 +19,7 @@ ifeq ($(OS), Windows_NT)
 	# directory name must not follow the MSYS or Windows version.
 	PLATFORM := Windows
 endif
-RESULTS_DIR ?= ../../../docs/tests_results/$(PLATFORM)/$(PROFILE)
+RESULTS_DIR ?= ../../../tests/results
 REPORT := $(APP)_$(BACKEND)_gui_results
 
 # Where Alire materializes the GtkAda pin: a directory named after the

@@ -7,11 +7,10 @@
 
 APP := todomvc
 
-# The backend under test, and where its runs are recorded: one flat
-# directory per platform and profile, the same as the CLI suites
-# (tests/Makefile). The backend names its report instead of taking a
-# subdirectory of its own, so that every result of a platform shows in
-# one listing: <Platform>/<profile>/<backend>_gui_results.xml.
+# The backend under test, and where its runs are recorded. Local runs
+# use tests/results/; CI can override RESULTS_DIR with the published
+# docs/tests_results/<platform>/<profile>/ directory. Reports are named
+# after the application and backend.
 BACKEND := adi2
 PROFILE ?= validation
 PLATFORM := $(shell uname -s)
@@ -20,7 +19,7 @@ ifeq ($(OS), Windows_NT)
 	# directory name must not follow the MSYS or Windows version.
 	PLATFORM := Windows
 endif
-RESULTS_DIR ?= ../../../docs/tests_results/$(PLATFORM)/$(PROFILE)
+RESULTS_DIR ?= ../../../tests/results
 
 # The suite is the specification itself: its Features chapter holds the
 # scenarios, one bbt document for the three backends.

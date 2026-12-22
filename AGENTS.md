@@ -31,8 +31,9 @@ first, so they are restated here on purpose:
   `git restore`, `git checkout <rev> --`, `git stash`, `git reset`,
   `git rm`, `git clean`. A wrong edit is edited again — fix forward;
 - the working tree is the review surface: work in the project, never in
-  a scratch directory, and never redirect `RESULTS_DIR` or another
-  documented output path;
+  a scratch directory, and never redirect `RESULTS_DIR` outside the
+  documented local (`tests/results/`) and CI (`docs/tests_results/`)
+  output paths;
 - a tracked file that differs from HEAD — generated documentation, a
   results index, a metric badge — is a change to report, not an
   artefact to remove.
@@ -52,7 +53,16 @@ The shared build pointers apply ([reference repository on GitHub](https://github
 - `make doc` regenerates the generated docs (help reference files, fixme and issues indexes, badges) and checks the links with mlc.
 - `make install` copies bbt to `~/bin`.
 - Scenario sources live in `docs/cli_features/` and `docs/examples/`; `tests/` is the run directory, and also hosts the unit and non-regression suites (`expect_test`, `file_utilities_tests`, `non_reg_tests`, `spawn_test`, `utilada_test`).
-- Deviation on `clean`: `make clean` removes the test-run artefacts only, keeping the built binaries and links usable; `make distclean` matches the shared full clean (everything that can be rebuilt).
+- Deviation on `clean`: `make clean` removes the test-run debris but preserves the ignored local results in `tests/results/`; `make distclean` also removes those results and matches the shared full clean (everything that can be rebuilt)..
+
+## Test results
+
+Local runs write ephemeral reports to `tests/results/`, which is
+git-ignored and is not documentation of a versioned executable. CI
+workflows explicitly set `RESULTS_DIR` to
+`docs/tests_results/<platform>/<profile>/`; only those CI records are
+tracked with `git add -f`. This is a bbt-specific exception to the shared
+same-path test-results policy.
 
 ## Test procedure
 

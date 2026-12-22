@@ -54,8 +54,8 @@ document for the three backends. `make check` runs them with
 `--backend=webapp` (add `GUI=1` to follow the run in the interactive
 `--gui` debugger window).
 
-The report lands next to the CLI suites' and the other witnesses', in
-`docs/tests_results/<Platform>/<profile>/`, named after the
+The report lands in `tests/results/` locally, or in
+`docs/tests_results/<Platform>/<profile>/` for CI, named after the
 application and the backend: `mixer_webapp_gui_results.xml` and `.md`.
 
 ## What is implemented

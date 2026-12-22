@@ -61,8 +61,8 @@ The webapp backend implements every step form the specification
 uses, and `make check` is green on all its scenarios. The other
 toolkit's projection runs the same scenarios with its own backend.
 
-The report lands next to the other witnesses', in
-`docs/tests_results/<Platform>/<profile>/`, named after the
+The report lands in `tests/results/` locally, or in
+`docs/tests_results/<Platform>/<profile>/` for CI, named after the
 application and the backend: `editor_webapp_gui_results.xml` and `.md`.
 
 ## Notes for the webdriver backend users
