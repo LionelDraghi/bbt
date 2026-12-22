@@ -42,9 +42,7 @@ ifeq ($(OS), Windows_NT)
 # mklink then names the junction after the loop variable.
 gui_assets:
 	@ for A in html js css ; do \
-	  if [ -e $$A ] ; then \
-	    echo "  $$A already there" ; \
-	  else \
+	  if [ ! -e $$A ] ; then \
 	    Link=$$(cygpath -w "$(CURDIR)/$$A") ; \
 	    Target=$$(cygpath -w "$(CURDIR)/../bbt_dbg/$$A") ; \
 	    cmd //c "mklink /J $$Link $$Target" ; \
@@ -206,11 +204,13 @@ endif
 NEEDS_SHELL_EXCLUDE := $(foreach s,dash zsh fish pwsh,\
   $(if $(shell command -v $(s) 2>/dev/null),,--exclude needs_$(s)))
 
+# The root Makefile invokes its sub-makes with -s: trace the bbt commands
+# explicitly so that their command lines remain visible in every invocation.
 features: setup
 	@ # Then test all the features
 	@ echo 1. features tests ================
-	@ ./bbt --version
-	./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
+	@ set -x; ./bbt --version
+	@ set -x; ./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
 	--exclude @Flaky \
 	$(EXCLUDE) \
 	$(NEEDS_SHELL_EXCLUDE) \
@@ -223,8 +223,8 @@ features: setup
 examples: setup
 	@ # Check examples
 	@ echo 2. examples check ================
-	@ ./bbt --version
-	./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
+	@ set -x; ./bbt --version
+	@ set -x; ./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
 	$(if $(GUI),,--junit $(RESULTS_DIR)/examples_results.xml) \
 	--index $(RESULTS_DIR)/examples_results.md \
 	../docs/examples || echo KO, check the availability of gcc on your platform "********"
@@ -232,14 +232,14 @@ examples: setup
 	@ # The usage documents are not run (their scenarios need some
 	@ # non available exes), but they are parsed by bbt, so that we
 	@ # can check that they are valid.
-	./bbt --quiet explain ../docs/usages
+	@ set -x; ./bbt --quiet explain ../docs/usages
 	@ echo
 
 non_reg: setup
 	@ # Then run non reg tests
 	@ echo 3. non regression tests ==========
-	@ ./bbt --version
-	./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
+	@ set -x; ./bbt --version
+	@ set -x; ./bbt $(if $(GUI),--gui,) $(COMMON_OPTIONS) \
 	$(if $(GUI),,--junit $(RESULTS_DIR)/non_reg_tests.xml) \
 	$(if $(GUI),,--index $(RESULTS_DIR)/non_reg_tests.md) \
 	../tests/non_reg_tests
