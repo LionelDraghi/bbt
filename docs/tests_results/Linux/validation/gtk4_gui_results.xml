@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="gtk4_gui_results" tests="15" failures="0" errors="0" skipped="0" time="22.682930000">
-  <testsuite name="../ToDoMVC.md" tests="15" failures="0" errors="0" skipped="0" time="22.682930000">
-    <testcase name="the creation line is ready for a new task" classname="../ToDoMVC.md" time="3.084289000"/>
-    <testcase name="the user adds a task" classname="../ToDoMVC.md" time="0.444820000"/>
-    <testcase name="the user adds several tasks, and validating the field creates one" classname="../ToDoMVC.md" time="1.058317000"/>
-    <testcase name="a duplicate title is refused" classname="../ToDoMVC.md" time="0.739039000"/>
-    <testcase name="a completed todo moves to the Done list" classname="../ToDoMVC.md" time="0.912410000"/>
-    <testcase name="completing several tasks" classname="../ToDoMVC.md" time="1.722887000"/>
-    <testcase name="forget deletes the done todos for good" classname="../ToDoMVC.md" time="1.081815000"/>
-    <testcase name="a purged todo never comes back" classname="../ToDoMVC.md" time="2.811879000"/>
-    <testcase name="the edition actions wait for a selection" classname="../ToDoMVC.md" time="0.220392000"/>
-    <testcase name="the user edits the second item, and that one is edited" classname="../ToDoMVC.md" time="2.829685000"/>
-    <testcase name="delete removes the selected todo and selects the next one" classname="../ToDoMVC.md" time="3.398630000"/>
-    <testcase name="deleting the last of the list clears the selection" classname="../ToDoMVC.md" time="0.445370000"/>
-    <testcase name="the done zone follows the show control" classname="../ToDoMVC.md" time="2.568845000"/>
-    <testcase name="unchecking show clears a selection held by the done zone" classname="../ToDoMVC.md" time="0.062312000"/>
-    <testcase name="the todos and the show state survive a restart" classname="../ToDoMVC.md" time="1.299471000"/>
+<testsuites name="gtk4_gui_results" tests="15" failures="0" errors="0" skipped="0" time="23.778600000">
+  <testsuite name="../ToDoMVC.md" tests="15" failures="0" errors="0" skipped="0" time="23.778600000">
+    <testcase name="the creation line is ready for a new task" classname="../ToDoMVC.md" time="3.911200000"/>
+    <testcase name="the user adds a task" classname="../ToDoMVC.md" time="0.457503000"/>
+    <testcase name="the user adds several tasks, and validating the field creates one" classname="../ToDoMVC.md" time="1.068825000"/>
+    <testcase name="a duplicate title is refused" classname="../ToDoMVC.md" time="0.648339000"/>
+    <testcase name="a completed todo moves to the Done list" classname="../ToDoMVC.md" time="0.897918000"/>
+    <testcase name="completing several tasks" classname="../ToDoMVC.md" time="1.777466000"/>
+    <testcase name="forget deletes the done todos for good" classname="../ToDoMVC.md" time="1.105173000"/>
+    <testcase name="a purged todo never comes back" classname="../ToDoMVC.md" time="2.849504000"/>
+    <testcase name="the edition actions wait for a selection" classname="../ToDoMVC.md" time="0.225010000"/>
+    <testcase name="the user edits the second item, and that one is edited" classname="../ToDoMVC.md" time="2.872327000"/>
+    <testcase name="delete removes the selected todo and selects the next one" classname="../ToDoMVC.md" time="3.482726000"/>
+    <testcase name="deleting the last of the list clears the selection" classname="../ToDoMVC.md" time="0.460192000"/>
+    <testcase name="the done zone follows the show control" classname="../ToDoMVC.md" time="2.618349000"/>
+    <testcase name="unchecking show clears a selection held by the done zone" classname="../ToDoMVC.md" time="0.090261000"/>
+    <testcase name="the todos and the show state survive a restart" classname="../ToDoMVC.md" time="1.310405000"/>
   </testsuite>
 </testsuites>
