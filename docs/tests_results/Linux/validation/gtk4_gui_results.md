@@ -1,6 +1,5 @@
 
 # Document: [ToDoMVC.md](../../../../Apps/ToDoMVC/ToDoMVC.md)  
-  ## Feature: Adding a task  
    ### Scenario: [the creation line is ready for a new task](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : Then a window appears  
@@ -38,7 +37,6 @@
    - OK : Then I close the window  
    - [X] scenario   [a duplicate title is refused](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Completing a task  
    ### Scenario: [a completed todo moves to the Done list](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
@@ -68,7 +66,6 @@
    - OK : Then I close the window  
    - [X] scenario   [completing several tasks](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Purging completed tasks  
    ### Scenario: [forget deletes the done todos for good](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
@@ -89,7 +86,6 @@
    - OK : And I close the window  
    - [X] scenario   [a purged todo never comes back](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Editing a task  
    ### Scenario: [the edition actions wait for a selection](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : Then a window named `ToDoMVC` appears  
@@ -113,7 +109,6 @@
    - OK : Then I close the window  
    - [X] scenario   [the user edits the second item, and that one is edited](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Deleting a task  
    ### Scenario: [delete removes the selected todo and selects the next one](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
@@ -134,7 +129,6 @@
    - OK : Then I close the window  
    - [X] scenario   [deleting the last of the list clears the selection](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Showing the done list  
    ### Scenario: [the done zone follows the show control](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
@@ -160,7 +154,6 @@
    - OK : Then I close the window  
    - [X] scenario   [unchecking show clears a selection held by the done zone](../../../../Apps/ToDoMVC/ToDoMVC.md) pass  
 
-  ## Feature: Restarting  
    ### Scenario: [the todos and the show state survive a restart](../../../../Apps/ToDoMVC/ToDoMVC.md): 
    - OK : Given there is no file `todos.state`  
    - OK : And I enter `Buy milk` into the `New task` textbox  
