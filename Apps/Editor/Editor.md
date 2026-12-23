@@ -8,20 +8,37 @@ is, and **keyboard focus navigation** between the menu bar and a text
 field, then into a dialog. Every implementation of this document — one
 per toolkit, in this repository a GTK 4 one, a web one and one over a
 third-party bridge — must satisfy it, and the scenarios of the
-[Features](#features) chapter are its executable form: an
+[Behavior](#behavior) chapter are its executable form: an
 implementation is correct when those scenarios pass.
 
-This document is organized by what can be checked while reading, then
-by what can be checked by running:
+Each theme below opens with what is being tested and why, then gives
+its scenarios: the intent and the executable form live side by side.
 
-| Chapter | Nature |
-|---|---|
-| [Layout](#layout) | structural; diagrammatic, not asserted by a scenario |
-| [Appearance](#appearance) | styling; deliberately left to the implementation |
-| [Widget naming contract](#widget-naming-contract) | normative: the names scenarios address |
-| [Behavior](#behavior) | normative prose, the intent behind the features |
-| [Features](#features) | normative and executable: the scenarios |
-| [Traceability](#traceability) | which capability each feature exercises |
+- [Layout](#layout)
+- [Appearance](#appearance)
+- [Widget naming contract](#widget-naming-contract)
+- [Behavior](#behavior)
+  - [Launching the editor](#launching-the-editor)
+    - [the editor opens on an empty document](#scenario-the-editor-opens-on-an-empty-document)
+    - [the File menu holds its items](#scenario-the-file-menu-holds-its-items)
+    - [the Navigate menu holds its items, and F1 opens the Help menu](#scenario-the-navigate-menu-holds-its-items-and-f1-opens-the-help-menu)
+  - [Editing and saving](#editing-and-saving)
+    - [typing marks the document modified](#scenario-typing-marks-the-document-modified)
+    - [Save from the menu writes the buffer and clears the state](#scenario-save-from-the-menu-writes-the-buffer-and-clears-the-state)
+    - [the Ctrl+S accelerator saves from the menu bar](#scenario-the-ctrls-accelerator-saves-from-the-menu-bar)
+    - [Open replaces the buffer with the file content](#scenario-open-replaces-the-buffer-with-the-file-content)
+  - [The Go to Line dialog](#the-go-to-line-dialog)
+    - [Ctrl+G opens the dialog with the focus in its field](#scenario-ctrlg-opens-the-dialog-with-the-focus-in-its-field)
+    - [validating moves the caret and closes the dialog](#scenario-validating-moves-the-caret-and-closes-the-dialog)
+    - [a line number beyond the end goes to the last line](#scenario-a-line-number-beyond-the-end-goes-to-the-last-line)
+    - [Escape cancels and returns the focus where it was, with the caret unchanged](#scenario-escape-cancels-and-returns-the-focus-where-it-was-with-the-caret-unchanged)
+  - [Accelerators depend on the focus](#accelerators-depend-on-the-focus)
+    - [the Save accelerator does not fire while the dialog has the focus](#scenario-the-save-accelerator-does-not-fire-while-the-dialog-has-the-focus)
+    - [the Save accelerator fires again once the dialog is closed](#scenario-the-save-accelerator-fires-again-once-the-dialog-is-closed)
+  - [Keyboard navigation in the menu bar](#keyboard-navigation-in-the-menu-bar)
+    - [F10 moves the focus to the menu bar, and arrows move between menus](#scenario-f10-moves-the-focus-to-the-menu-bar-and-arrows-move-between-menus)
+    - [Down opens the focused menu and moves into its items](#scenario-down-opens-the-focused-menu-and-moves-into-its-items)
+- [Traceability](#traceability)
 
 ## Layout
 
@@ -116,111 +133,30 @@ without any effect on the document.
 
 ## Behavior
 
-### The document
+The scenarios chain in document order: the first scenario starts the
+application, every scenario then picks up on the same instance, and the
+last scenario of the document closes the window. A scenario that needs
+a pristine buffer resets it with `New` (`Ctrl+N`) instead of
+relaunching.
 
-The editor edits one buffer at a time. A fresh application starts with
-an empty buffer, not attached to any file: saving it writes the file
-`document.txt` in the working directory. Opening a file replaces the
-buffer with the file's content, with the caret at `Ln 1, Col 1` and
-the focus back on the `Text` field; the buffer then saves to the file
-it was loaded from. The `New` item
-empties the buffer and detaches it from any file: saving after `New`
-writes `document.txt` again.
+### Launching the editor
 
-The status bar shows the buffer's file name — `document.txt` on a
-fresh application, the loaded file after an Open —, then the caret
-position, one-based: `Ln 1, Col 1` on a fresh application. Typing
-moves the caret; `Go to Line` moves it to the start of the requested
-line. The word `modified` follows the position from the first unsaved
-change until the buffer is saved; saving, opening or `New` clears it.
-
-### The menus
+On a fresh application the buffer is empty and not attached to any
+file: saving it writes the file `document.txt` in the working
+directory. The `Text` field has the focus, and the status bar shows the
+file name, then the one-based caret position — `document.txt Ln 1,
+Col 1`.
 
 The menu bar is a composite: each of its entries is a `menuitem`
-(the ARIA menu bar pattern), carrying the name of the menu it opens,
-and pressing such an entry opens that menu. The menu itself — the
-popup, of role `menu`, carrying the same name — exists only while it
-is open, and is what holds the items at that moment. Pressing an item
-triggers its action and closes the menu.
-
-An implementation whose toolkit declares its menu bar entries another
-way, or keeps the popup in the tree while it is closed, is free to do
-so: the scenarios below are what a run reads, and they read the
-entries at rest and the popup once opened.
-
-The menu actions are:
-
-- `File`: `New`, `Open...`, `Save`, `Quit`;
-- `Navigate`: `Go to Line...`;
-- `Help`: `About`.
-
-`Quit` closes the application window. `About` opens a dialog that
-carries the application name and closes on its dismissal control or on
-`Escape`; its content is otherwise not asserted by any scenario.
-
-### Keyboard navigation and the focus
-
-The `Text` field has the focus when the application starts. The menus
-and the dialogs follow the toolkit's own conventions: closing a menu
-returns the focus to its entry in the bar, activating an item leaves
-the focus there, and a dialog returns the focus to where it was
-before it opened when it closes.
-
-- `F10` moves the focus to the menu bar, that is to its first entry,
-  the `File` menuitem: a menu bar is a composite, whose focus lives on
-  one of its entries, never on the bar itself;
-- with the focus on a bar entry, `Right` and `Left` move between the
-  entries, wrapping around from `Help` back to `File` and from `File`
-  back to `Help`;
-- `Down` on an entry opens its menu and moves the focus to the menu's
-  first item; `Up` and `Down` then move between the items;
-- a press on an entry opens its menu the same way, with the focus on
-  the menu's first item;
-- `Escape` closes an open menu and returns the focus to the menu's
-  entry in the bar; with no menu open, `Escape` leaves the focus where
-  it is.
-
-While a menu is open, `Right` and `Left` also switch to the adjacent
-menu: the open one closes, the other opens with its first item
-focused — the navigation does not require closing a menu first.
-
-### Accelerators
-
-Five accelerators are bound to the menus: `Ctrl+N` (New), `Ctrl+O`
-(Open), `Ctrl+S` (Save) and `Ctrl+G` (Go to Line) fire their `File` or
-`Navigate` action, and `F1` opens the `Help` menu, as if the `Help`
-entry had been pressed: the menu opens and the focus moves to its
-first item, `About`. An accelerator fires when the
-focus is anywhere in the
-main window — the text field, the menu bar — and never fires while a
-dialog has the focus: a key pressed inside a dialog is dialog-scoped,
-and must not trigger a window-scoped accelerator. `Ctrl+S` while the
-`Go to Line` dialog has the focus does nothing: the document stays
-modified, and nothing is written. This focus dependence is the main
-subject matter of this witness.
-
-Inside a dialog, `Enter` in a field validates the dialog (as its
-validation button does), and `Escape` cancels it.
-
-### Go to Line
-
-`Go to Line` moves the caret to the start of the requested line: line
-`2` in a three-line document shows `Ln 2, Col 1`. A number greater
-than the number of lines goes to the last line, not refused. The
-dialog validates on `Go` and on `Enter` in the `Line number` field,
-and cancels on `Escape` and on `Cancel`, in both cases returning the
-focus to where it was before the dialog opened, with the caret where
-it was.
-
-## Features
-
-The first scenario starts the application; every scenario then chains
-on the same instance, and the last scenario of the document closes the
-window. A scenario that needs a pristine buffer resets it with `New`
-(`Ctrl+N`) instead of relaunching. The steps are normative; the prose
-above says why they are what they are.
-
-### Feature: Launching the editor
+carrying the name of the menu it opens, and pressing such an entry
+opens that menu. The menu itself — the popup, of role `menu`, carrying
+the same name — exists only while it is open, and is what holds the
+items at that moment. Pressing an item triggers its action and closes
+the menu. The menu actions are `File`: `New`, `Open...`, `Save`,
+`Quit`; `Navigate`: `Go to Line...`; `Help`: `About`. `Quit` closes the
+application window. `About` opens a dialog that carries the application
+name and closes on its dismissal control or on `Escape`; its content is
+otherwise not asserted by any scenario.
 
 #### Scenario: the editor opens on an empty document
 
@@ -239,6 +175,9 @@ above says why they are what they are.
 
 #### Scenario: the File menu holds its items
 
+The menu popup exists while open; `Escape` closes it and returns the
+focus to the entry in the bar.
+
 - Given the focus is on the `Text` textbox
   (left there by the launch scenario)
 
@@ -252,6 +191,9 @@ above says why they are what they are.
 - Then the focus is on the `File` menuitem
 
 #### Scenario: the Navigate menu holds its items, and F1 opens the Help menu
+
+`F1` opens the `Help` menu as if its entry had been pressed: the menu
+opens and the focus moves to its first item, `About`.
 
 - Given the focus is on the `File` menuitem
   (left there by the previous scenario)
@@ -268,7 +210,15 @@ above says why they are what they are.
 - When I press the key `Escape`
 - Then the focus is on the `Help` menuitem
 
-### Feature: Editing and saving
+### Editing and saving
+
+Typing moves the caret; the word `modified` follows the position from
+the first unsaved change until the buffer is saved — saving, opening or
+`New` clears it. `New` empties the buffer and detaches it from any
+file: saving after `New` writes `document.txt` again. Opening a file
+replaces the buffer with the file's content, with the caret at `Ln 1,
+Col 1`; the buffer then saves to the file it was loaded from. A dialog
+returns the focus to where it was before it opened when it closes.
 
 #### Scenario: typing marks the document modified
 
@@ -296,6 +246,9 @@ above says why they are what they are.
 
 #### Scenario: Open replaces the buffer with the file content
 
+The dialog was opened from the menu bar, so it returns the focus
+there.
+
 - Given the file `other.txt` containing `Loaded content`
 
 - When I press the `File` menuitem
@@ -310,9 +263,21 @@ above says why they are what they are.
 - And the `Status` status contains `other.txt Ln 1, Col 1`
 - And the `Status` status does not contain `modified`
 
-### Feature: The Go to Line dialog
+### The Go to Line dialog
+
+`Go to Line` moves the caret to the start of the requested line: line
+`2` in a three-line document shows `Ln 2, Col 1`. A number greater
+than the number of lines goes to the last line, not refused. The
+dialog validates on `Go` and on `Enter` in the `Line number` field,
+and cancels on `Escape` and on `Cancel`, in both cases returning the
+focus to where it was before the dialog opened, with the caret where
+it was. Inside a dialog, `Enter` in a field validates the dialog (as
+its validation button does), and `Escape` cancels it.
 
 #### Scenario: Ctrl+G opens the dialog with the focus in its field
+
+`Ctrl+N` resets the buffer instead of relaunching the editor; the
+three typed lines move the caret to `Ln 3, Col 7`.
 
 - Given the focus is on the `File` menuitem
   (left there by the previous scenario)
@@ -357,14 +322,27 @@ line 3
 - Then the focus is on the `File` menuitem
 - And the `Status` status contains `document.txt Ln 3, Col 1`
 
-### Feature: Accelerators depend on the focus
+### Accelerators depend on the focus
+
+Five accelerators are bound to the menus: `Ctrl+N` (New), `Ctrl+O`
+(Open), `Ctrl+S` (Save) and `Ctrl+G` (Go to Line) fire their `File` or
+`Navigate` action, and `F1` opens the `Help` menu. An accelerator fires
+when the focus is anywhere in the main window — the text field, the
+menu bar — and never fires while a dialog has the focus: a key pressed
+inside a dialog is dialog-scoped, and must not trigger a window-scoped
+accelerator. `Ctrl+S` while the `Go to Line` dialog has the focus does
+nothing: the document stays modified, and nothing is written. This
+focus dependence is the main subject matter of this witness.
 
 #### Scenario: the Save accelerator does not fire while the dialog has the focus
+
+The three unsaved lines of the Go to Line theme are the unsaved
+content, and erasing the file makes the check below meaningful.
 
 - Given there is no file `document.txt`
 - And the focus is on the `File` menuitem
   (left there by the previous scenario; the three unsaved lines of
-  the Go to Line feature are the unsaved content, and erasing the
+  the Go to Line theme are the unsaved content, and erasing the
   file makes the check below meaningful)
 
 - When I press the key combination `Ctrl+G`
@@ -383,7 +361,18 @@ line 3
 - And the file `document.txt` contains `line 3`
 - And the `Status` status does not contain `modified`
 
-### Feature: Keyboard navigation in the menu bar
+### Keyboard navigation in the menu bar
+
+| Key | Effect |
+|---|---|
+| `F10` | moves the focus to the menu bar, that is to its first entry, the `File` menuitem: a menu bar is a composite, whose focus lives on one of its entries, never on the bar itself |
+| `Right` / `Left` on a bar entry | move between the entries, wrapping around from `Help` back to `File` and from `File` back to `Help` |
+| `Down` on an entry | opens its menu and moves the focus to the menu's first item; `Up` and `Down` then move between the items |
+| `Escape` | closes an open menu and returns the focus to the menu's entry in the bar; with no menu open, leaves the focus where it is |
+
+While a menu is open, `Right` and `Left` also switch to the adjacent
+menu: the open one closes, the other opens with its first item
+focused — the navigation does not require closing a menu first.
 
 #### Scenario: F10 moves the focus to the menu bar, and arrows move between menus
 
@@ -427,9 +416,9 @@ line 3
 
 ## Traceability
 
-The other way round than the features: one row per capability, as
+The other way round than the behavior scenarios: one row per capability, as
 defined in `docs/gui_features.md` and `docs/proposed/`, naming the
-features that exercise it.
+themes that exercise it.
 
 | Capability | Exercised by | Step forms |
 |---|---|---|

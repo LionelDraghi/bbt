@@ -35,7 +35,7 @@ needs `make build`.
 ## Scenarios
 
 `make check` runs the behavior spec's scenarios — its
-[Features](../Mixer.md#features) chapter: the suite is the
+[Features](../Mixer.md#behavior) chapter: the suite is the
 specification itself, one bbt document for the three backends — with
 `--backend=gtk4` once the backend is in the `PATH`
 (`make -C ../../../backends check-gtk4 APPLICATION=Mixer` does both).
@@ -104,5 +104,5 @@ projections are written. The second carries the same controls, through
 a bridge that exposes neither a value nor an overlay: the dialog opens
 and is driven by hand, but the role lookup does not see it, so its
 scenario is what the [matrix](../../../docs/gui_matrix.md) records as
-unreachable there (cf. [the proposal](../../../docs/proposed/mixer_witness_app.md)).
+unreachable there.
 

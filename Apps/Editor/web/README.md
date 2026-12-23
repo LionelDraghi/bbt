@@ -14,7 +14,7 @@ same architecture as the [Mixer's](../../Mixer/web/README.md).
   `http://127.0.0.1:8080` (gnoga's `--gnoga-port=<n>` switch overrides
   the port; the serving URL is also printed on the standard error),
 - satisfies the [behavior spec](../Editor.md) and its
-  [Features](../Editor.md#features) chapter: same model, same widget
+  [Features](../Editor.md#behavior) chapter: same model, same widget
   naming contract,
 - exposes the [widget naming
   contract](../Editor.md#widget-naming-contract) through ARIA: each
@@ -52,7 +52,7 @@ raise the `input` event, without moving the focus.
 ## Scenarios
 
 The suite is the specification itself: the
-[Features](../Editor.md#features) chapter holds the scenarios, one
+[Features](../Editor.md#behavior) chapter holds the scenarios, one
 document for the two backends. `make check` runs them with
 `--backend=webapp` (add `GUI=1` to follow the run in the interactive
 `--gui` debugger window).

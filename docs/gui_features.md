@@ -5,7 +5,7 @@ pending vocabulary stays in [proposed](proposed/), tracked by
 [specifications.md](specifications.md). Each entry links to the user
 story scenarios that exercise it: the stories live in the shared
 witness suite
-([Apps/ToDoMVC/ToDoMVC.md](../Apps/ToDoMVC/ToDoMVC.md#features)) —
+([Apps/ToDoMVC/ToDoMVC.md](../Apps/ToDoMVC/ToDoMVC.md#behavior)) —
 one scenario launches the app once and checks everything the
 implemented vocabulary allows, the exercised steps tagged `[Gnnn]`.
 The per-step backend status is tracked in the
@@ -372,8 +372,7 @@ feature of the [Mixer](../Apps/Mixer/Mixer.md) witness: the set of
 label refreshed, the model updated), and the read-back
 `the window contains "Bass — level 7"`. The `Bass` channel carries
 the witness slider; the web and adi2 projections have no such widget
-yet (cf. the [proposal](mixer_witness_app.md) and
-[gui_matrix.md](gui_matrix.md#roles)).
+yet (cf. [gui_matrix.md](gui_matrix.md#roles)).
 
 #### G095 — Window close and cross-scenario application lifetime
 

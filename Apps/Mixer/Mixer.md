@@ -13,9 +13,19 @@ widget lookup, state, press, dialog, value, focus...) are defined in
 witness, not a requirement source. Where ToDoMVC carries structure
 (lists, items, text, edition), this app carries values and states.
 
-The application is specified under `docs/proposed/mixer_witness_app.md`
-until its first increment is reviewed; that proposal also states which
-capability gates each control.
+The [Behavior](#behavior) chapter opens each scenario with what it
+tests and why: the intent and the executable form live side by side.
+
+- [Layout](#layout)
+- [Appearance](#appearance)
+- [Widget naming contract](#widget-naming-contract)
+- [Behavior](#behavior)
+  - [the mixer starts with its controls](#scenario-the-mixer-starts-with-its-controls)
+  - [applying asks for a confirmation](#scenario-applying-asks-for-a-confirmation)
+  - [Preset levels](#scenario-preset-levels)
+  - [setting one volume with the slider](#scenario-setting-one-volume-with-the-slider)
+  - [the level updates with the spinbutton](#scenario-the-level-updates-with-the-spinbutton)
+- [Traceability](#traceability)
 
 ## Layout
 
@@ -111,92 +121,23 @@ option is active; `None` is the released state.
 
 ## Behavior
 
+The scenarios chain in document order on the same instance, and the
+story ends by closing the window explicitly (G095).
+
+### Scenario: the mixer starts with its controls
+
 A fresh app holds two channels, `Bass` and `Treble`, both at level 5,
 unmuted, with `None` soloed, and an empty status line. Nothing is
 written before a change is accepted.
 
-```bbt
-### Scenario: fresh app exposes its window and its Apply control
-- Given there is no file `mixer.state`
-- When I run `./mixer`
-- Then a window appears
-- And there is a button named `Apply`
-```
-
-### Apply and confirmation
-
-Pressing `Apply` opens the `Confirm` dialog, asynchronously: a scenario
-asserts it appears, waiting bounded (G025). `OK` writes the model to
-`mixer.state` and announces `Levels applied`; `Cancel` closes the
-dialog and changes nothing.
-
-```bbt
-### Scenario: applying asks for a confirmation
-- When I press the `Apply` button
-- Then there is a dialog named `Confirm`
-```
-
-### Level
-
-Each channel carries a level from 0 to 10, set by its slider or typed
-in its spinbutton; the two projections show the same model value. The
-slider's graduations mark the scale from 0 to 10, and its current
-value shows beside the control, so the level needs no label of its
-own. A level typed out of range is refused before any confirmation
-opens: the field takes the `invalid` state, the status line says
-`Level out of range`, and the focus stays on the refused field. An
-arrow key on the focused slider moves the level by one step.
-
-### Presets
-
-`Presets` is the application's choice list, and its purpose is the one
-a list of named configurations serves: one click for a whole panel —
-`Flat` sets both levels to 5 and unmutes both channels, `Vocal` favors
-the treble channel, `Loud` sets both to 10. Exactly one option is the
-selected one: the preset the channels currently match, and no option
-at all once the user moves a control away from it. This is what the
-`listbox`/`option` pair and the `is selected` state exist for: a list
-of choices, one of them marked, told apart from a plain `list` — which
-is what `To do`/`Done` are — by the selection its items carry.
-
-A preset is a change like any other: it opens no confirmation by
-itself, and reaches the persisted model through `Apply`.
-
-### Mute and solo
-
-`Mute` toggles one channel independently of the other, `checked` while
-the channel is muted. `Solo` is exclusive within its group: choosing
-`Bass` releases `Treble` and `None`. Both are user-visible states, not
-attributes.
-
-### Persistence
-
-`mixer.state` in the current directory holds one line per fact:
-`C <channel> <level>` for a channel's level, `M <channel>` for a muted
-channel (absent when unmuted), and `S <option>` for the solo option
-(`none` for the released state). It is written when the confirmation
-is accepted, never on exit: an unconfirmed change is lost, and a
-restart shows the last accepted model.
-
-## Features
-
-Each feature below is a story of its own: its scenarios chain on the
-same instance, and a story that ends the application closes its window
-explicitly (G095). The steps are normative; the prose above says why
-they are what they are.
-
-### Feature: Applying the levels
-
-#### Scenario: the mixer starts with its controls
-
-The first scenario states the composition the designer drew: the
-window holds the two channels, each one a named region with its valued
-controls, then the preset choice and the `Apply` control. Both channels
-carry the same names, so a lookup resolves the first one in tree order —
-the `Bass` channel — unless the step says which region it means: the
-scope clause `in the `Bass` region` restricts the lookup to that
-region's subtree, which is what makes one channel's level readable and
-settable on its own.
+The scenario states the composition the designer drew: the window holds
+the two channels, each one a named region with its valued controls,
+then the preset choice and the `Apply` control. Both channels carry the
+same names, so a lookup resolves the first one in tree order — the
+`Bass` channel — unless the step says which region it means: the scope
+clause `in the `Bass` region` restricts the lookup to that region's
+subtree, which is what makes one channel's level readable and settable
+on its own.
 
 - Given there is no file `mixer.state`
 
@@ -217,10 +158,21 @@ settable on its own.
 - And the `Level` spinbutton in the `Treble` region contains `5`
 - And there is a button named `Apply` [G015]
 
-#### Scenario: applying asks for a confirmation
+### Scenario: applying asks for a confirmation
+
+Pressing `Apply` opens the `Confirm` dialog, asynchronously: the
+scenario asserts it appears, waiting bounded (G025). `OK` writes the
+model to `mixer.state` and announces `Levels applied`; `Cancel` closes
+the dialog and changes nothing.
+
+`mixer.state` holds one line per fact — `C <channel> <level>` for a
+channel's level, `M <channel>` for a muted channel, `S <option>` for
+the solo option (`none` for the released state) — and is written when
+the confirmation is accepted, never on exit: an unconfirmed change is
+lost, and a restart shows the last accepted model.
 
 The application launched by the previous scenario is still running:
-the scenarios of a story chain on the same instance (G095).
+the scenarios chain on the same instance (G095).
 
 - When I press the `Apply` button [G020]
 
@@ -241,7 +193,28 @@ the negated lookup is the step for it.
 The story is done with the application: its window is closed
 explicitly (G095).
 
-#### Scenario: Preset levels
+### Scenario: Preset levels
+
+`Presets` is the application's choice list: one click for a whole
+panel. A preset is a change like any other: it opens no confirmation
+by itself, and reaches the persisted model through `Apply`.
+
+| Preset | `Bass` level | `Treble` level |
+|---|---|---|
+| `Flat` | 5 | 5 — both channels unmuted |
+| `Vocal` | 3 | 8 |
+| `Loud` | 10 | 10 |
+
+Exactly one option is the selected one: the preset the channels
+currently match, and no option at all once the user moves a control
+away from it. This is what the `listbox`/`option` pair and the
+`is selected` state exist for: a list of choices, one of them marked,
+told apart from a plain `list` — which is what `To do`/`Done` are in
+ToDoMVC — by the selection its items carry.
+
+`Mute` toggles one channel independently of the other, `checked` while
+the channel is muted. `Solo` is exclusive within its group: choosing
+`Bass` releases `Treble` and `None`.
 
 Choosing a preset is a whole-panel change: one option sets both
 channels at once, and both projections of a level follow, since the
@@ -272,7 +245,14 @@ the pair the preset exists for.
 - And the `Loud` option is not selected [G045]
 - And the `Flat` option is not selected [G045]
 
-#### Scenario: setting one volume with the slider
+### Scenario: setting one volume with the slider
+
+Each channel carries a level from 0 to 10, set by its slider or typed
+in its spinbutton; the two projections show the same model value. An
+arrow key on the focused slider moves the level by one step. A level
+typed out of range is refused before any confirmation opens: the field
+takes the `invalid` state, the status line says `Level out of range`,
+and the focus stays on the refused field.
 
 The set targets one channel: the `Bass` level goes to 7 and the
 `Treble` one, which `Vocal` left at 8, does not move — the two
@@ -283,7 +263,10 @@ channels are independent, and the scope clause is what states it.
 - Then the `Level` spinbutton in the `Bass` region contains `7`
 - And the `Volume` slider in the `Treble` region still contains `8`
 
-#### Scenario: the level updates with the spinbutton
+### Scenario: the level updates with the spinbutton
+
+The spinbutton is the typed projection of the same model value: each
+step moves the slider by one.
 
 - When I increment the `Level` spinbutton in the `Bass` region [G090]
 
@@ -295,17 +278,17 @@ channels are independent, and the scope clause is what states it.
 
 ## Traceability
 
-The other way round than the features: one row per capability of the
-GUI vocabulary, as defined in `docs/gui_features.md` and
-`docs/proposed/`, naming the features that exercise it. This is a
+The other way round than the behavior scenarios: one row per capability
+of the GUI vocabulary, as defined in `docs/gui_features.md` and
+`docs/proposed/`, naming the scenarios that exercise it. This is a
 record of what the application witnesses, not a requirement of this
 document: an implementation satisfies Mixer without knowing those
 identifiers.
 
 | Capability | Exercised by | Step forms |
 |---|---|---|
-| G005 launch and window observation | every feature | `When I run`, `a window appears` |
-| G015 widget by role and name, and its content | applying the levels | `there is a <role> named`, `the <name> region contains`, `there is no more a dialog named` |
+| G005 launch and window observation | every scenario | `When I run`, `a window appears` |
+| G015 widget by role and name, and its content | starting, applying | `there is a <role> named`, `the <name> region contains`, `there is no more a dialog named` |
 | G020 press an action on a control | applying, presets | `I press the <name> <role>`, `I select the <name> option` |
 | G025 dialog appearance, with bounded waiting | applying | `there is a dialog named`, waited for with a bounded deadline |
 | G045 widget states | presets, mute and solo | `the <name> option is selected`, `is not selected`, `is checked` |

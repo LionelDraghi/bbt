@@ -201,8 +201,8 @@ they left open.
   needs a display and a development-profile Adi2 build).
 
 - absorb the remaining GUI vocabulary  
-  Eleven proposals are still in `docs/proposed` (G025, G030, G040, G045,
-  G050, G055, G060, G065, G070, G085, G090). Each enters the single
+  Ten proposals are still in `docs/proposed` (G025, G030, G040, G045,
+  G050, G055, G060, G065, G070, G090). Each enters the single
   grammar (`src/bbt-scenarios-steps-initialize_gui_grammar.adb`), its
   scenarios in `Apps/ToDoMVC/ToDoMVC.md`, its entries in
   `docs/gui_features.md`, `docs/specifications.md` and the

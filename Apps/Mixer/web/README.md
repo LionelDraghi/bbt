@@ -13,7 +13,7 @@ driven through the webdriver GUI backend (`--backend=webapp`).
   `http://127.0.0.1:8080` (gnoga's `--gnoga-port=<n>` switch overrides
   the port; the serving URL is also printed on the standard error),
 - satisfies the [behavior spec](../Mixer.md) and its
-  [Features](../Mixer.md#features) chapter, with the same model, the
+  [Features](../Mixer.md#behavior) chapter, with the same model, the
   same widget naming contract and the same storage format as the
   [GTK 4 implementation](../gtk4/README.md),
 - exposes the [widget naming
@@ -49,7 +49,7 @@ it late, after the step that made it.
 ## Scenarios
 
 The suite is the specification itself: the
-[Features](../Mixer.md#features) chapter holds the scenarios, one
+[Features](../Mixer.md#behavior) chapter holds the scenarios, one
 document for the three backends. `make check` runs them with
 `--backend=webapp` (add `GUI=1` to follow the run in the interactive
 `--gui` debugger window).

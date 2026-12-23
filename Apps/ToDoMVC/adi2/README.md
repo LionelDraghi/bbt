@@ -15,7 +15,7 @@ bus.
 
 - builds a `./todomvc` binary (`alr build`),
 - satisfies the [behavior spec](../ToDoMVC.md) and its
-  [witness stories](../ToDoMVC.md#features), with the same model, the same
+  [witness stories](../ToDoMVC.md#behavior), with the same model, the same
   widget naming contract and the same storage format as the
   [GTK 4 implementation](../gtk4/README.md),
 - exposes the [widget naming

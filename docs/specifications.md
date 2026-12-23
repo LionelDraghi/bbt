@@ -132,7 +132,6 @@ exercises them together on a single application launch.
 | G060 | [G060_focus_navigation.md](proposed/G060_focus_navigation.md) | 2 — wider ARIA vocabulary (Web) | not started |
 | G065 | [G065_drag_and_drop.md](proposed/G065_drag_and_drop.md) | 3 — beyond the reference scenarios | gated |
 | G070 | [G070_region_snapshots.md](proposed/G070_region_snapshots.md) | 3 — beyond the reference scenarios | gated |
-| G085 | [G085_slider.md](proposed/G085_slider.md) | 2 — wider ARIA vocabulary (Web) | pending vocabulary |
 | G090 | [G090_spinbutton.md](proposed/G090_spinbutton.md) | 2 — wider ARIA vocabulary (Web) | pending vocabulary |
 
 ## 3. Cross-feature specifications

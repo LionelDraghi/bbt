@@ -12,10 +12,44 @@ Use this reference to create, improve, validate, or convert bbt scenarios.
 ## Principles
 
 - One scenario = one behavior. Group related scenarios under a `Feature`, and factor common preconditions into a `Background`.
+- If the scenario is given as an example, or is called Example in the context, use Example instead of Scenario as title. 
 - Never compromise the readability of a scenario for a side purpose: `Given` is a precondition, and a scenario must not end with a step such as ``- Given there is no `out.txt` file`` whose only purpose is to erase a file created by an earlier step. Leftover files are a concern of the test harness cleanup, not of the scenario.
 - Do not invent expected results. If the source does not state the expected output, insert a clearly marked placeholder and ask the user to confirm it.
-- Prefer stable checks over volatile values (timestamps, absolute paths, environment-specific versions).
-- Add filtering tags for platform-specific scenarios (e.g. `Windows_Only`, `Unix_Only`); see `bbt help filtering`.
+- To check output that contains volatile values (timestamps, absolute paths, environment-specific versions), uses  "ignoring" clause; see `bbt help ignoring`.
+- To run test that are for example Add filtering tags for platform-specific scenarios (e.g. `Windows_Only`, `Unix_Only`); see `bbt help filtering`.
+
+## Readable scenarios: prose between steps
+
+A scenario may mix executable steps and prose. bbt ignores the prose:
+it is there for the reader, to state what is being tested, why a group
+of steps follows, or what a step means. Writing the intent next to the
+steps keeps a scenario self-explanatory — the steps stay normative,
+the prose explains them.
+
+```markdown
+#### Scenario: the user adds a task
+
+- When I type `Buy milk` into the `New task` textbox
+
+`type` writes the text into the field but does not validate it.
+
+- And I press the `Create` button
+
+`Create` trims the text, appends the todo and clears the field.
+
+- Then the `To do` list contains `Buy milk`
+```
+
+Tables, diagrams and link lists are prose too, and are ignored the
+same way.
+
+Two rules for comments inside scenarios : 
+1. No bullet point starting with `- `
+   To comment with bullets, uses `* ` or `+ `.
+2. No header
+   A new header ends the ongoing scenario.
+
+When in doubt, check with `bbt explain file.md`: it lists what bbt understood.
 
 ## Conversion examples
 
