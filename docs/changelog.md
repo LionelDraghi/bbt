@@ -8,10 +8,10 @@ Version numbering adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0
 
 - **[0.7.0-dev] - 2026-??-??**
 
+  - [Added] JUnit XML reports now include a `<properties>` section with runtime platform information (OS, architecture, distribution, kernel) and a UTC `timestamp`, gathered through the new `sysinfo` dependency (cf. docs/cli_features/B160_JUnit_XML_Export.md)
   - [Changed] the summary of a failed run names the failed scenarios between its title and the results table (cf. docs/cli_features/B100_Results_Output_In_MD_Format.md)
-  - [Added] two showcase Apps (ToDoMVC and Mixer) and three backends (webapp/gtk4/adi2) to tests the new GUI oriented vocabulary
+  - [Added] experimental GUI testing support: new GUI-oriented vocabulary, three showcase Apps (ToDoMVC, Mixer, Editor), three backends (webapp/gtk4/adi2)
   - [Added]   the `--gui` option runs the scenarios under an interactive debugger window in the browser
-
   - [Fixed]   the debugger progress display no longer counts the background steps against the step totals: they are re-run for every scenario under their scope, so only steps run exactly once are counted
   - [Fixed]   the links of the Markdown test reports point to the scenario documents again when the results directory does not sit at the same depth as them: a pair of relative paths is resolved against the current directory before being walked, so the GUI reports, written from the witness directory into `docs/tests_results/<platform>/<profile>/`, no longer point outside the repository
 

@@ -7,11 +7,15 @@
 with Ada.Directories,
      Ada.Text_IO,
      Ada.Strings.Unbounded,
-     Ada.Strings.Fixed;
+     Ada.Strings.Fixed,
+     Ada.Calendar,
+     Ada.Calendar.Formatting;
 
 with BBT.Model.Scenarios,
      BBT.Model,
      Ada.Strings;
+
+with Sysinfo;
 
 package body BBT.JUnit_Writer is
 
@@ -85,6 +89,60 @@ package body BBT.JUnit_Writer is
    begin
       return "time=""" & Trim (Duration'Image (Time), Ada.Strings.Left) & """";
    end Time_Attrib;
+
+   -- --------------------------------------------------------------------------
+   -- Get current UTC time formatted as ISO 8601 (YYYY-MM-DD HH:MM:SS)
+   -- --------------------------------------------------------------------------
+   function Utc_Timestamp return String is
+   begin
+      return Ada.Calendar.Formatting.Image (Ada.Calendar.Clock, Time_Zone => 0);
+   end Utc_Timestamp;
+
+   -- --------------------------------------------------------------------------
+   -- Generate the <properties> element with sysinfo properties.
+   -- Only non-empty values (not "Unknown") are included.
+   -- --------------------------------------------------------------------------
+   function System_Properties return String is
+      Result : Unbounded_String;
+
+      procedure Add_Property (Name, Value : String) is
+      begin
+         if Value /= "" and then Value /= "Unknown" then
+            Append (Result, "    <property " &
+              Attrib ("name", Name) & " " &
+              Attrib ("value", Value) & "/>" & ASCII.LF);
+         end if;
+      end Add_Property;
+
+      OS_Name    : constant String := Sysinfo.Operating_System;
+      OS_Version : constant String := Sysinfo.OS_Version;
+      Proc_Arch  : constant String := Sysinfo.Process_Architecture;
+      Native_Arch : constant String := Sysinfo.Native_Architecture;
+      Kernel     : constant String := Sysinfo.Kernel_Release;
+      Dist_Id    : constant String := Sysinfo.Distribution_Id;
+      Dist_Name  : constant String := Sysinfo.Distribution_Name;
+      Dist_Pretty : constant String := Sysinfo.Distribution_Pretty_Name;
+      Sysinfo_Ver : constant String := Sysinfo.Version;
+      Timestamp  : constant String := Utc_Timestamp;
+   begin
+      Append (Result, "  <properties>" & ASCII.LF);
+
+      Add_Property ("timestamp", Timestamp);
+      Add_Property ("os.name", OS_Name);
+      Add_Property ("os.version", OS_Version);
+      Add_Property ("os.arch", Proc_Arch);
+      if Native_Arch /= Proc_Arch then
+         Add_Property ("os.native_arch", Native_Arch);
+      end if;
+      Add_Property ("os.kernel", Kernel);
+      Add_Property ("os.distribution.id", Dist_Id);
+      Add_Property ("os.distribution.name", Dist_Name);
+      Add_Property ("os.distribution.pretty", Dist_Pretty);
+      Add_Property ("sysinfo.version", Sysinfo_Ver);
+
+      Append (Result, "  </properties>" & ASCII.LF);
+      return To_String (Result);
+   end System_Properties;
 
    -- --------------------------------------------------------------------------
    procedure Generate_Report (File_Name : String;
@@ -165,6 +223,7 @@ package body BBT.JUnit_Writer is
                     Attrib ("errors", "0") & " " &
                     Attrib ("skipped", Total_Skipped_Count (Doc_Results)'Image) & " " &
                     Time_Attrib (Elapsed_Time (Doc)) & ">");
+                  Put (XML_File, System_Properties);
                end;
 
                -- Write testcases from features

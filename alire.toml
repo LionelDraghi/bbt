@@ -28,6 +28,11 @@ ansiada = "^1.0.0"
 utilada = "^2.8.0"
 
 [[depends-on]]
+# runtime platform information (OS, architecture, distribution) for the
+# JUnit XML report properties
+sysinfo = "^0.2.0"
+
+[[depends-on]]
 # External_Initialization aspect (src/bbt-cmd_line-put_help.adb) requires
 # the experimental extensions set : FSF GCC 15 / GNAT Pro 25 or later.
 # GNAT FSF 16 is the current toolchain; note that on darwin the linker
@@ -54,3 +59,5 @@ termicap = "^1.0.0"
 [[depends-on]]
 gnoga = "^2.2.3"
 
+[[pins]]
+sysinfo = { path='../sysinfo' }
