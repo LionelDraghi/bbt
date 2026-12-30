@@ -75,6 +75,15 @@ private package BBT.Settings is
    --  Set when the --backend=<kind> launcher has spawned the backend
    --  process and propagated its exit status: BBT.Main then returns
    --  immediately (the run happened in the backend process)
+   Debugger_Ran          : Boolean    := False;
+   --  Set when the --gui launcher spawned bbt_dbg and propagated its
+   --  exit status: this process must return without running the engine.
+   subtype Control_Port_Number is Natural range 0 .. 65535;
+   function Control_Port return Control_Port_Number;
+   procedure Set_Control_Port (Value : String; OK : out Boolean);
+   --  Hidden --control=<port> endpoint used by the optional debugger.
+   --  Zero, the default, keeps the engine listener-free.
+
    --  In the default mode no File/Feature/Scenario etc. is filtered except those
    --  provided with --exclude on command line.
    --  But if the user wants to select specific items by using --select, the

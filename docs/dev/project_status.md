@@ -45,6 +45,15 @@ Note that Ideas are welcomed. You may submit yours through [Issue](https://githu
   raise its `utilada` constraint and use the functions.  
   cf. [pty](../proposed/pty.md)
 
+- optional interactive debugger
+  Move the interactive debugger out of the core crate and into an optional
+  `bbt_dbg` process, controlled through a versioned loopback protocol so
+  `--gui --backend=<kind>` keeps working without linking Gnoga into the
+  backends. Replace Gnoga in the debugger with a minimal GNAT.Sockets
+  HTTP/SSE frontend; a reduced TUI may become a later client of the same
+  protocol.
+  cf. [optional debugger](../proposed/optional_debugger.md)
+
 ### Low priority
 
 - AppImage tooling trial  

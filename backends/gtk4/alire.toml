@@ -34,9 +34,6 @@ libglib = "*"
 linux = true
 '...' = false
 
-#  The gnoga dependency of the core (the embedded interactive
-#  debugger) is a dependency of this crate too, through bbt.
-
 #  Note: this manifest targets publication (cf.
 #  docs/dev/design_discussions.md, D16); local development builds
 #  backends/gtk4 directly against the sibling bbt sources with

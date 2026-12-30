@@ -24,10 +24,9 @@ package body BBT.IO is
    Errors_Count       : Natural          := 0;
    Warnings_Count     : Natural          := 0;
    Sink               : Access_To_Sink   := null;
-   --  The GUI terminal display sink, registered by the GUI (only).
-   --  Called before the terminal display, from whatever task formats
-   --  the message: the sink is responsible for its own thread safety
-   --  (gnoga's message dispatch is multi tasking safe).
+   --  The optional debugger terminal display sink. Called before the
+   --  terminal display, from whatever task formats the message: the
+   --  sink is responsible for its own thread safety.
 
    procedure Set_Sink (To : Access_To_Sink) is
    begin

@@ -1,0 +1,15 @@
+name = "execution_control_tests"
+description = "Characterization tests for BBT.Execution_Control"
+version = "0.1.0-dev"
+
+authors = ["Lionel Draghi"]
+maintainers = ["Lionel Draghi <lionel.draghi@free.fr>"]
+maintainers-logins = ["LionelDraghi"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = "https://github.com/LionelDraghi/bbt"
+tags = ["test", "testing"]
+
+executables = ["test_execution_control", "test_remote_control"]
+
+[[depends-on]]
+gnat = ">=16"

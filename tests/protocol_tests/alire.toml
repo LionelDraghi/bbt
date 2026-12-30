@@ -1,0 +1,15 @@
+name = "protocol_tests"
+description = "Unit tests for BBT.Control_Protocol"
+version = "0.1.0-dev"
+
+authors = ["Lionel Draghi"]
+maintainers = ["Lionel Draghi <lionel.draghi@free.fr>"]
+maintainers-logins = ["LionelDraghi"]
+licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
+website = "https://github.com/LionelDraghi/bbt"
+tags = ["test", "testing", "protocol"]
+
+executables = ["test_control_protocol"]
+
+[[depends-on]]
+gnat = ">=16"

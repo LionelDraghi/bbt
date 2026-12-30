@@ -54,10 +54,5 @@ bbt = "validation"
 [[depends-on]]
 termicap = "^1.0.0"
 
-#  The interactive execution debugger is served by an embedded gnoga
-#  web server (src/bbt-gui, cf. the interactive execution proposal).
-[[depends-on]]
-gnoga = "^2.2.3"
-
 [[pins]]
 sysinfo = { path='../sysinfo' }

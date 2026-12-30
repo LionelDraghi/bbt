@@ -26,34 +26,6 @@ PROFILE ?= validation
 RESULTS_ROOT ?= tests/results
 RESULTS_DIR ?= results
 
-# The GUI assets used by the bbt --gui debugger, in tests/: junction
-# links to ../bbt_dbg on Windows, symlinks on the other platforms (recreated
-# by clean, and by setup). When Deploy_Assets (src/bbt-gui.adb) finds
-# links, Same_Asset keeps it from re-copying the assets onto themselves.
-ifeq ($(OS), Windows_NT)
-# $(CURDIR) is a POSIX path here, so cygpath turns each end of the
-# junction into the C:\ form mklink demands. It is the only source of
-# backslashes: a doubled one written in this recipe does not reach the
-# shell as two characters on every Windows make, and the \$ that
-# results escapes the dollar of $$A instead of separating the paths, so
-# mklink then names the junction after the loop variable.
-gui_assets:
-	@ for A in html js css ; do \
-	  if [ ! -e $$A ] ; then \
-	    Link=$$(cygpath -w "$(CURDIR)/$$A") ; \
-	    Target=$$(cygpath -w "$(CURDIR)/../bbt_dbg/$$A") ; \
-	    cmd //c "mklink /J $$Link $$Target" ; \
-	  fi ; \
-	  done
-else
-gui_assets:
-	@ ln -fsn ../bbt_dbg/html html
-	@ ln -fsn ../bbt_dbg/js js
-	@ ln -fsn ../bbt_dbg/css css
-	# -n: without it, ln dereferences an existing link pointing to a
-	# directory, and creates the new link inside bbt_dbg/<dir>/
-endif
-
 # Options common to the three bbt suite invocations below
 COMMON_OPTIONS := --yes --keep_going --cleanup=full --quiet \
 --human_match --scenario_timeout 30
@@ -73,7 +45,7 @@ all: check
 	@:
 
 .PHONY : all help clean distclean setup check features examples non_reg \
-         unit_testing doc build refresh_bbt gui_assets
+         unit_testing doc build refresh_bbt
 
 help:
 	@ echo "Usage: make [target]"
@@ -89,7 +61,7 @@ help:
 	@ echo "  examples      : run the sanity checks (docs/examples),"
 	@ echo "                   which require gcc on the PATH"
 	@ echo "  non_reg       : run the non regression tests (non_reg_tests)"
-	@ echo "  unit_testing  : run the file_utilities unit tests"
+	@ echo "  unit_testing  : run the unit test suites"
 	@ echo "  check         : run all the suites, which remove their own"
 	@ echo "                   run artifacts (--cleanup=full)"
 	@ echo "  doc           : copy the unit test results to $(RESULTS_DIR)"
@@ -152,11 +124,7 @@ help:
 build:
 	@ $(MAKE) -s build --directory=file_utilities_tests
 
-setup: ../sut$(EXE_SUFFIX) ../bbt$(EXE_SUFFIX) gui_assets
-	# gui_assets refreshes the html/js/css asset links before any
-	# check: a stale link (e.g. after a gui/ -> bbt_dbg/ rename)
-	# would make the GUI asset deployment fail on the dangling path,
-	# and ln -fs overwrites whatever link is there.
+setup: ../sut$(EXE_SUFFIX) ../bbt$(EXE_SUFFIX)
 	mkdir -p $(RESULTS_DIR)
     
 	@$(REFRESH) ../sut$(EXE_SUFFIX) sut$(EXE_SUFFIX)
@@ -241,7 +209,9 @@ non_reg: setup
 unit_testing:
 	@ # Unit testing
 	@ echo 4. unit testing ==================
-	$(MAKE) -s check EXE_SUFFIX=$(EXE_SUFFIX) --directory=file_utilities_tests && echo OK || echo ***** KO
+	$(MAKE) -s check EXE_SUFFIX=$(EXE_SUFFIX) --directory=file_utilities_tests && echo OK
+	$(MAKE) -s check EXE_SUFFIX=$(EXE_SUFFIX) --directory=protocol_tests && echo OK
+	$(MAKE) -s check EXE_SUFFIX=$(EXE_SUFFIX) --directory=execution_control_tests && echo OK
 	@ echo
 
 check: setup bbt$(EXE_SUFFIX) sut$(EXE_SUFFIX) features examples non_reg unit_testing
@@ -295,7 +265,6 @@ clean:
 	@ - rm -f all_results.xml result.xml result2.xml windows_results.xml
 	# Ignored local results in results/ are preserved by clean;
 	# distclean removes them below.
-	@ if [ -d ../bbt_dbg ]; then $(MAKE) -s gui_assets; fi
 
 # distclean also removes the ignored local results, binaries and links
 distclean: clean

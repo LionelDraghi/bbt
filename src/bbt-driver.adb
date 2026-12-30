@@ -4,11 +4,12 @@
 -- SPDX-FileCopyrightText: 2026, Lionel Draghi
 -- -----------------------------------------------------------------------------
 
-with BBT.IO,
+with BBT.Control_Protocol,
+     BBT.IO,
      BBT.Model.Documents,
      BBT.Model.Steps,
      BBT.Cmd_Line,
-     BBT.GUI,
+     BBT.Remote_Control,
      BBT.Scenarios.Files,
      BBT.Scenarios.Readers.Adoc_Reader,
      BBT.Scenarios.Readers.MDG_Reader,
@@ -25,6 +26,7 @@ with BBT.IO,
      BBT.JUnit_Writer;
 
 with Ada.Command_Line,
+     Ada.Exceptions,
      Ada.Text_IO;
 
 use BBT,
@@ -74,19 +76,11 @@ package body BBT.Driver is
          --  actionable backend selection hint. Analysis is not
          --  concerned: `explain` rebuilds such a document with no
          --  backend, and that is how a missing backend is diagnosed.
-         --  In debugger mode, the backend lives in the backend
-         --  executable (the debugger itself is in every bbt
-         --  executable): the working combination is --gui
-         --  --backend=<kind>.
-         if Settings.Gui then
-            IO.Put_Error
-              ("no GUI backend available in the interactive debugger;"
-               & " run the debugger in the backend executable instead,"
-               & " e.g. bbt --gui --backend=<kind> <scenarios>");
-         else
-            IO.Put_Error
-              ("no GUI backend available: select one with --backend=<kind>");
-         end if;
+         --  In debugger mode, bbt_dbg forwards --backend through the
+         --  engine chain, and the backend executable registers its
+         --  implementation before the remote control run starts.
+         IO.Put_Error
+           ("no GUI backend available: select one with --backend=<kind>");
       end if;
    end Check_Backend_Selected;
 
@@ -103,10 +97,9 @@ package body BBT.Driver is
 
       Cmd_Line.Analyze;
 
-      if Settings.Gui_Backend_Ran then
-         --  The --backend=<kind> launcher replaced this process by the
-         --  backend executable, whose exit status is already propagated:
-         --  nothing more to run in this process
+      if Settings.Gui_Backend_Ran or else Settings.Debugger_Ran then
+         --  The --backend or --gui launcher spawned the next process and
+         --  propagated its exit status: nothing more to run here.
          return;
       end if;
 
@@ -122,7 +115,9 @@ package body BBT.Driver is
          -- Default, for when there is no explicit --output
       end if;
 
-      if not (Settings.No_TTY or else Settings.Gui) then
+      if not (Settings.No_TTY or else Settings.Gui
+              or else Settings.Control_Port /= 0)
+      then
          --  The status bar is the default, when the standard output is
          --  a terminal; --no_tty disables it, and wins over
          --  --force_status_bar.
@@ -173,22 +168,33 @@ package body BBT.Driver is
 
       when Run | Settings.None =>
          -- Run is the default command, so None => Run
+         if Settings.Control_Port /= 0 then
+            begin
+               Remote_Control.Start (Settings.Control_Port);
+            exception
+               when E : BBT.Control_Protocol.Protocol_Error =>
+                  IO.Put_Error
+                    ("cannot start debugger control channel: "
+                     & Ada.Exceptions.Exception_Message (E));
+                  Ada.Command_Line.Set_Exit_Status
+                    (Ada.Command_Line.Failure);
+                  return;
+            end;
+         end if;
+
          Status_Bar.Put_Activity ("Analyzing documents");
          Analyze_Documents;
+
+         if Settings.Control_Port /= 0 then
+            Remote_Control.Send_Model;
+         end if;
 
          --  A scenario is about to run: the backend is an execution
          --  precondition, so it is checked here, once, and not at
          --  analysis time (cf. `explain`, which analyses alone).
          Check_Backend_Selected;
 
-         if Settings.Gui then
-            --  GUI mode: hand over the execution to the interactive
-            --  debugger window, and print the results when it closes.
-            BBT.GUI.Run;
-            Model.Documents.Sum_Results (Model.Documents.Doc_List.all);
-            Writers.Put_Overall_Results;
-
-         elsif IO.No_Error or Settings.Keep_Going then
+         if IO.No_Error or Settings.Keep_Going then
             -- Real run --
             Status_Bar.Put_Activity ("Running non filtered items");
             Tests.Runner.Run_All;
@@ -215,6 +221,10 @@ package body BBT.Driver is
 
       end case;
 
+      if Settings.Control_Port /= 0 then
+         Remote_Control.Stop;
+      end if;
+
       -- --------------------------------------------------------------------
       -- "run" is the default action, so they shouldn't be any other action
       --  processed after that point.
@@ -230,6 +240,12 @@ package body BBT.Driver is
          Ada.Command_Line.Set_Exit_Status (Ada.Command_Line.Failure);
       end if;
 
+   exception
+      when others =>
+         if Settings.Control_Port /= 0 then
+            Remote_Control.Stop;
+         end if;
+         raise;
    end Run;
 
 end BBT.Driver;

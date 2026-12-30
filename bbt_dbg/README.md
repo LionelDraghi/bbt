@@ -1,33 +1,57 @@
-The web debugger assets (GUI client of BBT.Execution_Control,
-served by BBT.GUI through the embedded gnoga server).
+# bbt_dbg
 
-- html/boot.html  boot page, based on the gnoga multi_connect
-  template, with the debugger layout and styles added. The markdown
-  rendering styles (GitHub look) are there too.
-- js/boot.js, js/jquery.min.js  gnoga client side message dispatch
-  glue, copied unchanged from the gnoga 2.2.3 crate
-  (gnoga is GPL3 + GNAT runtime exception; cf. the crate's COPYING
-  files in the Alire cache).
-- js/mermaid.min.js  the official mermaid v9 browser bundle, vendored
-  unchanged from https://github.com/mermaid-js/mermaid (MIT license).
-- js/markdown-it.min.js  the official markdown-it 15 browser bundle,
-  vendored unchanged from https://github.com/markdown-it/markdown-it
-  (MIT license, (c) 2014 Vitaly Puzrin, Alex Kocharin).
-- js/markdown-it-anchor.min.js  the official markdown-it-anchor 10
-  bundle, vendored unchanged from
-  https://github.com/valeriangalliat/markdown-it-anchor (Unlicense).
-- js/page.js  the debugger page enhancements: it rebuilds the full
-  scenario source from the div-per-line payload sent by BBT.GUI,
-  renders it with markdown-it (CommonMark, GFM tables/strikethrough,
-  GitHub-like heading anchors), tags the blocks with their source
-  line range (data-source-line, from token.map), handles the ToC
-  anchor clicks and the step/failure highlights, and renders the
-  mermaid fences. It also holds pos_alias, the run position marker
-  of a folded tree (auto expand off), applied on each stop and
-  re-applied on every tree open or close. When the bundles are not
-  reachable, it falls back to the raw line display, highlighted on
-  the exact line.
+Optional out-of-process interactive debugger for bbt. The core locates
+`bbt_dbg` in `PATH` only for `--gui`; normal runs and `explain` do not
+need it.
 
-At each --gui run, BBT.GUI deploys copies of these files next to the
-bbt binary (paths html/ and js/, gitignored), since gnoga looks for
-them relative to the executable location.
+Build it explicitly after the core:
+
+```sh
+make debugger
+```
+
+The debugger starts the engine with a hidden loopback control endpoint,
+then serves this directory's assets on `127.0.0.1`, ports 8080 to 8099.
+The browser client uses Server-Sent Events for engine messages and POST
+for execution commands. Engine and browser session tokens are independent
+and generated from operating-system entropy.
+
+## Browser assets
+
+- `html/boot.html` is the static debugger layout.
+- `js/app.js` implements the SSE/POST client, scenario tree, progress,
+  source display and terminal.
+- `js/page.js` provides Markdown rendering, source-line highlighting,
+  Mermaid diagrams and the folded-tree position marker.
+- `js/jquery.min.js` and `js/jstree.min.js` provide the tree widget.
+- `js/mermaid.min.js` is the official Mermaid v9 browser bundle (MIT),
+  vendored unchanged from https://github.com/mermaid-js/mermaid.
+- `js/markdown-it.min.js` is the official markdown-it 15 browser bundle
+  (MIT, (c) 2014 Vitaly Puzrin, Alex Kocharin).
+- `js/markdown-it-anchor.min.js` is the official markdown-it-anchor 10
+  bundle (Unlicense), vendored unchanged from
+  https://github.com/valeriangalliat/markdown-it-anchor.
+- `css/jstree_themes/` contains the jsTree theme assets.
+
+In a development build, the Ada server reads these files next to the
+`bbt_dbg` executable. The `Install` package in `bbt_dbg.gpr` also declares
+them as `gprinstall` artifacts under `share/bbt_dbg`; an installed debugger
+falls back to `../share/bbt_dbg` relative to its executable. Thus
+`alr install bbt_dbg --prefix=<prefix>` produces a self-contained layout:
+
+```text
+<prefix>/bin/bbt_dbg
+<prefix>/share/bbt_dbg/html/
+<prefix>/share/bbt_dbg/js/
+<prefix>/share/bbt_dbg/css/
+```
+
+No Alire environment variable is needed when the installed executable is
+launched by `bbt`. Local builds use the wrapper in `dev_config/`; standalone
+Alire builds use their generated `bbt_dbg_config.gpr` at the crate root.
+
+Run the frontend and installed-layout integration tests with:
+
+```sh
+make -C bbt_dbg check
+```

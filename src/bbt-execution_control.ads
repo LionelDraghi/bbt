@@ -68,8 +68,23 @@ private package BBT.Execution_Control is
    --  controller replaces the previous one. This actually switches
    --  the runtime to interactive mode.
 
+   procedure Clear_Controller;
+   --  Unregister the controller, release a pending halt and return to
+   --  non-interactive execution.
+
    procedure Notify (E : Event);
    --  Dispatch E to the registered controller, if any.
+
+   procedure Notify_And_Halt (E : Event; Where : Scope);
+   --  Prepare the halt before dispatching E, then wait if this halt
+   --  point is active. Before_* events are dispatched only for an
+   --  active stop; After_Step is always dispatched. Preparing first
+   --  ensures that a Continue sent in reaction to E cannot be lost
+   --  between the notification and the wait.
+
+   procedure Notify_And_Halt_On_Error (E : Event);
+   --  Dispatch E, then wait when error stops are active, with the same
+   --  lost-Continue protection as Notify_And_Halt.
 
    --  Source texts, read once by the runtime at document analysis time,
    --  and kept in memory so that display clients never need file access
@@ -78,6 +93,12 @@ private package BBT.Execution_Control is
    procedure Set_Source (File_Name : String; Content : Text_Utilities.Text);
    --  Store the verbatim content of the analyzed file File_Name, keyed
    --  on the normalized name that locations carry.
+
+   type Access_To_Source_Listener is access procedure
+     (File_Name : String; Content : Text_Utilities.Text);
+   procedure Set_Source_Listener (To : Access_To_Source_Listener);
+   --  Register an optional observer called after each source storage.
+   --  The remote debugger uses it to forward sources as they are analyzed.
 
    function Get_Source (File_Name : String) return Text_Utilities.Text;
    --  The stored content of File_Name, or an empty text if unknown.
@@ -112,7 +133,7 @@ private package BBT.Execution_Control is
 
    function Stopping_At (Where : Scope) return Boolean;
    --  True if a halt point of the given scope would stop: i.e. the run
-   --  target matches, and Finish was issued. This lets the runtime
+   --  target matches, and Finish was not issued. This lets the runtime
    --  emit only the progress events that a stop will actually display,
    --  instead of flashing the display while running through halt
    --  points.

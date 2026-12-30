@@ -1,9 +1,12 @@
 /* bbt debugger page enhancements.
-   Loaded by boot.html after jquery and the vendored markdown-it
-   bundles (markdown-it.min.js, markdown-it-anchor.min.js).
+   Loaded by boot.html after jquery, jstree and the vendored
+   markdown-it / mermaid bundles, just before app.js (the static
+   SSE + POST client). app.js drives every display update through
+   the window.bbt_page entry points exported at the bottom of this
+   file; nothing here depends on a server-generated page anymore.
 
-   The server sends the scenario file as one div per source line
-   (class "line", id "ln_<n>", raw escaped text). This script:
+   The client displays a scenario file as raw divs (class "line",
+   id "ln_<n>", one per source line, plain text). This script:
 
    - rebuilds the full source from those divs, renders it with the
      vendored markdown-it (CommonMark, GFM tables and strikethrough,
@@ -38,7 +41,7 @@ var github_slug = function (s) {
 
 var build_md = function () {
    if (typeof window.markdownit !== 'function') { return; }
-   md = window.markdownit ({ html : true, linkify : true });
+   md = window.markdownit ({ html : false, linkify : true });
    if (typeof window.markdownItAnchor === 'function') {
       md.use (window.markdownItAnchor, { slugify : github_slug });
    }
@@ -178,18 +181,17 @@ document.addEventListener ('click', function (event) {
       if (target && target.hasAttribute ('data-source-line')) {
          center_line (parseInt (target.getAttribute ('data-source-line'), 10));
       } else if (a.hasAttribute ('data-ln')) {
-         /* Legacy server-emitted anchors (raw fallback pages). */
+         /* Raw fallback anchors carrying their line number. */
          center_line (parseInt (a.getAttribute ('data-ln'), 10));
       }
    } else {
       event.preventDefault ();
-      window.open (href, '_blank');
+      window.open (href, '_blank', 'noopener,noreferrer');
    }
 });
 
-/* The tree panel's width is adjustable through the #divider handle.
-   Delegated mousedown: the divider is inserted by the server at
-   connection time, after this script has run. The drag sets #nav's
+/* The tree panel's width is adjustable through the #divider handle
+   of the static layout. Delegated mousedown. The drag sets #nav's
    flex basis inline (it overrides the layout default), clamped to
    keep room for the content pane. */
 $(document).on ('mousedown', '#divider', function (event) {
@@ -235,11 +237,14 @@ $(document).on ('mousedown', '#tdivider', function (event) {
    document.body.style.userSelect = 'none';
 });
 
-/* Step and failure highlights are requested by the server with a
-   'bbt:highlight' custom event on #content: it clears the previous
-   highlights, tags the block holding the target line, and keeps it
-   in view. In the raw fallback mode, the exact line div is tagged. */
-$(document).on ('bbt:highlight', function (event, line, classes) {
+/* -------------------------------------------------------------------------- */
+/*  Step and failure highlights: app.js calls highlight_line with the target  */
+/*  line and the classes to add. It clears the previous highlights, tags the  */
+/*  block holding the target line, and keeps it in view. In the raw fallback  */
+/*  mode, the exact line div is tagged.                                       */
+/* -------------------------------------------------------------------------- */
+
+var highlight_line = function (line, classes) {
    $('#content .hl').removeClass ('hl');
    $('#content .fail').removeClass ('fail');
    var el = line_element (line);
@@ -248,11 +253,11 @@ $(document).on ('bbt:highlight', function (event, line, classes) {
       el.classList.add (classes[i]);
    }
    center_line (line);
-});
+};
 
 /* Auto expand off: the run position marker (jstree-alias) sits on the
-   first visible ancestor of the hidden selected node. The server sets
-   window.bbt_pos_node (the run position node id) and
+   first visible ancestor of the hidden selected node. app.js records
+   the run position node id in window.bbt_pos_node and
    window.bbt_alias_on at each stop; this routine translates it into
    the visible alias, and the tree's open and close events re-apply
    it, so the cue follows the fold state without waiting for the next
@@ -281,30 +286,25 @@ var pos_alias = function () {
 $(document).on ('after_close.jstree', '#navtree', pos_alias);
 $(document).on ('after_open.jstree', '#navtree', pos_alias);
 
-/* A new MutationObserver pokes each ui batch: raw file payloads are
-   rendered, mermaid fences complete at any update. */
-var ui_observer = new MutationObserver (function () {
-   try { render_content (); }
-   catch (e) { console.error (e); }
-   try { render_mermaid (); }
-   catch (e) { console.error (e); }
-});
+/* -------------------------------------------------------------------------- */
+/*  Initialization: no DOM dependency, so it runs at parse time (the         */
+/*  scripts sit at the end of the body, after the static layout).           */
+/* -------------------------------------------------------------------------- */
 
-window.addEventListener ('load', function () {
-   build_md ();
-   try { mermaid.initialize ({ startOnLoad : false, securityLevel : 'loose' }); }
-   catch (e) { /* the run continues without diagrams */ }
+build_md ();
+if (typeof window.mermaid !== 'undefined') {
+   try {
+      mermaid.initialize ({ startOnLoad : false, securityLevel : 'strict' });
+   } catch (e) { /* the run continues without diagrams */ }
+}
 
-   /*  The whole debugger page is built by gnoga after the WebSocket
-       connection: #content may not exist yet at load. Observe the
-       body subtree instead, and rely on render_content's guard (no
-       raw line divs: no-op) to keep the rendered state inert. */
-   ui_observer.observe (document.body, { childList : true, subtree : true });
-
-   render_content ();
-   render_mermaid ();
-
-   gnoga['render_mermaid'] = render_mermaid;   // cf. page rebuild (reconnect)
-   gnoga['render_content'] = render_content;   // idem
-   gnoga['pos_alias']      = pos_alias;        // server script, each stop
-});
+/* The entry points app.js drives: rendering, highlighting, line
+   addressing and the tree position alias. */
+window.bbt_page = {
+   render_content : render_content,
+   render_mermaid : render_mermaid,
+   highlight_line : highlight_line,
+   center_line    : center_line,
+   line_element   : line_element,
+   pos_alias      : pos_alias
+};

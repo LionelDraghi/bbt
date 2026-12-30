@@ -2,9 +2,9 @@ with "src/Alire_config/bbt_config.gpr";
 
 project BBT_Lib is
 
-   --  The library side of the bbt crate: the engine sources, including
-   --  the embedded gnoga debugger and the GUI vocabulary. Backend
-   --  selection is injection based: the core embeds no concrete
+   --  The library side of the bbt crate: the engine sources, the public
+   --  control protocol and the GUI vocabulary. The optional debugger is
+   --  out of process. Backend selection is injection based: the core embeds no concrete
    --  backend anymore (cf. docs/dev/design_discussions.md (D16)); the
    --  backend crates (backends/) register their concrete backend and
    --  link this archive.

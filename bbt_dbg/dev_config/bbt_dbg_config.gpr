@@ -1,0 +1,15 @@
+--  bbt, the black box tester (https://github.com/LionelDraghi/bbt)
+--  SPDX-License-Identifier: MIT OR Apache-2.0 WITH LLVM-exception
+--  SPDX-FileCopyrightText: 2026, Lionel Draghi
+--  ----------------------------------------------------------------------------
+
+--  Local development configuration. Alire generates the same project at
+--  the crate root for standalone and installed builds.
+with "../../src/Alire_config/bbt_config.gpr";
+
+abstract project Bbt_Dbg_Config is
+   Alire_Host_OS := Bbt_Config.Alire_Host_OS;
+
+   type Build_Profile_Kind is ("release", "validation", "development");
+   Build_Profile : Build_Profile_Kind := Bbt_Config.Build_Profile;
+end Bbt_Dbg_Config;

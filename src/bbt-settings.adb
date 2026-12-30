@@ -25,6 +25,7 @@ package body BBT.Settings is
    Badge_Name,
    JUnit_File_Name,
    Gui_Backend_Name : access String := null;
+   Control_Port_Value : Control_Port_Number := 0;
 
    -- --------------------------------------------------------------------------
    --  function Is_File_In (File, Dir : String) return Boolean is
@@ -141,6 +142,22 @@ package body BBT.Settings is
 
    function Gui_Backend return String is
      (if Gui_Backend_Name = null then "" else Gui_Backend_Name.all);
+
+   -- --------------------------------------------------------------------------
+   function Control_Port return Control_Port_Number is (Control_Port_Value);
+
+   procedure Set_Control_Port (Value : String; OK : out Boolean) is
+      Parsed : Natural;
+   begin
+      Parsed := Natural'Value (Value);
+      OK := Parsed in 1 .. 65535;
+      if OK then
+         Control_Port_Value := Parsed;
+      end if;
+   exception
+      when Constraint_Error =>
+         OK := False;
+   end Set_Control_Port;
 
    -- --------------------------------------------------------------------------
    procedure Set_Tmp_Dir (Dir_Name : String) is

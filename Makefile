@@ -45,7 +45,7 @@ sut$(EXE_SUFFIX): tools
 rpl$(EXE_SUFFIX): tools
 	@:
 
-.PHONY : all help tools build build-release release check test-run features examples sanity backends doc install bin bin-check
+.PHONY : all help tools build build-release debugger release check test-run features examples sanity backends doc install bin bin-check
 help:
 	echo "Usage: make [target]"
 	echo ""
@@ -53,6 +53,7 @@ help:
 	echo "  all          : build, check and doc (default when no target given)"
 	echo "  build        : build bbt in validation mode"
 	echo "  build-release: build bbt in release mode (no test replay)"
+	echo "  debugger     : build the optional bbt_dbg executable"
 	echo "  release      : full release chain: complete clean (distclean),"
 	echo "                 release builds (bbt and tools), then a full"
 	echo "                 test replay on the release executable, with the"
@@ -100,10 +101,6 @@ build:
 	echo
 	echo === building bbt for dev
 	mkdir -p obj
-	# The gnoga sync runs twice (before and after the alr sync, cf.
-	# tools/prepare_gnoga.sh): once before, for updates of already
-	# cached crates, once after, for freshly deployed ones.
-	@ ./tools/prepare_gnoga.sh
 	if [ ! -f $(ALIRE_STAMP) ] \
 	    || [ alire/alire.lock -nt $(ALIRE_STAMP) ] \
 	    || [ src/Alire_config/bbt_config.gpr -nt $(ALIRE_STAMP) ] \
@@ -113,8 +110,7 @@ build:
 	      || (echo === dirty index clone, resetting community; \
 	          alr index --reset-community \
 	          && alr --non-interactive update); \
-	    ./tools/prepare_gnoga.sh \
-	      && alr --non-interactive build --validation \
+	    alr --non-interactive build --validation \
 	      && echo validation > $(ALIRE_STAMP); \
 	else \
 	    echo === fast incremental build, dependencies unchanged; \
@@ -137,13 +133,13 @@ build-release:
 	echo
 	echo === building bbt for release
 	mkdir -p obj
-	# Same gnoga preparation as build, required before and after a
-	# full sync (cf. the build target comment).
-	@ ./tools/prepare_gnoga.sh
 	alr --non-interactive build --release \
 	  && echo release > $(ALIRE_STAMP)
 	# Alire profiles : --release --validation --development (default)
 	@ $(MAKE) -s refresh_bbt --directory=tests
+
+debugger: build
+	@ $(MAKE) -s --directory=bbt_dbg build
 
 # The full release chain (cf. the template and the shared
 # release_procedure.md): a profile never reuses another profile's

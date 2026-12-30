@@ -108,6 +108,56 @@ package body BBT.Cmd_Line is
    end Set_Shell_Option;
 
    -- --------------------------------------------------------------------------
+   procedure Replace_By_Debugger is
+   --  Delegate an interactive run to the optional bbt_dbg executable.
+   --  The original arguments are preserved; --engine tells the debugger
+   --  which executable variant it must launch back as the engine.
+      use GNAT.OS_Lib;
+
+      Exe_Name  : constant String := "bbt_dbg";
+      Full_Path : constant GNAT.OS_Lib.String_Access :=
+        GNAT.OS_Lib.Locate_Exec_On_Path (Exe_Name);
+      Command   : constant String := Ada.Command_Line.Command_Name;
+      Resolved  : constant GNAT.OS_Lib.String_Access :=
+        (if Ada.Strings.Fixed.Index (Command, "/") = 0
+           and then Ada.Strings.Fixed.Index (Command, "\") = 0
+         then GNAT.OS_Lib.Locate_Exec_On_Path (Command)
+         else null);
+      Engine    : constant String :=
+        (if Resolved /= null then Resolved.all else Command);
+
+      Args : GNAT.OS_Lib.Argument_List
+        (1 .. Ada.Command_Line.Argument_Count + 1);
+      Last : Natural := 0;
+      Code : Integer;
+   begin
+      if Full_Path = null then
+         IO.Put_Error
+           (Exe_Name
+            & " executable not found in PATH; install it with: alr install "
+            & Exe_Name);
+      else
+         for I in 1 .. Ada.Command_Line.Argument_Count loop
+            Last := Last + 1;
+            Args (Last) := new String'(Ada.Command_Line.Argument (I));
+         end loop;
+         Last := Last + 1;
+         Args (Last) := new String'("--engine=" & Engine);
+
+         Code := GNAT.OS_Lib.Spawn
+           (Program_Name => Full_Path.all,
+            Args         => Args (1 .. Last));
+         if Code < 0 then
+            IO.Put_Error ("cannot spawn " & Exe_Name);
+         else
+            Settings.Debugger_Ran := True;
+            Ada.Command_Line.Set_Exit_Status
+              (Ada.Command_Line.Exit_Status (Code mod 256));
+         end if;
+      end if;
+   end Replace_By_Debugger;
+
+   -- --------------------------------------------------------------------------
    procedure Replace_By_Backend is
    --  The bbt process replaces itself with the bbt_<kind> backend
    --  executable found in the PATH, forwarding the command line
@@ -374,6 +424,22 @@ package body BBT.Cmd_Line is
             elsif Cmd = "-k" or Cmd = "--keep_going" then
                Settings.Keep_Going := True;
 
+            elsif Ada.Strings.Fixed.Index (Cmd, "--control=") = 1 then
+               --  Hidden endpoint option added by bbt_dbg. It is not a
+               --  user option and therefore does not appear in Put_Help.
+               declare
+                  Value : constant String :=
+                    Cmd (Ada.Strings.Fixed.Index (Cmd, "=") + 1 .. Cmd'Last);
+                  OK    : Boolean;
+               begin
+                  Settings.Set_Control_Port (Value, OK);
+                  if not OK then
+                     IO.Put_Error
+                       ("invalid control port """ & Value &
+                        """, expecting an integer in 1 .. 65535");
+                  end if;
+               end;
+
             elsif Cmd = "--gui" then
                Settings.Gui := True;
 
@@ -538,6 +604,17 @@ package body BBT.Cmd_Line is
          Go_Next_Arg;
 
       end loop Opt_Analysis_Loop;
+
+      -- --------------------------------------------------------------------------
+      --  Interactive debugger launcher: it comes before backend delegation,
+      --  so bbt_dbg can forward --backend to the engine variant it starts.
+      if Settings.Gui
+        and then Settings.Control_Port = 0
+        and then Current_Command in Run | None
+      then
+         Replace_By_Debugger;
+         return;
+      end if;
 
       -- --------------------------------------------------------------------------
       --  GUI backend launcher: when --backend=<kind> was given, the bbt

@@ -16,6 +16,8 @@ tools/alire/
 .serena/
 .als-alire
 desktop.ini
+__pycache__/
+*.pyc
 
 # Binaries and links
 /bbt
@@ -56,6 +58,9 @@ desktop.ini
 /sut.exe
 /rpl
 /rpl.exe
+/bbt_dbg/bbt_dbg
+/bbt_dbg/bbt_dbg.exe
+/bbt_dbg/bbt_dbg_config.gpr
 tests/bbt
 tests/bbt.exe
 tests/sut
@@ -66,16 +71,20 @@ tests/rpl
 tests/rpl.exe
 tests/file_utilities_tests/test_file_utilities
 tests/file_utilities_tests/test_file_utilities.exe
+tests/protocol_tests/test_control_protocol
+tests/protocol_tests/test_control_protocol.exe
+tests/execution_control_tests/test_execution_control
+tests/execution_control_tests/test_execution_control.exe
+tests/execution_control_tests/test_remote_control
+tests/execution_control_tests/test_remote_control.exe
 
-# The GUI assets deployed next to the test executable: copies next
-# to an installed bbt, junction links to gui/ in the dev tree.
+# Legacy asset links and copies left by the former embedded debugger.
+# Kept ignored so that upgrading an existing working tree does not turn
+# these old run artifacts into untracked files.
 /tests/html
 /tests/js
 /tests/css
 
-# GUI assets copied next to the executable by Deploy_Assets
-# (src/bbt-gui.adb) at each --gui run, from the tracked gui/ sources.
-# Removed by make clean, alongside the bbt binary they belong to.
 /html
 /js
 /css

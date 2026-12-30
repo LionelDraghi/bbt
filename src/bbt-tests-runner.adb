@@ -1064,30 +1064,28 @@ package body BBT.Tests.Runner is
          Put_Scenario_Start (Scen, Verbosity);
 
          Step_Processing : for Step of Scen.Step_List loop
-            if Stopping_At (Next_Step) then
-               Notify ((Kind     => Before_Step,
-                        Location => Step.Location,
-                        Failed   => False,
-                        Label    => Scen_Label,
-                        Feature  => Feature_Label,
-                        Is_Background => Scen.Is_Background));
-            end if;
             --  Before the halt: at a step stop, the highlighted line is
-            --  the one about to run, debugger style.
-            Halt (Next_Step);
+            --  the one about to run, debugger style. Preparation happens
+            --  before the notification so a fast Continue is not lost.
+            Notify_And_Halt
+              ((Kind     => Before_Step,
+                Location => Step.Location,
+                Failed   => False,
+                Label    => Scen_Label,
+                Feature  => Feature_Label,
+                Is_Background => Scen.Is_Background),
+               Next_Step);
             Status_Bar.Tick;
             Run_Step (Step      => Step,
                       Run_Error => Run_Error,
                       Verbosity => Verbosity);
-            Notify ((Kind     => After_Step,
-                     Location => Step.Location,
-                     Failed   => Run_Error,
-                     Label    => Scen_Label,
-                     Feature  => Feature_Label,
-                     Is_Background => Scen.Is_Background));
-            if Run_Error then
-               Halt_On_Error;
-            end if;
+            Notify_And_Halt_On_Error
+              ((Kind     => After_Step,
+                Location => Step.Location,
+                Failed   => Run_Error,
+                Label    => Scen_Label,
+                Feature  => Feature_Label,
+                Is_Background => Scen.Is_Background));
             Add_Result (Success => (not Run_Error) and IO.No_Error,
                         To      => Scen);
             exit Step_Processing when IO.Some_Error and Settings.Stop_On_Error
@@ -1112,18 +1110,16 @@ package body BBT.Tests.Runner is
    -- --------------------------------------------------------------------------
    procedure Run_Feature (F : in out Feature_Type'Class) is
    begin
-      if Stopping_At (Next_Feature) then
-         Notify ((Kind     => Before_Feature,
-                  Location => F.Location,
-                  Failed   => False,
-                  Label    => Ada.Strings.Unbounded.Null_Unbounded_String,
-                  Feature  => To_Unbounded_String (+F.Name),
-                  Is_Background => False));
-      end if;
       --  Just before the halt, so a stop at a feature boundary shows
       --  the incoming feature on the debugger's location line.
-
-      Halt (Next_Feature);
+      Notify_And_Halt
+        ((Kind     => Before_Feature,
+          Location => F.Location,
+          Failed   => False,
+          Label    => Ada.Strings.Unbounded.Null_Unbounded_String,
+          Feature  => To_Unbounded_String (+F.Name),
+          Is_Background => False),
+         Next_Feature);
       BBT.Writers.Put_Feature_Start (F);
       Set_Start_Time (F);
 
@@ -1200,20 +1196,21 @@ package body BBT.Tests.Runner is
    begin
       for Scen of L loop
          if not Scen.Is_Background then
-            if Stopping_At (Next_Scenario) then
-               Notify ((Kind     => Before_Scenario,
-                        Location => Scen.Location,
-                        Failed   => False,
-                        Label    => To_Unbounded_String (+Scen.Name),
-                        Feature  => (if Is_In_Feature (Scen)
-                                     then To_Unbounded_String (+Scen.Parent.Name)
-                                     else Ada.Strings.Unbounded.Null_Unbounded_String),
-                        Is_Background => False));
-            end if;
             --  Before the halt: at a scenario boundary stop, the
             --  location line already shows the incoming scenario.
+            Notify_And_Halt
+              ((Kind     => Before_Scenario,
+                Location => Scen.Location,
+                Failed   => False,
+                Label    => To_Unbounded_String (+Scen.Name),
+                Feature  => (if Is_In_Feature (Scen)
+                             then To_Unbounded_String (+Scen.Parent.Name)
+                             else Ada.Strings.Unbounded.Null_Unbounded_String),
+                Is_Background => False),
+               Next_Scenario);
+         else
+            Halt (Next_Scenario);
          end if;
-         Halt (Next_Scenario);
          Set_Scenario_Deadline;
          --  The timeout budget covers the scenario and its backgrounds
          --  (cf. the design discussion D6), not the cleanup.
@@ -1262,18 +1259,16 @@ package body BBT.Tests.Runner is
 
       Set_Start_Time (Doc);
 
-      if Stopping_At (Next_File) then
-         Notify ((Kind     => Before_File,
-                  Location => Doc.Location,
-                  Failed   => False,
-                  Label    => To_Unbounded_String (+Doc.Name),
-                  Feature  => Ada.Strings.Unbounded.Null_Unbounded_String,
-                  Is_Background => False));
-      end if;
       --  Source the debugger with the incoming file before stopping:
       --  pausing at a file boundary changes the page content.
-
-      Halt (Next_File);
+      Notify_And_Halt
+        ((Kind     => Before_File,
+          Location => Doc.Location,
+          Failed   => False,
+          Label    => To_Unbounded_String (+Doc.Name),
+          Feature  => Ada.Strings.Unbounded.Null_Unbounded_String,
+          Is_Background => False),
+         Next_File);
 
       if Settings.Full_Cleanup then
          --  Snapshot of the exec dir before any file of this document

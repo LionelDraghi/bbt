@@ -149,7 +149,7 @@ private package BBT.IO is
 
    type Access_To_Sink is access procedure (Line : String);
    procedure Set_Sink (To : Access_To_Sink);
-   --  Register a display sink for the debugger GUI terminal: every
+   --  Register a display sink for the optional debugger terminal: every
    --  message that reaches an output (whatever the verbosity filter
    --  or the Tee state) is also forwarded to the sink, as one
    --  complete line. Not called for bare New_Line. This is the
